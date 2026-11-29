@@ -252,6 +252,7 @@ days:
         notes: Back for another round.
 
   # Sunday comes from the family board; these plans are added to it.
+  # A plan with the same title as a board plan updates that one instead.
   - date: 2026-11-29
     addToBoard: true
     events:
@@ -261,3 +262,12 @@ days:
         place: Best Thai
         address: Best Thai, 8897 Coleman Blvd, Frisco, TX 75034
         notes: Thai on Frisco Square.
+      - time: "13:25"
+        end: "14:00"
+        title: Coffee nearby
+        category: food
+        notes: A coffee shop near Frisco Gun Club before The Clurb. Name to come.
+      - time: "14:00"
+        title: The Clurb
+        status: set
+        notes: Before the 5 PM pickup.

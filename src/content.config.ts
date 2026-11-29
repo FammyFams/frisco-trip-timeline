@@ -103,7 +103,17 @@ function mergeTrip(text: string) {
     const { addToBoard, ...day } = d;
     const board = addToBoard ? boardDays.get(String(day.date)) : undefined;
     if (!board) return day;
-    const events = [...board.events, ...(day.events ?? [])] as { time?: string; when?: string }[];
+    // A plan here with the same title as a board plan updates that plan (say, to give it a real time).
+    const own = (day.events ?? []) as (PlanEvent & { time?: string; when?: string })[];
+    const sameTitle = (a: PlanEvent, b: PlanEvent) => a.title.toLowerCase() === b.title.toLowerCase();
+    const updated = board.events.map((b) => {
+      const mine = own.find((e) => sameTitle(e, b));
+      if (!mine) return b;
+      const { when, ...rest } = { ...b, ...mine } as typeof mine;
+      return mine.time && !mine.when ? rest : { ...rest, when };
+    });
+    const added = own.filter((e) => !board.events.some((b) => sameTitle(e, b)));
+    const events = [...updated, ...added] as { time?: string; when?: string }[];
     return { summary: boardSummary, ...board, ...day, events: events.sort((a, b) => sortKey(a) - sortKey(b)) };
   });
   const covered = new Set(days.map((d) => String(d.date)));
