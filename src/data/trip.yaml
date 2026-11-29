@@ -72,7 +72,7 @@ days:
 
   - date: 2026-11-24
     title: Around Frisco
-    summary: Errands around town, then Plano, McKinney, and The Star before heading to Sean's parents'.
+    summary: Errands around Frisco, Target, Downtown McKinney, and ramen at Wabi at The Star, then on to Sean's parents'.
     events:
       - time: "01:03"
         placeId: ChIJlTUYjP47TIYRwWU8_HK2SJA
@@ -101,9 +101,9 @@ days:
       - time: "13:13"
         placeId: ChIJy3TGE9k8TIYR3da3JmnH9Hw
         end: "14:47"
-        title: Stop in Plano
-        category: other
-        notes: Name to come.
+        title: Target
+        category: shopping
+        place: Target
       - time: "15:15"
         placeId: ChIJQQYXuEkSTIYRWTUMelhW5GE
         end: "15:43"
@@ -111,14 +111,13 @@ days:
         category: sights
         place: Historic Downtown McKinney
         address: Historic Downtown McKinney, McKinney, TX
-        notes: Best guess from the location. Confirm or rename.
       - time: "16:14"
-        placeId: ChIJL0iERIQ8TIYR3jWTSLNKHDM
         end: "17:04"
-        title: The Star in Frisco
-        category: sports
-        place: The Star in Frisco
-        notes: Best guess from the location. Confirm or rename.
+        title: Ramen at Wabi
+        category: food
+        place: Wabi
+        address: Wabi, The Star, Frisco, TX
+        notes: At The Star in Frisco.
       - time: "17:45"
         title: Sean's parents' house
         category: stay
