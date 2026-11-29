@@ -145,7 +145,9 @@ function dayTitle(events, weekday) {
     .map((l) => {
       const events = l.tiles.map(tidy).map(toEvent);
       return { date: l.date, title: dayTitle(events, clean(l.weekday)), events };
-    });
+    })
+    // The board shows every trip day, even ones with nothing planned; skip those.
+    .filter((d) => d.events.length > 0);
 
   const ideas = lanes
     .filter((l) => !/^\d{4}-\d{2}-\d{2}$/.test(l.date))
