@@ -180,20 +180,21 @@ days:
 
   - date: 2026-11-28
     title: Hockey game
-    summary: A walk around Frisco Square, hockey in Plano, BearBit and Sweet Hut, burgers, Baskin-Robbins, and a nightcap at The Derbyshire.
+    summary: Pizza and a walk around Frisco Square, hockey in Plano, BearBit and Sweet Hut, burgers, Baskin-Robbins, and a nightcap at The Derbyshire.
     events:
-      - time: "12:57"
+      - time: "13:04"
+        end: "14:06"
+        title: Pizzeria Testa
+        category: food
+        place: Pizzeria Testa
+        address: Pizzeria Testa, 8660 Church St, Frisco, TX
+        notes: Pizza on Frisco Square, a short walk from the Airbnb.
+      - time: "14:06"
         end: "14:33"
         title: Frisco Square walk
         category: sights
         place: Frisco Square
-        address: 8880 Coleman Blvd, Frisco, TX
-        notes: About half a mile on foot. Matches the plans board's Frisco Square walk + Renew Coffee.
-        maps:
-          - label: "Frisco Square map"
-            url: "https://www.google.com/maps/search/?api=1&query=Frisco+Square%2C+Frisco%2C+TX"
-          - label: "Renew Coffee map"
-            url: "https://www.google.com/maps/search/?api=1&query=Renew+Coffee+N+Bakery%2C+8880+Coleman+Blvd%2C+Frisco%2C+TX+75034"
+        notes: A loop around Frisco Square after pizza.
       - time: "14:33"
         end: "15:32"
         title: Back at the Airbnb
