@@ -92,32 +92,32 @@ days:
 
   - date: 2026-11-24
     title: Around Frisco
-    summary: Errands around Frisco, Target, Downtown McKinney, and ramen at Wabi at The Star, then on to Sean's parents'.
+    summary: Costco and Target, a stop in Plano, Downtown McKinney, and ramen at Wabi at The Star, then on to Sean's parents'.
     events:
       - time: "10:20"
-        placeId: ChIJBy6RsE05TIYRyy4eTY93-gU
         end: "10:42"
-        title: Stop in Frisco
-        category: other
-        notes: Name to come.
+        title: Costco
+        category: shopping
+        place: Costco
+        address: Costco Wholesale, 11220 Dallas Pkwy, Frisco, TX
       - time: "11:29"
-        placeId: ChIJ0yCutk85TIYRSQypUCjwCbE
         end: "12:03"
-        title: Stop in Frisco
-        category: other
-        notes: Name to come.
+        title: Target
+        category: shopping
+        place: Target
+        address: Target, 4885 Eldorado Pkwy, Frisco, TX
       - time: "12:10"
         placeId: ChIJx7m4moU9TIYR3OO8P0ifEsU
         end: "12:58"
         title: Stop in Frisco
         category: other
-        notes: Name to come.
+        notes: Name to come. It's right by Panj Tara on Coleman Blvd.
       - time: "13:13"
         placeId: ChIJy3TGE9k8TIYR3da3JmnH9Hw
         end: "14:47"
-        title: Target
-        category: shopping
-        place: Target
+        title: Stop in Plano
+        category: other
+        notes: Name to come. It's right by Red Door Escape Room on Rasor Blvd.
       - time: "15:15"
         placeId: ChIJQQYXuEkSTIYRWTUMelhW5GE
         end: "15:43"
