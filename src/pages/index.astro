@@ -57,19 +57,6 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       <div class="sign-base">
         <a class="plate" href="#day-1" data-status hidden></a>
       </div>
-
-      {trip.subtitle && <p class="lede">{trip.subtitle}</p>}
-      <p class="summary">
-        {plural(days.length, 'day')} and {plural(planCount, 'plan')}{
-          trip.homeBase && <>, staying at {trip.homeBase.name}</>
-        }. <span data-total-done></span>
-      </p>
-      <p class="hero-actions">
-        <a class="button" href={`${base}/trip.ics`} download={`${slug}.ics`}>
-          <Icon name="calendar-plus" size={18} />
-          Add trip to calendar
-        </a>
-      </p>
     </header>
 
     <nav class="day-nav" aria-label="Trip days">
@@ -103,16 +90,6 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     </nav>
 
     <main id="timeline" class="wrap">
-      {trip.note && <p class="sample-note">{trip.note}</p>}
-      {
-        !trip.note && trip.sample && (
-          <p class="sample-note">
-            This is a sample plan. Put your real trip in <code>src/data/trip.yaml</code> and set{' '}
-            <code>sample: false</code> to hide this note.
-          </p>
-        )
-      }
-
       <div class="filters" role="group" aria-label="Show plans by type">
         <button type="button" class="chip" data-filter="all" data-label="" aria-pressed="true">All plans</button>
         {
@@ -158,6 +135,30 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     </main>
 
     <footer class="site-footer wrap">
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this trip</h2>
+        {trip.subtitle && <p class="about-lede">{trip.subtitle}</p>}
+        <p>
+          {plural(days.length, 'day')} and {plural(planCount, 'plan')}{
+            trip.homeBase && <>, staying at {trip.homeBase.name}</>
+          }. <span data-total-done></span>
+        </p>
+        {trip.note && <p>{trip.note}</p>}
+        {
+          !trip.note && trip.sample && (
+            <p>
+              This is a sample plan. Put your real trip in <code>src/data/trip.yaml</code> and set{' '}
+              <code>sample: false</code>.
+            </p>
+          )
+        }
+        <p class="about-actions">
+          <a class="button" href={`${base}/trip.ics`} download={`${slug}.ics`}>
+            <Icon name="calendar-plus" size={18} />
+            Add trip to calendar
+          </a>
+        </p>
+      </section>
       <p>Times are local to {trip.destination}. Checked-off plans are saved on this device only.</p>
       <p>Built with Astro. Icons by Lucide.</p>
     </footer>
