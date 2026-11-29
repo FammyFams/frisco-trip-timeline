@@ -186,12 +186,21 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           status.hidden = false;
         }
 
+        // When each day ends (local midnight before the next day), for plans without a clock time.
+        const dayEnd = new Map(days.map((day, i) => [day, i + 1 < days.length ? Number(days[i + 1].dataset.dayStart) : tripEnd]));
+
         let nextFound = false;
         for (const stop of stops) {
-          if (!stop.dataset.start) continue;
+          let state = '';
+          if (!stop.dataset.start) {
+            // All-day and "Morning"-style plans fade once their day is over, like timed ones.
+            const end = dayEnd.get(stop.closest<HTMLElement>('.day')!) ?? tripEnd;
+            if (during && now >= end) stop.dataset.state = 'past';
+            else delete stop.dataset.state;
+            continue;
+          }
           const start = Number(stop.dataset.start);
           const end = Number(stop.dataset.end);
-          let state = '';
           if (during) {
             if (now >= end) state = 'past';
             else if (now >= start) state = 'now';
@@ -204,6 +213,13 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           else delete stop.dataset.state;
           const label = stop.querySelector('[data-live-label]');
           if (label) label.textContent = state === 'now' ? 'Now' : state === 'next' ? 'Up next' : '';
+        }
+
+        // An overnight sign is over by noon the next day.
+        for (const night of document.querySelectorAll<HTMLElement>('.night')) {
+          const end = (dayEnd.get(night.closest<HTMLElement>('.day')!) ?? tripEnd) + 12 * HOUR;
+          if (during && now >= end) night.dataset.state = 'past';
+          else delete night.dataset.state;
         }
       }
 

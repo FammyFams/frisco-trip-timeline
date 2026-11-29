@@ -171,6 +171,23 @@ with sync_playwright() as p:
     check("no sideways scrolling on a phone", not overflow)
     context.close()
 
+    # ── All-day plans fade once their day is over, like timed ones ──
+    untimed = [s for s in trip["stops"] if s["start"] is None and s["day"] < len(trip["days"])]
+    if untimed:
+        plan = untimed[0]
+        after = trip["days"][plan["day"]]["start"] + 3_600_000  # an hour into the next day
+        context, page = open_page(browser, at(after), viewport={"width": 1280, "height": 900})
+        faded = page.evaluate(
+            """(title) => [...document.querySelectorAll('.stop:not([data-start])')]
+                .filter((s) => s.querySelector('h3').textContent.trim() === title)
+                .map((s) => s.dataset.state)""",
+            plan["title"],
+        )
+        check("all-day plans fade after their day", "past" in faded, f"{plan['title']}: {faded}")
+        nights_past = page.locator('.night[data-state="past"]').count()
+        check("overnight signs fade once the night is over", nights_past >= plan["day"] - 1, f"{nights_past} faded")
+        context.close()
+
     # ── Phone, light, reduced motion: hero + check-off still work ──
     context, page = open_page(
         browser, at(trip["start"] - 3 * 86_400_000), **p.devices["iPhone 13"], color_scheme="light", reduced_motion="reduce"

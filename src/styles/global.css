@@ -535,6 +535,19 @@ code {
   padding-top: 0.45rem;
 }
 
+.night[data-state='past'] .night-body {
+  opacity: 0.55;
+}
+
+/* Dim the sign but keep it solid, so the road's center line doesn't show through */
+.night[data-state='past'] .marker.night-marker {
+  background: color-mix(in oklab, var(--night) 40%, var(--asphalt));
+  color: color-mix(in oklab, #fff 70%, var(--asphalt));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in oklab, var(--night) 40%, var(--asphalt)),
+    inset 0 0 0 3.5px color-mix(in oklab, #fff 55%, var(--asphalt));
+}
+
 .night-title {
   font-weight: 700;
 }
