@@ -8,16 +8,21 @@
 #  • `place` becomes a Google Maps link; add `address` if the
 #    name alone doesn't find the right spot.
 #
-#  Built from Google Maps Timeline (Nov 23–28, 2026). Stops marked
-#  "Name to come" still need a real name: change the title, set a
-#  category, and add `place` to get a map link.
+#  Days here come from Google Maps Timeline (Nov 23–28, 2026).
+#  Later days come from the family plans board via
+#  `node scripts/import-plans.cjs` (src/data/plans.json); a date in
+#  this file always wins over the board. Stops marked "Name to come"
+#  still need a real name: change the title, set a category, and add
+#  `place` to get a map link.
+#  Optional per plan: when ("Morning"), status (tentative | optional),
+#  maps (list of {label, url}).
 # ─────────────────────────────────────────────────────────────
 
 title: Frisco Thanksgiving
-subtitle: A week in North Texas for Thanksgiving 2026.
+subtitle: Thanksgiving 2026 in North Texas, from the flight in to the flight home.
 destination: Frisco, Texas
 timezone: America/Chicago
-note: Built from Google Maps Timeline. Stops marked “Name to come” still need names; more details are on the way.
+note: Past days come from Google Maps Timeline, named with help from the family plans board. Upcoming days come straight from the plans board and can still change. Stops marked “Name to come” still need names.
 
 days:
   - date: 2026-11-23
@@ -126,39 +131,80 @@ days:
 
   - date: 2026-11-27
     title: Black Friday
-    summary: Back to Frisco, then a long evening out in Allen.
+    summary: Moved into the Airbnb, then fondue at The Melting Pot in Allen.
     events:
       - time: "16:49"
         end: "18:24"
-        title: Stop in Frisco
-        category: other
-        notes: Name to come.
+        title: Airbnb check-in
+        category: stay
+        notes: Moved into the Airbnb in Frisco. Matched to the family plans board; confirm.
       - time: "18:50"
         end: "22:24"
-        title: Evening in Allen
-        category: other
-        notes: About three and a half hours. Name to come.
+        title: The Melting Pot
+        category: food
+        booked: true
+        place: Watters Creek
+        address: 935 Watters Creek Blvd N, Allen, TX 75013
+        notes: Fondue at the Watters Creek location. The reservation was for 7 PM.
+        maps:
+          - label: "Google Maps"
+            url: "https://www.google.com/maps/search/?api=1&query=The+Melting+Pot%2C+935+Watters+Creek+Blvd+N%2C+Allen%2C+TX+75013"
       - time: "23:07"
-        title: Overnight in Frisco
+        title: Overnight at the Airbnb
         category: stay
-        notes: Name to come.
 
   - date: 2026-11-28
-    title: Plano and back
-    summary: An afternoon down in south Plano.
+    title: Hockey game
+    summary: A walk around Frisco Square, hockey in Plano, then BearBit, Sweet Hut, and burgers.
     events:
+      - time: "12:57"
+        end: "14:33"
+        title: Frisco Square walk
+        category: sights
+        place: Frisco Square
+        address: 8880 Coleman Blvd, Frisco, TX
+        notes: About half a mile on foot. Matches the plans board's Frisco Square walk + Renew Coffee.
+        maps:
+          - label: "Frisco Square map"
+            url: "https://www.google.com/maps/search/?api=1&query=Frisco+Square%2C+Frisco%2C+TX"
+          - label: "Renew Coffee map"
+            url: "https://www.google.com/maps/search/?api=1&query=Renew+Coffee+N+Bakery%2C+8880+Coleman+Blvd%2C+Frisco%2C+TX+75034"
       - time: "14:33"
         end: "15:32"
-        title: Stop in Frisco
-        category: other
-        notes: Name to come.
-      - time: "16:03"
+        title: Back at the Airbnb
+        category: stay
+      - time: "15:58"
         end: "16:48"
-        title: Stop in Plano
-        category: other
-        notes: Name to come.
+        title: Hockey game
+        category: sports
+        place: Children’s Health StarCenter Plano
+        address: 4020 W Plano Pkwy, Plano, TX
+        notes: On the plans board for 3:30–4:30.
+        maps:
+          - label: "Google Maps"
+            url: "https://www.google.com/maps/search/?api=1&query=Children%E2%80%99s+Health+StarCenter+Plano%2C+4020+W+Plano+Pkwy%2C+Plano%2C+TX+75093"
       - time: "16:54"
         end: "18:05"
-        title: Stop in Plano
-        category: other
-        notes: Name to come.
+        title: BearBit + Sweet Hut
+        category: food
+        address: 2001 Coit Rd, Plano, TX
+        notes: BearBit in Suite 310, then pastries and boba at Sweet Hut in Suite 301, same plaza.
+        maps:
+          - label: "BearBit map"
+            url: "https://www.google.com/maps/search/?api=1&query=BearBit+ClawMaster%2C+2001+Coit+Rd+Suite+310%2C+Plano%2C+TX"
+          - label: "Sweet Hut map"
+            url: "https://www.google.com/maps/search/?api=1&query=Sweet+Hut+Bakery+%26+Cafe%2C+2001+Coit+Rd+Suite+301%2C+Plano%2C+TX"
+      - time: "18:24"
+        end: "18:40"
+        title: Stackz Smashburgers
+        category: food
+        address: 6959 Lebanon Rd, Suite 123, Frisco, TX
+        maps:
+          - label: "Google Maps"
+            url: "https://www.google.com/maps/search/?api=1&query=Stackz+Smashburgers%2C+6959+Lebanon+Rd+Suite+123%2C+Frisco%2C+TX+75034"
+      - time: "23:00"
+        when: After 11 PM
+        title: Whataburger drive-through
+        category: food
+        status: tentative
+        notes: Tentative late-night food run. Location to be decided.

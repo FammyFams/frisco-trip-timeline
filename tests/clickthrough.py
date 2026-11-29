@@ -94,6 +94,7 @@ with sync_playwright() as p:
     status = page.locator("[data-status]").inner_text()
     check("countdown plate before the trip", status.endswith("to go"), status)
     check("no live highlights before the trip", page.locator(".stop[data-state]").count() == 0)
+    check("no now-line before the trip", page.locator(".now-line").count() == 0)
     page.screenshot(path=f"{OUT}/desktop-light-hero.png")
 
     # Filter: prefer a type that some days don't have, so the empty message is exercised
@@ -160,6 +161,17 @@ with sync_playwright() as p:
     check("status points to today", status.inner_text() == f"Go to today's plans (day {target['day']})", status.inner_text())
     current = page.locator('.stop[data-state="now"] h3')
     check("current plan is highlighted", current.count() >= 1 and target["title"] in current.all_inner_texts(), target["title"])
+    line = page.evaluate(
+        """(start) => {
+          const line = document.querySelector('.now-line');
+          const stop = document.querySelector(`.stop[data-start="${start}"]`);
+          if (!line || !stop) return null;
+          const top = line.offsetTop;
+          return { sameRoad: line.parentElement === stop.parentElement, within: top >= stop.offsetTop && top <= stop.offsetTop + stop.offsetHeight };
+        }""",
+        target["start"],
+    )
+    check("red now-line sits inside the current plan", bool(line) and line["sameRoad"] and line["within"], str(line))
     nxt = page.locator('.stop[data-state="next"] h3')
     check("next plan is marked", nxt.count() == (1 if later else 0), nxt.all_inner_texts()[0] if nxt.count() else "none")
     status.click()

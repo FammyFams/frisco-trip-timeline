@@ -89,3 +89,16 @@ tests/clickthrough.py     ← browser test
 ## Credits
 
 Icons from [Lucide](https://lucide.dev) (ISC license). Font: Overpass (SIL Open Font License), self-hosted via Fontsource.
+
+## Upcoming plans from the family board
+
+Days after the ones in `trip.yaml` come from the family plans board at https://plans.yaylinda.com (its "Main plan" agenda), plus its unscheduled ideas. When the board changes, re-import and rebuild:
+
+```bash
+node scripts/import-plans.cjs   # reads the board in headless Chromium → src/data/plans.json
+npm run build
+```
+
+The importer only reads the board; it never clicks, moves, or saves anything there. A date that's in `trip.yaml` always wins over the board, so what actually happened isn't overwritten by old plans.
+
+During the trip, a red dotted line marks the current time on today's timeline.

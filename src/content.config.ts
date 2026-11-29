@@ -3,6 +3,7 @@ import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import { categories } from './lib/categories';
+import plans from './data/plans.json';
 
 const clock = z
   .string()
@@ -13,12 +14,18 @@ const event = z.object({
   time: clock.optional(),
   /** Optional end time, 24-hour "HH:MM". */
   end: clock.optional(),
+  /** Loose timing in words, like "Morning" or "After 11 PM". Shown instead of an end time. */
+  when: z.string().optional(),
   title: z.string(),
   category: z.enum(categories).default('other'),
+  /** set (default), tentative, or optional. Tentative and optional plans get a tag. */
+  status: z.enum(['set', 'tentative', 'optional']).default('set'),
   /** Place name. Becomes a Google Maps link. */
   place: z.string().optional(),
   /** Exact address, if the place name alone won't find it on a map. */
   address: z.string().optional(),
+  /** Explicit map links (for example two places in one plan). Used instead of the place link. */
+  maps: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   notes: z.string().optional(),
   /** Website, ticket page, or reservation link. */
   link: z.url().optional(),
@@ -33,11 +40,30 @@ const day = z.object({
   events: z.array(event).default([]),
 });
 
-// The whole trip lives in one YAML file, so it's easy to edit by hand.
+type PlanDay = { date: string; title: string; events: unknown[] };
+
+/**
+ * trip.yaml is the hand-edited record. plans.json comes from the family plans
+ * board (scripts/import-plans.cjs). Board days are added only for dates
+ * trip.yaml doesn't already have, so what actually happened always wins.
+ */
+function mergeTrip(text: string) {
+  const trip = parse(text) ?? {};
+  const days: PlanDay[] = trip.days ?? [];
+  const covered = new Set(days.map((d) => String(d.date)));
+  const upcoming = (plans.days as PlanDay[])
+    .filter((d) => !covered.has(d.date))
+    .map((d) => ({ ...d, summary: 'From the family plans board. Plans may still change.' }));
+  return {
+    id: 'trip',
+    ...trip,
+    days: [...days, ...upcoming].sort((a, b) => String(a.date).localeCompare(String(b.date))),
+    ideas: [...(trip.ideas ?? []), ...plans.ideas],
+  };
+}
+
 const trip = defineCollection({
-  loader: file('src/data/trip.yaml', {
-    parser: (text) => [{ id: 'trip', ...parse(text) }],
-  }),
+  loader: file('src/data/trip.yaml', { parser: (text) => [mergeTrip(text)] }),
   schema: z.object({
     title: z.string(),
     subtitle: z.string().optional(),
@@ -55,6 +81,8 @@ const trip = defineCollection({
       })
       .optional(),
     days: z.array(day).min(1),
+    /** Unscheduled ideas, shown after the days. */
+    ideas: z.array(event).default([]),
   }),
 });
 

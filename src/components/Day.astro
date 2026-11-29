@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
-import { categoryLabels } from '../lib/categories';
+import Icon, { type IconName } from './Icon.astro';
+import PlanCard from './PlanCard.astro';
 import { dateParts, eventWindows, formatClock, zonedEpoch } from '../lib/time';
 
 type Trip = CollectionEntry<'trip'>['data'];
@@ -18,13 +18,18 @@ const n = index + 1;
 const windows = eventWindows(day.date, day.events, timezone);
 const { weekday, month, day: dayNum } = dateParts(day.date);
 
-const mapUrl = (place: string, address?: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address ?? `${place}, ${destination}`)}`;
-
 /** "10:30" → ["10:30", "AM"] for the mile-marker plate. */
 const markerParts = (time: string) => {
   const [clock, suffix] = formatClock(time).split(' ');
   return { clock, suffix };
+};
+
+/** Plans without a clock time get a time-of-day icon on their marker instead. */
+const markerIcon = (when = ''): IconName => {
+  if (/early|morning/i.test(when)) return 'sunrise';
+  if (/afternoon|daytime/i.test(when)) return 'sun';
+  if (/evening|night|after|late/i.test(when)) return 'moon';
+  return 'clock';
 };
 ---
 
@@ -54,6 +59,7 @@ const markerParts = (time: string) => {
             class="stop"
             data-id={`${day.date}|${event.time ?? 'any'}|${event.title}`}
             data-category={event.category}
+            data-plan-status={event.status}
             data-start={w?.start}
             data-end={w?.end}
             style={`--cat: var(--c-${event.category})`}
@@ -65,61 +71,10 @@ const markerParts = (time: string) => {
                   <span class="marker-suffix">{marker.suffix}</span>
                 </>
               ) : (
-                <>
-                  <span class="marker-clock">Any</span>
-                  <span class="marker-suffix">time</span>
-                </>
+                <Icon name={markerIcon(event.when)} size={20} stroke={2.25} />
               )}
             </div>
-
-            <article class="stop-card">
-              <p class="stop-meta">
-                <span class="stop-cat">
-                  <Icon name={event.category} size={16} />
-                  {categoryLabels[event.category]}
-                </span>
-                <span class="sr-only">{event.time ? formatClock(event.time) : 'Anytime'}</span>
-                {event.end && <span>Until {formatClock(event.end)}</span>}
-                {event.booked && (
-                  <span class="stop-booked">
-                    <Icon name="circle-check" size={15} />
-                    Booked
-                  </span>
-                )}
-                <span class="live-badge" data-live-label />
-              </p>
-
-              <h3>{event.title}</h3>
-              {event.notes && <p class="stop-notes">{event.notes}</p>}
-
-              <div class="stop-actions">
-                {event.place && (
-                  <a class="action" href={mapUrl(event.place, event.address)} target="_blank" rel="noopener noreferrer">
-                    <Icon name="pin" size={16} />
-                    {event.place}
-                  </a>
-                )}
-                {event.link && (
-                  <a class="action" href={event.link} target="_blank" rel="noopener noreferrer">
-                    <Icon name="external" size={16} />
-                    Website
-                  </a>
-                )}
-                <button
-                  type="button"
-                  class="action done-toggle"
-                  aria-pressed="false"
-                  aria-label={`Done: ${event.title}`}
-                  data-done-toggle
-                >
-                  <span class="done-icon">
-                    <Icon name="circle" size={17} class="icon-off" />
-                    <Icon name="circle-check" size={17} class="icon-on" />
-                  </span>
-                  Done
-                </button>
-              </div>
-            </article>
+            <PlanCard event={event} destination={destination} />
           </li>
         );
       })

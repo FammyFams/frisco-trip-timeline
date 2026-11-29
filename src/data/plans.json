@@ -1,0 +1,346 @@
+{
+  "source": "https://plans.yaylinda.com/",
+  "agenda": "Main plan",
+  "importedAt": "2026-11-29T02:22:15.927Z",
+  "days": [
+    {
+      "date": "2026-11-27",
+      "title": "The Melting Pot",
+      "events": [
+        {
+          "time": "16:00",
+          "when": "From 4 PM",
+          "title": "Airbnb check-in & move-in",
+          "category": "stay",
+          "status": "set",
+          "notes": "No early entry unless the host arranged it. Bring bags and supplies and settle in. Use your private organizer link or Airbnb Trips for arrival details."
+        },
+        {
+          "time": "19:00",
+          "title": "The Melting Pot",
+          "category": "food",
+          "status": "set",
+          "place": "Watters Creek",
+          "address": "935 Watters Creek Blvd N, Allen",
+          "notes": "Reservation confirmed at the Watters Creek location.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=The+Melting+Pot%2C+935+Watters+Creek+Blvd+N%2C+Allen%2C+TX+75013"
+            }
+          ],
+          "booked": true
+        },
+        {
+          "when": "After dinner",
+          "title": "Games at the Airbnb",
+          "category": "family",
+          "status": "optional",
+          "notes": "Hang out, play games and see who wants to join."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Hockey game",
+      "events": [
+        {
+          "when": "Morning",
+          "title": "Frisco Square walk + Renew Coffee",
+          "category": "food",
+          "status": "tentative",
+          "place": "Frisco Square",
+          "address": "8880 Coleman Blvd, Frisco",
+          "notes": "Head out whenever you’re up. Stop at Renew Coffee N Bakery if you feel like it. No set start time.",
+          "maps": [
+            {
+              "label": "Frisco Square map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Frisco+Square%2C+Frisco%2C+TX"
+            },
+            {
+              "label": "Renew Coffee map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Renew+Coffee+N+Bakery%2C+8880+Coleman+Blvd%2C+Frisco%2C+TX+75034"
+            }
+          ]
+        },
+        {
+          "time": "15:30",
+          "end": "16:30",
+          "title": "Hockey game",
+          "category": "sports",
+          "status": "set",
+          "place": "Children’s Health StarCenter Plano",
+          "address": "4020 W Plano Pkwy",
+          "notes": "Anyone who wants to go is welcome.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=Children%E2%80%99s+Health+StarCenter+Plano%2C+4020+W+Plano+Pkwy%2C+Plano%2C+TX+75093"
+            }
+          ]
+        },
+        {
+          "time": "16:45",
+          "end": "18:15",
+          "title": "BearBit + Sweet Hut",
+          "category": "food",
+          "status": "set",
+          "address": "2001 Coit Rd, Plano",
+          "notes": "After hockey. BearBit in Suite 310, then pastries and boba at Sweet Hut in Suite 301, same plaza.",
+          "maps": [
+            {
+              "label": "BearBit map",
+              "url": "https://www.google.com/maps/search/?api=1&query=BearBit+ClawMaster%2C+2001+Coit+Rd+Suite+310%2C+Plano%2C+TX"
+            },
+            {
+              "label": "Sweet Hut map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Sweet+Hut+Bakery+%26+Cafe%2C+2001+Coit+Rd+Suite+301%2C+Plano%2C+TX"
+            }
+          ]
+        },
+        {
+          "time": "18:30",
+          "title": "Stackz Smashburgers",
+          "category": "food",
+          "status": "set",
+          "address": "6959 Lebanon Rd, Suite 123, Frisco",
+          "notes": "Casual burger dinner after BearBit + Sweet Hut.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=Stackz+Smashburgers%2C+6959+Lebanon+Rd+Suite+123%2C+Frisco%2C+TX+75034"
+            }
+          ]
+        },
+        {
+          "time": "23:00",
+          "when": "After 11 PM",
+          "title": "Whataburger drive-through",
+          "category": "food",
+          "status": "tentative",
+          "notes": "Tentative late-night food run. Location to be decided."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Mamani",
+      "events": [
+        {
+          "when": "Morning",
+          "title": "Frisco Square walk + Renew Coffee",
+          "category": "food",
+          "status": "tentative",
+          "place": "Frisco Square",
+          "address": "8880 Coleman Blvd, Frisco",
+          "notes": "Head out whenever you’re up. Stop at Renew Coffee N Bakery if you feel like it. No set start time.",
+          "maps": [
+            {
+              "label": "Frisco Square map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Frisco+Square%2C+Frisco%2C+TX"
+            },
+            {
+              "label": "Renew Coffee map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Renew+Coffee+N+Bakery%2C+8880+Coleman+Blvd%2C+Frisco%2C+TX+75034"
+            }
+          ]
+        },
+        {
+          "when": "Afternoon",
+          "title": "The Clurb",
+          "category": "other",
+          "status": "tentative",
+          "notes": "Tentative, before the 5 PM pickup."
+        },
+        {
+          "time": "17:00",
+          "title": "Pickup at The Derbyshire",
+          "category": "travel",
+          "status": "set",
+          "address": "6142 Frisco Square Blvd, Frisco",
+          "notes": "Meet here for the ride to Mamani.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=The+Derbyshire%2C+6142+Frisco+Square+Blvd%2C+Frisco%2C+TX+75034"
+            }
+          ]
+        },
+        {
+          "time": "17:45",
+          "title": "Mamani",
+          "category": "food",
+          "status": "set",
+          "address": "2681 Howell St, Suite BU4, Dallas",
+          "notes": "Sunday dinner reservation for seven.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=Mamani%2C+2681+Howell+St+Suite+BU4%2C+Dallas%2C+TX"
+            }
+          ],
+          "booked": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Remote work",
+      "events": [
+        {
+          "when": "Morning",
+          "title": "Frisco Square walk + Renew Coffee",
+          "category": "food",
+          "status": "tentative",
+          "place": "Frisco Square",
+          "address": "8880 Coleman Blvd, Frisco",
+          "notes": "Head out whenever you’re up. Stop at Renew Coffee N Bakery if you feel like it. No set start time.",
+          "maps": [
+            {
+              "label": "Frisco Square map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Frisco+Square%2C+Frisco%2C+TX"
+            },
+            {
+              "label": "Renew Coffee map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Renew+Coffee+N+Bakery%2C+8880+Coleman+Blvd%2C+Frisco%2C+TX+75034"
+            }
+          ]
+        },
+        {
+          "when": "No showtime picked",
+          "title": "See Hexed at CUT!",
+          "category": "nightlife",
+          "status": "optional",
+          "address": "6969 US Hwy 380, Frisco",
+          "notes": "See Disney’s Hexed at CUT! by Cinemark in Frisco if people are interested.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=CUT%21+by+Cinemark+Frisco%2C+6969+US+Hwy+380%2C+Frisco%2C+TX+75033"
+            }
+          ]
+        },
+        {
+          "when": "Daytime",
+          "title": "Remote work",
+          "category": "other",
+          "status": "set",
+          "notes": "Fit light hangouts around meetings. The family stays at the Airbnb Monday night."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Airbnb checkout",
+      "events": [
+        {
+          "when": "Morning",
+          "title": "Frisco Square walk + Renew Coffee",
+          "category": "food",
+          "status": "tentative",
+          "place": "Frisco Square",
+          "address": "8880 Coleman Blvd, Frisco",
+          "notes": "Head out whenever you’re up. Stop at Renew Coffee N Bakery if you feel like it. No set start time.",
+          "maps": [
+            {
+              "label": "Frisco Square map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Frisco+Square%2C+Frisco%2C+TX"
+            },
+            {
+              "label": "Renew Coffee map",
+              "url": "https://www.google.com/maps/search/?api=1&query=Renew+Coffee+N+Bakery%2C+8880+Coleman+Blvd%2C+Frisco%2C+TX+75034"
+            }
+          ]
+        },
+        {
+          "time": "11:00",
+          "when": "By 11 AM",
+          "title": "Airbnb checkout",
+          "category": "stay",
+          "status": "set",
+          "notes": "Check out Tuesday morning. Remote work; keep the daytime plans loose."
+        },
+        {
+          "when": "Afternoon / overnight",
+          "title": "Hotel near Dallas Love Field",
+          "category": "stay",
+          "status": "set",
+          "notes": "The family checks in Tuesday afternoon and stays there Tuesday night."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Early flight",
+      "events": [
+        {
+          "when": "Early morning",
+          "title": "Early flight",
+          "category": "travel",
+          "status": "set",
+          "place": "Dallas Love Field",
+          "address": "8008 Herb Kelleher Way",
+          "notes": "Check the airline app privately for departure details.",
+          "maps": [
+            {
+              "label": "Google Maps",
+              "url": "https://www.google.com/maps/search/?api=1&query=Dallas+Love+Field%2C+8008+Herb+Kelleher+Way%2C+Dallas%2C+TX"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "when": "Monday or Tuesday ideas",
+      "title": "Library + videogame museum",
+      "category": "sights",
+      "status": "optional",
+      "address": "8000 and 8004 Dallas Pkwy, Frisco",
+      "notes": "One stop on Dallas Parkway in Frisco: the library is open Monday and Tuesday, 9 AM–9 PM; the National Videogame Museum next door is closed Monday and open Tuesday, 10 AM–5 PM. These are suggestions, not scheduled stops.",
+      "maps": [
+        {
+          "label": "Library map",
+          "url": "https://www.google.com/maps/search/?api=1&query=Frisco+Public+Library%2C+8000+Dallas+Pkwy%2C+Frisco%2C+TX"
+        },
+        {
+          "label": "Museum map",
+          "url": "https://www.google.com/maps/search/?api=1&query=National+Videogame+Museum%2C+8004+Dallas+Pkwy+Suite+300%2C+Frisco%2C+TX"
+        }
+      ]
+    },
+    {
+      "when": "Optional visit",
+      "title": "Frisco Gun Club",
+      "category": "sports",
+      "status": "optional",
+      "notes": "A possible stop for the family. Closed Monday."
+    },
+    {
+      "when": "Monday or Tuesday",
+      "title": "Buc-ee’s",
+      "category": "shopping",
+      "status": "optional",
+      "notes": "A tentative family outing to do on Monday or Tuesday. No day or location has been picked."
+    },
+    {
+      "when": "Monday or Tuesday ideas",
+      "title": "Choose your own outing",
+      "category": "food",
+      "status": "optional",
+      "address": "Frisco Square lunch options",
+      "notes": "Pick whatever sounds fun during the workday. Lunch ideas in Frisco Square: Pizzeria Testa or fish and chips at The Derbyshire. Tuesday is the safer bet for The Derbyshire; check Monday hours before heading over.",
+      "maps": [
+        {
+          "label": "Pizzeria Testa map",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Testa%2C+8660+Church+St%2C+Frisco%2C+TX+75034"
+        },
+        {
+          "label": "The Derbyshire map",
+          "url": "https://www.google.com/maps/search/?api=1&query=The+Derbyshire%2C+6142+Frisco+Square+Blvd%2C+Frisco%2C+TX+75034"
+        }
+      ]
+    }
+  ]
+}

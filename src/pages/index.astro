@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import Day from '../components/Day.astro';
 import Icon from '../components/Icon.astro';
+import PlanCard from '../components/PlanCard.astro';
 import { categories, categoryLabels } from '../lib/categories';
 import { dateParts, formatRange, tripWindow } from '../lib/time';
 
@@ -43,7 +44,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body data-trip-start={span.start} data-trip-end={span.end}>
+  <body data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
     <a class="skip-link" href="#timeline">Skip to the plans</a>
 
     <header class="hero wrap">
@@ -88,6 +89,16 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
             );
           })
         }
+        {
+          trip.ideas.length > 0 && (
+            <li>
+              <a href="#ideas">
+                <span class="dn-date">Not scheduled</span>
+                <span class="dn-title">Ideas</span>
+              </a>
+            </li>
+          )
+        }
       </ol>
     </nav>
 
@@ -122,6 +133,28 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       </div>
 
       {days.map((day, i) => <Day day={day} index={i} destination={trip.destination} timezone={trip.timezone} />)}
+
+      {
+        trip.ideas.length > 0 && (
+          <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+            <header class="day-head">
+              <p class="day-plate">
+                <Icon name="lightbulb" size={16} />
+                <span>Not scheduled</span>
+              </p>
+              <h2 id="ideas-title">Ideas</h2>
+              <p class="day-summary">From the family plans board. Pick any if there's time.</p>
+            </header>
+            <ul class="idea-list">
+              {trip.ideas.map((idea) => (
+                <li class="idea" style={`--cat: var(--c-${idea.category})`}>
+                  <PlanCard event={idea} destination={trip.destination} onTimeline={false} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
     </main>
 
     <footer class="site-footer wrap">
@@ -194,8 +227,60 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         }
       }
 
-      updateLive();
-      setInterval(updateLive, MINUTE);
+      /* ── Red dotted line at the current time ─────────────── */
+
+      const nowLine = document.createElement('div');
+      nowLine.className = 'now-line';
+      nowLine.setAttribute('role', 'img');
+      const clockFormat = new Intl.DateTimeFormat('en-US', {
+        timeZone: document.body.dataset.timezone,
+        hour: 'numeric',
+        minute: '2-digit',
+      });
+
+      function placeNowLine() {
+        const now = Date.now();
+        // The road to mark: the one with a plan happening now, else today's.
+        const current = document.querySelector<HTMLElement>('.stop[data-state="now"]:not([hidden])');
+        let road = current?.closest<HTMLElement>('.road') ?? null;
+        if (!road && now >= tripStart && now < tripEnd) {
+          const today = days[currentDayNumber(now) - 1];
+          road = today?.querySelector<HTMLElement>('.road') ?? null;
+        }
+        if (!road || road.hidden) {
+          nowLine.remove();
+          return;
+        }
+        const timed = [...road.querySelectorAll<HTMLElement>('.stop[data-start]:not([hidden])')];
+        if (!timed.length) {
+          nowLine.remove();
+          return;
+        }
+        let top: number;
+        const inside = timed.find((s) => now >= Number(s.dataset.start) && now < Number(s.dataset.end));
+        if (inside) {
+          // Partway through the plan, in proportion to how much of it has passed.
+          const start = Number(inside.dataset.start);
+          const fraction = (now - start) / (Number(inside.dataset.end) - start);
+          top = inside.offsetTop + Math.min(Math.max(fraction, 0), 1) * inside.offsetHeight;
+        } else {
+          const next = timed.find((s) => Number(s.dataset.start) > now);
+          const last = timed[timed.length - 1];
+          top = next ? next.offsetTop : last.offsetTop + last.offsetHeight;
+        }
+        nowLine.style.top = `${Math.round(top)}px`;
+        nowLine.setAttribute('aria-label', `Current time, ${clockFormat.format(now)}`);
+        if (nowLine.parentElement !== road) road.append(nowLine);
+      }
+
+      function tick() {
+        updateLive();
+        placeNowLine();
+      }
+
+      tick();
+      setInterval(tick, MINUTE);
+      new ResizeObserver(() => placeNowLine()).observe(document.querySelector('main') as HTMLElement);
 
       /* ── Done check-offs, saved on this device ─────────────── */
 
@@ -269,7 +354,10 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
 
       for (const chip of chips) {
         chip.addEventListener('click', () => {
-          const run = () => applyFilter(chip.dataset.filter ?? 'all', chip.dataset.label ?? '');
+          const run = () => {
+            applyFilter(chip.dataset.filter ?? 'all', chip.dataset.label ?? '');
+            placeNowLine();
+          };
           if (!reduceMotion.matches && 'startViewTransition' in document) document.startViewTransition(run);
           else run();
         });
@@ -297,7 +385,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         },
         { rootMargin: '-40% 0px -55% 0px' },
       );
-      days.forEach((day) => observer.observe(day));
+      document.querySelectorAll('.day, .ideas').forEach((section) => observer.observe(section));
     </script>
   </body>
 </html>
