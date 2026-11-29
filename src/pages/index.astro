@@ -92,8 +92,9 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     </nav>
 
     <main id="timeline" class="wrap">
+      {trip.note && <p class="sample-note">{trip.note}</p>}
       {
-        trip.sample && (
+        !trip.note && trip.sample && (
           <p class="sample-note">
             This is a sample plan. Put your real trip in <code>src/data/trip.yaml</code> and set{' '}
             <code>sample: false</code> to hide this note.

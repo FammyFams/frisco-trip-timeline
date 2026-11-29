@@ -26,14 +26,16 @@ days:
       - time: "16:00"          # 24-hour, in quotes
         end: "17:30"           # optional
         title: Tour The Star
-        category: sports       # travel | stay | food | sights | sports | family | shopping | nightlife
+        category: sports       # travel | stay | food | sights | sports | family | shopping | nightlife | other
         place: The Star in Frisco   # becomes a Google Maps link
         notes: Reserve a tour time ahead.
         link: https://example.com   # optional website / tickets
         booked: true           # optional "Booked" tag
 ```
 
-Leave out `time` for a flexible, do-it-whenever plan. The current file holds a **sample** itinerary. Replace it with your real plans, then set `sample: false` to hide the sample banner.
+Leave out `time` for a flexible, do-it-whenever plan. A top-level `note:` shows a short message above the timeline (handy for "still filling this in").
+
+The current trip (Frisco Thanksgiving, Nov 23–28, 2026) was built from a Google Maps Timeline export. Stops titled "Stop in …" with the note "Name to come" are places that still need a name: change the title, pick a category, and add `place` to get a map link.
 
 If something in the file is the wrong shape (for example `time: 4pm`), the build stops and names the exact field to fix.
 

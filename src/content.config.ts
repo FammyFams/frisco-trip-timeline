@@ -14,7 +14,7 @@ const event = z.object({
   /** Optional end time, 24-hour "HH:MM". */
   end: clock.optional(),
   title: z.string(),
-  category: z.enum(categories).default('sights'),
+  category: z.enum(categories).default('other'),
   /** Place name. Becomes a Google Maps link. */
   place: z.string().optional(),
   /** Exact address, if the place name alone won't find it on a map. */
@@ -46,6 +46,8 @@ const trip = defineCollection({
     timezone: z.string().default('America/Chicago'),
     /** Shows a banner saying this is placeholder data. */
     sample: z.boolean().default(false),
+    /** Optional note shown above the timeline, e.g. what's still missing. */
+    note: z.string().optional(),
     homeBase: z
       .object({
         name: z.string(),

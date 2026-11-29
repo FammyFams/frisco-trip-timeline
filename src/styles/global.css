@@ -28,6 +28,7 @@
   --c-family: #be2b6e;
   --c-shopping: #85570f;
   --c-nightlife: #4038b5;
+  --c-other: #586064;
 
   --font: 'Overpass Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -58,6 +59,7 @@
     --c-family: #ff7eb0;
     --c-shopping: #e2b45b;
     --c-nightlife: #9b96ff;
+    --c-other: #a3abae;
   }
 }
 

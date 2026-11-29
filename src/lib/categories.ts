@@ -7,6 +7,7 @@ export const categories = [
   'family',
   'shopping',
   'nightlife',
+  'other',
 ] as const;
 
 export type Category = (typeof categories)[number];
@@ -20,4 +21,5 @@ export const categoryLabels: Record<Category, string> = {
   family: 'Family',
   shopping: 'Shopping',
   nightlife: 'Night out',
+  other: 'Stop',
 };

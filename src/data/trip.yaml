@@ -1,120 +1,164 @@
 # ─────────────────────────────────────────────────────────────
 #  Your trip lives here. Edit this file and the site rebuilds.
 #
-#  • Times are 24-hour and in quotes: "09:00", "18:30".
+#  • Times are 24-hour, Central time, and in quotes: "09:00".
 #  • Leave out `time` for flexible, do-it-whenever plans.
 #  • category: travel | stay | food | sights | sports | family |
-#              shopping | nightlife
+#              shopping | nightlife | other
 #  • `place` becomes a Google Maps link; add `address` if the
 #    name alone doesn't find the right spot.
-#  • Set `booked: true` once tickets or a reservation are confirmed.
 #
-#  Everything below is a SAMPLE plan. Swap in your real dates and
-#  plans, then set `sample: false` to hide the banner.
+#  Built from Google Maps Timeline (Nov 23–28, 2026). Stops marked
+#  "Name to come" still need a real name: change the title, set a
+#  category, and add `place` to get a map link.
 # ─────────────────────────────────────────────────────────────
 
-title: Frisco Weekend
-subtitle: Three days of football, games, and Texas-sized fun.
+title: Frisco Thanksgiving
+subtitle: A week in North Texas for Thanksgiving 2026.
 destination: Frisco, Texas
 timezone: America/Chicago
-sample: true
-
-homeBase:
-  name: Omni Frisco Hotel at The Star
+note: Built from Google Maps Timeline. Stops marked “Name to come” still need names; more details are on the way.
 
 days:
-  - date: 2026-12-18
-    title: Touchdown in Frisco
-    summary: Land, settle in, and spend the evening around The Star.
+  - date: 2026-11-23
+    title: Portland to Frisco
+    summary: An evening flight into Dallas Love Field, then the drive north.
     events:
-      - time: "10:30"
-        title: Land at DFW
+      - time: "15:23"
+        end: "18:16"
+        title: Portland airport
         category: travel
-        place: DFW International Airport
-        notes: Pick up the rental car. Frisco is roughly 40 minutes north.
-      - time: "12:00"
-        end: "13:00"
-        title: Lunch on the way in
-        category: food
-        place: Frisco Fresh Market
-      - time: "15:00"
-        title: Hotel check-in
+        place: Portland International Airport
+        address: Portland International Airport, Portland, OR
+        notes: That's 1:23 to 4:16 PM Portland time.
+      - time: "18:16"
+        end: "22:03"
+        title: Flight to Dallas
+        category: travel
+        notes: About 1,600 miles.
+      - time: "22:03"
+        end: "22:25"
+        title: Landed at Dallas Love Field
+        category: travel
+        place: Dallas Love Field
+        address: Dallas Love Field, Dallas, TX
+      - time: "22:29"
+        end: "22:50"
+        title: Stop near Love Field
+        category: other
+        notes: Name to come.
+      - time: "23:54"
+        end: "00:56"
+        title: Stop in Frisco
+        category: other
+        notes: Name to come.
+
+  - date: 2026-11-24
+    title: Around Frisco
+    summary: Errands around town, then Plano, McKinney, and The Star before heading north.
+    events:
+      - time: "01:03"
+        end: "10:15"
+        title: Overnight in Frisco
         category: stay
-        place: Omni Frisco Hotel at The Star
-        booked: true
-      - time: "16:00"
-        end: "17:30"
-        title: Tour The Star
+        notes: Name to come.
+      - time: "10:20"
+        end: "10:42"
+        title: Stop in Frisco
+        category: other
+        notes: Name to come.
+      - time: "11:29"
+        end: "12:03"
+        title: Stop in Frisco
+        category: other
+        notes: Name to come.
+      - time: "12:10"
+        end: "12:58"
+        title: Stop in Frisco
+        category: other
+        notes: Name to come.
+      - time: "13:13"
+        end: "14:47"
+        title: Stop in Plano
+        category: other
+        notes: Name to come.
+      - time: "15:15"
+        end: "15:43"
+        title: Downtown McKinney
+        category: sights
+        place: Historic Downtown McKinney
+        address: Historic Downtown McKinney, McKinney, TX
+        notes: Best guess from the location. Confirm or rename.
+      - time: "16:14"
+        end: "17:04"
+        title: The Star in Frisco
         category: sports
         place: The Star in Frisco
-        notes: Dallas Cowboys headquarters. Reserve a tour time ahead.
-      - time: "19:00"
-        title: Dinner in The Star District
-        category: food
-        place: The Star District
-        notes: Walk over from the hotel. Plenty of options to choose from.
-
-  - date: 2026-12-19
-    title: Universal Kids Resort
-    summary: A full day at the new park, then dinner downtown.
-    events:
-      - time: "08:00"
-        end: "08:45"
-        title: Breakfast at the hotel
-        category: food
-        place: Omni Frisco Hotel at The Star
-      - time: "09:00"
-        end: "15:30"
-        title: Universal Kids Resort
-        category: family
-        place: Universal Kids Resort
-        notes: Opened July 2026. Buy tickets ahead and check the park hours for the day.
-        link: https://www.visitfrisco.com/universal-kids-resort
-      - time: "16:00"
-        end: "18:00"
-        title: Pool and downtime
-        category: stay
-        notes: Recharge before dinner.
-      - time: "18:30"
-        end: "20:00"
-        title: Dinner in the Rail District
-        category: food
-        place: Frisco Rail District
-        notes: Historic downtown Main Street.
-      - time: "20:15"
-        title: Evening stroll at Frisco Square
-        category: nightlife
-        place: Frisco Square
-        notes: Look for holiday lights around the square.
-
-  - date: 2026-12-20
-    title: Games, golf & home
-    summary: Retro arcades, a putting course, then the flight out.
-    events:
-      - time: "09:30"
-        end: "11:30"
-        title: National Videogame Museum
-        category: sights
-        place: National Videogame Museum
-        notes: Classic consoles and a playable arcade.
-      - time: "12:00"
-        end: "13:00"
-        title: Lunch at PGA Frisco
-        category: food
-        place: Omni PGA Frisco Resort
-      - time: "13:00"
-        end: "14:30"
-        title: Putting course
-        category: sports
-        place: Omni PGA Frisco Resort
-        notes: Fields Ranch here hosts the 2027 PGA Championship.
-      - title: Souvenir run
-        category: shopping
-        notes: Whenever there's a free hour. Maybe Cowboys gear from The Star?
-      - time: "15:30"
-        title: Drive back to DFW
-        category: travel
-        place: DFW International Airport
+        notes: Best guess from the location. Confirm or rename.
       - time: "17:45"
-        title: Flight home
-        category: travel
+        title: Staying north of Frisco
+        category: stay
+        notes: Home base through Friday morning. Name to come.
+
+  - date: 2026-11-25
+    title: Day before Thanksgiving
+    summary: A couple of quick trips out from the house.
+    events:
+      - time: "11:26"
+        end: "12:04"
+        title: Stop north of Frisco
+        category: other
+        notes: Name to come.
+      - time: "15:32"
+        end: "15:56"
+        title: Stop north of Frisco
+        category: other
+        notes: Name to come.
+
+  - date: 2026-11-26
+    title: Thanksgiving
+    summary: The big day, at the house.
+    events:
+      - time: "14:30"
+        title: Thanksgiving
+        category: family
+        notes: Spent the rest of the day at the house.
+
+  - date: 2026-11-27
+    title: Black Friday
+    summary: Back to Frisco, then a long evening out in Allen.
+    events:
+      - time: "16:49"
+        end: "18:24"
+        title: Stop in Frisco
+        category: other
+        notes: Name to come.
+      - time: "18:50"
+        end: "22:24"
+        title: Evening in Allen
+        category: other
+        notes: About three and a half hours. Name to come.
+      - time: "23:07"
+        title: Overnight in Frisco
+        category: stay
+        notes: Name to come.
+
+  - date: 2026-11-28
+    title: Plano and back
+    summary: An afternoon down in south Plano.
+    events:
+      - time: "14:33"
+        end: "15:32"
+        title: Stop in Frisco
+        category: other
+        notes: Name to come.
+      - time: "16:03"
+        end: "16:48"
+        title: Stop in Plano
+        category: other
+        notes: Name to come.
+      - time: "16:54"
+        end: "18:05"
+        title: Stop in Plano
+        category: other
+        notes: Name to come.
