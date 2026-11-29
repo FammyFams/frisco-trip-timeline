@@ -2,7 +2,7 @@
 
 A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with [Astro](https://astro.build) and hosted on GitHub Pages.
 
-**Live site:** https://fammyfams.github.io/frisco-trip-timeline/ (once Pages is turned on; see [Deploying](#deploying))
+**Live site:** https://fammyfams.github.io/frisco-trip-timeline/ (hosted on GitHub Pages; updates automatically on every push to `main`)
 
 - Every plan shows its time, a category, notes, a Google Maps link, and an optional website or booking link.
 - Before the trip, the header counts down the days. During the trip it highlights what's **happening now** and what's **up next** (in Frisco local time), and fades plans that are over.
@@ -63,7 +63,7 @@ python3 .claude/skills/webapp-testing/scripts/with_server.py \
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the site with the official `withastro/action` and publishes it to GitHub Pages on every push to `main`.
 
-Before the first deploy, turn Pages on: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Pages is set to **Settings → Pages → Build and deployment → Source: GitHub Actions**. No other host is used; if Vercel or a similar service emails you offering to deploy this repo, you can ignore it.
 
 The site's address is set in [`astro.config.mjs`](astro.config.mjs) (`site` + `base`). If you move to a custom domain, set `site` to that domain and remove `base`.
 
