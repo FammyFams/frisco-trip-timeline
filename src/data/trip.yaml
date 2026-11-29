@@ -48,7 +48,7 @@ nights:
 days:
   - date: 2026-11-23
     title: Portland to Frisco
-    summary: An evening flight into Dallas Love Field, then the drive north to Comfort Suites in Frisco.
+    summary: An evening flight into Dallas Love Field, the drive north to Comfort Suites, then late drinks at The Derbyshire.
     events:
       - time: "15:23"
         placeId: ChIJ0SDcdKqglVQRPVwOOJN22ls
@@ -83,11 +83,12 @@ days:
         category: stay
         place: Comfort Suites
       - time: "23:54"
-        placeId: ChIJf1_g5u89TIYRvTu14_rV4mI
         end: "00:56"
-        title: Stop in Frisco
-        category: other
-        notes: Name to come.
+        title: The Derbyshire
+        category: nightlife
+        place: The Derbyshire
+        address: 6142 Frisco Square Blvd, Frisco, TX
+        notes: Late drinks on Frisco Square, probably at The Derbyshire.
 
   - date: 2026-11-24
     title: Around Frisco
