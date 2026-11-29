@@ -92,7 +92,7 @@ days:
 
   - date: 2026-11-24
     title: Around Frisco
-    summary: Costco and Target, a stop in Plano, Downtown McKinney, and ramen at Wabi at The Star, then on to Sean's parents'.
+    summary: Costco, Target, coffee at Renew, an escape room in Plano, Downtown McKinney, and ramen at Wabi, then on to Sean's parents'.
     events:
       - time: "10:20"
         end: "10:42"
@@ -107,17 +107,17 @@ days:
         place: Target
         address: Target, 4885 Eldorado Pkwy, Frisco, TX
       - time: "12:10"
-        placeId: ChIJx7m4moU9TIYR3OO8P0ifEsU
         end: "12:58"
-        title: Stop in Frisco
-        category: other
-        notes: Name to come. It's right by Panj Tara on Coleman Blvd.
+        title: Renew Coffee N Bakery
+        category: food
+        place: Renew Coffee N Bakery
+        address: Renew Coffee N Bakery, 8880 Coleman Blvd, Frisco, TX 75034
       - time: "13:13"
-        placeId: ChIJy3TGE9k8TIYR3da3JmnH9Hw
         end: "14:47"
-        title: Stop in Plano
-        category: other
-        notes: Name to come. It's right by Red Door Escape Room on Rasor Blvd.
+        title: Red Door Escape Room
+        category: family
+        place: Red Door Escape Room
+        address: Red Door Escape Room, 8103 Rasor Blvd, Plano, TX
       - time: "15:15"
         placeId: ChIJQQYXuEkSTIYRWTUMelhW5GE
         end: "15:43"
