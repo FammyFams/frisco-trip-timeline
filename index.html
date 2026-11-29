@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frisco Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Trip journal</p>
+    <h1>Frisco, Texas</h1>
+    <p class="dates">November 2026</p>
+  </header>
+
+  <nav class="days-nav" aria-label="Jump to a day">
+    <a href="#day-1">Day 1</a>
+    <a href="#day-2">Day 2</a>
+    <a href="#day-3">Day 3</a>
+  </nav>
+
+  <main>
+    <!--
+      Add a day: copy one <article class="day"> block, change its id,
+      title and date, and add a matching link in the nav above.
+      Photos go in the images/ folder.
+    -->
+
+    <article class="day" id="day-1">
+      <div class="day-head">
+        <span class="day-num">01</span>
+        <div>
+          <h2>Arrival</h2>
+          <time>Day 1</time>
+        </div>
+      </div>
+      <p>Write about the first day here.</p>
+      <ul class="stops">
+        <li><strong>Stop</strong> — a short note about it</li>
+      </ul>
+      <div class="gallery">
+        <!-- <figure><img src="images/day1-1.jpg" alt="Describe the photo"><figcaption>Caption</figcaption></figure> -->
+      </div>
+    </article>
+
+    <article class="day" id="day-2">
+      <div class="day-head">
+        <span class="day-num">02</span>
+        <div>
+          <h2>Exploring</h2>
+          <time>Day 2</time>
+        </div>
+      </div>
+      <p>Write about the second day here.</p>
+      <ul class="stops">
+        <li><strong>Stop</strong> — a short note about it</li>
+      </ul>
+      <div class="gallery"></div>
+    </article>
+
+    <article class="day" id="day-3">
+      <div class="day-head">
+        <span class="day-num">03</span>
+        <div>
+          <h2>Heading home</h2>
+          <time>Day 3</time>
+        </div>
+      </div>
+      <p>Write about the last day here.</p>
+      <ul class="stops">
+        <li><strong>Stop</strong> — a short note about it</li>
+      </ul>
+      <div class="gallery"></div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Frisco trip · 2026</p>
+  </footer>
+</body>
+</html>

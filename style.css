@@ -1,0 +1,142 @@
+:root {
+  --bg: #faf7f2;
+  --ink: #1f1d1a;
+  --muted: #6b655c;
+  --accent: #c2541b;
+  --card: #ffffff;
+  --line: #e7e1d7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161412;
+    --ink: #f1ece4;
+    --muted: #a39b8f;
+    --accent: #f08a4b;
+    --card: #201d1a;
+    --line: #34302b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Inter", system-ui, sans-serif;
+}
+
+.hero {
+  padding: 18vh 6vw 10vh;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+h1, h2 { font-family: "Fraunces", Georgia, serif; }
+
+h1 {
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  margin: 0;
+}
+
+.dates { color: var(--muted); margin-top: 1rem; }
+
+.days-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.75rem 6vw;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.days-nav a {
+  flex: none;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.days-nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 6vw 4rem;
+}
+
+.day {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 4rem;
+}
+
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.day-num {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+h2 { font-size: 1.9rem; margin: 0; line-height: 1.1; }
+
+time { color: var(--muted); font-size: 0.9rem; }
+
+.stops { padding-left: 1.2rem; }
+.stops li { margin: 0.35rem 0; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.gallery:empty { display: none; }
+
+figure { margin: 0; }
+
+figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 2rem;
+}
