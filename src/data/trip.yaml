@@ -8,7 +8,7 @@
 #  • `place` becomes a Google Maps link; add `address` if the
 #    name alone doesn't find the right spot.
 #
-#  Days here come from Google Maps Timeline (Nov 23–28, 2026).
+#  Days here come from Google Maps Timeline (Nov 23–29, 2026).
 #  Later days come from the family plans board via
 #  `node scripts/import-plans.cjs` (src/data/plans.json); a date in
 #  this file always wins over the board. Stops marked "Name to come"
@@ -88,7 +88,7 @@ days:
         category: nightlife
         place: The Derbyshire
         address: 6142 Frisco Square Blvd, Frisco, TX
-        notes: Late drinks on Frisco Square, probably at The Derbyshire.
+        notes: Late drinks on Frisco Square.
 
   - date: 2026-11-24
     title: Around Frisco
@@ -180,7 +180,7 @@ days:
 
   - date: 2026-11-28
     title: Hockey game
-    summary: A walk around Frisco Square, hockey in Plano, then BearBit, Sweet Hut, and burgers.
+    summary: A walk around Frisco Square, hockey in Plano, BearBit and Sweet Hut, burgers, Baskin-Robbins, and a nightcap at The Derbyshire.
     events:
       - time: "12:57"
         end: "14:33"
@@ -220,16 +220,28 @@ days:
           - label: "Sweet Hut map"
             url: "https://www.google.com/maps/search/?api=1&query=Sweet+Hut+Bakery+%26+Cafe%2C+2001+Coit+Rd+Suite+301%2C+Plano%2C+TX"
       - time: "18:24"
-        end: "18:40"
+        end: "19:44"
         title: Stackz Smashburgers
         category: food
         address: 6959 Lebanon Rd, Suite 123, Frisco, TX
         maps:
           - label: "Google Maps"
             url: "https://www.google.com/maps/search/?api=1&query=Stackz+Smashburgers%2C+6959+Lebanon+Rd+Suite+123%2C+Frisco%2C+TX+75034"
-      - time: "23:00"
-        when: After 11 PM
-        title: Whataburger drive-through
+      - time: "19:50"
+        end: "20:31"
+        title: Baskin-Robbins
         category: food
-        status: tentative
-        notes: Tentative late-night food run. Location to be decided.
+        place: Baskin-Robbins
+        address: Baskin-Robbins, Panther Creek Pkwy, Frisco, TX
+        notes: Ice cream instead of the Whataburger run.
+      - time: "20:44"
+        end: "23:45"
+        title: Back at the Airbnb
+        category: stay
+      - time: "23:45"
+        end: "00:13"
+        title: The Derbyshire
+        category: nightlife
+        place: The Derbyshire
+        address: 6142 Frisco Square Blvd, Frisco, TX
+        notes: Back for another round.
