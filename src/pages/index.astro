@@ -245,6 +245,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
 
       // Rough hours for plans without a clock time, so the now-line lands in the right place among them.
       const WHEN_HOURS: [RegExp, number][] = [
+        [/late morning/i, 10],
         [/early/i, 5],
         [/all day/i, 0],
         [/morning/i, 8],

@@ -274,15 +274,24 @@ days:
 
   - date: 2026-11-30
     addToBoard: true
+    title: Paris day trip
+    summary: A day trip to Paris, Texas, with a Buc-ee's stop on the way. About 80% sure.
     events:
-      - when: Day trip
+      - title: Remote work
+        skip: true
+      - time: "08:00"
+        end: "09:00"
+        title: Wake up
+        category: stay
+        notes: Sometime between 8 and 9.
+      - when: Late morning
         title: Stop at Buc-ee's
         category: food
         status: tentative
         place: Buc-ee's Melissa
         address: Buc-ee's, Melissa, TX
         notes: On US-75 in Melissa, on the way to Paris. About 80% sure.
-      - when: Day trip
+      - when: Afternoon
         title: Drive to Paris, Texas
         category: sights
         status: tentative

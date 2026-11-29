@@ -77,6 +77,7 @@ function withKnownPlace(known: KnownPlace[]) {
  */
 /** Rough order for plans: clock time if there is one, else a typical hour for words like "Morning". */
 const WHEN_MINUTES: [RegExp, number][] = [
+  [/late morning/i, 10 * 60],
   [/early/i, 5 * 60],
   [/all day/i, 0],
   [/morning/i, 8 * 60],
@@ -103,18 +104,23 @@ function mergeTrip(text: string) {
     const { addToBoard, ...day } = d;
     const board = addToBoard ? boardDays.get(String(day.date)) : undefined;
     if (!board) return day;
-    // A plan here with the same title as a board plan updates that plan (say, to give it a real time).
-    const own = (day.events ?? []) as (PlanEvent & { time?: string; when?: string })[];
+    // A plan here with the same title as a board plan updates that plan (say, to give it a real time),
+    // or drops it with `skip: true`.
+    const own = (day.events ?? []) as (PlanEvent & { time?: string; when?: string; skip?: boolean })[];
     const sameTitle = (a: PlanEvent, b: PlanEvent) => a.title.toLowerCase() === b.title.toLowerCase();
-    const updated = board.events.map((b) => {
+    const skipped = own.filter((e) => e.skip);
+    const updated = board.events.filter((b) => !skipped.some((e) => sameTitle(e, b))).map((b) => {
       const mine = own.find((e) => sameTitle(e, b));
       if (!mine) return b;
       const { when, ...rest } = { ...b, ...mine } as typeof mine;
       return mine.time && !mine.when ? rest : { ...rest, when };
     });
-    const added = own.filter((e) => !board.events.some((b) => sameTitle(e, b)));
+    const added = own.filter((e) => !e.skip && !board.events.some((b) => sameTitle(e, b)));
     const events = [...updated, ...added] as { time?: string; when?: string }[];
-    return { summary: boardSummary, ...board, ...day, events: events.sort((a, b) => sortKey(a) - sortKey(b)) };
+    // Same rough time: a plan with a clock time goes first.
+    const order = (a: (typeof events)[number], b: (typeof events)[number]) =>
+      sortKey(a) - sortKey(b) || Number(!a.time) - Number(!b.time);
+    return { summary: boardSummary, ...board, ...day, events: events.sort(order) };
   });
   const covered = new Set(days.map((d) => String(d.date)));
   const upcoming = (plans.days as PlanDay[])
