@@ -5,9 +5,13 @@ A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with
 **Live site:** https://fammyfams.github.io/frisco-trip-timeline/ (once Pages is turned on; see [Deploying](#deploying))
 
 - Every plan shows its time, a category, notes, a Google Maps link, and an optional website or booking link.
-- Before the trip, the header counts down the days. During the trip it highlights what's **happening now** and what's **up next** (in Frisco local time), and dims plans that are done.
+- Before the trip, the header counts down the days. During the trip it highlights what's **happening now** and what's **up next** (in Frisco local time), and fades plans that are over.
+- **Filter** the timeline by type (food, sports, family, and so on).
+- **Check off** plans as you do them. Check-offs are saved on that phone or computer.
+- **Add trip to calendar** downloads every plan as a calendar file (`trip.ics`).
 - It works on phones, follows the device's light or dark mode, and prints cleanly.
-- The page ships almost no JavaScript: just a small script for the live highlights.
+
+The look is based on Texas highway signs; see [DESIGN.md](DESIGN.md).
 
 ## Editing the trip
 
@@ -44,6 +48,17 @@ npm run build     # outputs to dist/
 npm run preview   # serves the built site
 ```
 
+### Click-through test
+
+[`tests/clickthrough.py`](tests/clickthrough.py) drives the built site in a headless browser. It filters, checks plans off, downloads the calendar, and fakes the clock to mid-trip to check the live highlights. It needs Python Playwright (`pip install playwright`).
+
+```bash
+npm run build
+python3 .claude/skills/webapp-testing/scripts/with_server.py \
+  --server "npx astro preview --port 4321" --port 4321 \
+  -- python3 tests/clickthrough.py
+```
+
 ## Deploying
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the site with the official `withastro/action` and publishes it to GitHub Pages on every push to `main`.
@@ -56,15 +71,19 @@ The site's address is set in [`astro.config.mjs`](astro.config.mjs) (`site` + `b
 
 ```
 src/
-  data/trip.yaml        ← the itinerary (edit this)
-  content.config.ts     ← schema that checks trip.yaml
-  pages/index.astro     ← the page + live "now" script
-  components/Day.astro  ← one day of the timeline
-  components/Icon.astro ← category icons
-  lib/time.ts           ← date/time formatting and time-zone math
-  styles/global.css     ← all styles (light + dark)
+  data/trip.yaml          ← the itinerary (edit this)
+  content.config.ts       ← schema that checks trip.yaml
+  pages/index.astro       ← the page, plus the script for live status, filters, and check-offs
+  pages/trip.ics.ts       ← builds the calendar file
+  components/Day.astro    ← one day of the timeline
+  components/Icon.astro   ← icons
+  lib/time.ts             ← date/time formatting and time-zone math
+  lib/categories.ts       ← plan types and their labels
+  styles/global.css       ← all styles (light + dark)
+tests/clickthrough.py     ← browser test
+.claude/skills/           ← Claude Code skills used on this project (see its README)
 ```
 
 ## Credits
 
-Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Bricolage Grotesque and Inter (SIL Open Font License), self-hosted via Fontsource.
+Icons from [Lucide](https://lucide.dev) (ISC license). Font: Overpass (SIL Open Font License), self-hosted via Fontsource.

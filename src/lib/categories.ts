@@ -1,0 +1,23 @@
+export const categories = [
+  'travel',
+  'stay',
+  'food',
+  'sights',
+  'sports',
+  'family',
+  'shopping',
+  'nightlife',
+] as const;
+
+export type Category = (typeof categories)[number];
+
+export const categoryLabels: Record<Category, string> = {
+  travel: 'Travel',
+  stay: 'Stay',
+  food: 'Food',
+  sights: 'Sights',
+  sports: 'Sports',
+  family: 'Family',
+  shopping: 'Shopping',
+  nightlife: 'Night out',
+};

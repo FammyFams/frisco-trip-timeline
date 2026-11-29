@@ -2,19 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
-
-export const categories = [
-  'travel',
-  'stay',
-  'food',
-  'sights',
-  'sports',
-  'family',
-  'shopping',
-  'nightlife',
-] as const;
-
-export type Category = (typeof categories)[number];
+import { categories } from './lib/categories';
 
 const clock = z
   .string()

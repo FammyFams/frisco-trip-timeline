@@ -9,8 +9,10 @@ import shoppingBag from 'lucide-static/icons/shopping-bag.svg?raw';
 import moonStar from 'lucide-static/icons/moon-star.svg?raw';
 import mapPin from 'lucide-static/icons/map-pin.svg?raw';
 import arrowUpRight from 'lucide-static/icons/arrow-up-right.svg?raw';
-import calendar from 'lucide-static/icons/calendar.svg?raw';
-import info from 'lucide-static/icons/info.svg?raw';
+import arrowUp from 'lucide-static/icons/arrow-up.svg?raw';
+import circle from 'lucide-static/icons/circle.svg?raw';
+import circleCheck from 'lucide-static/icons/circle-check.svg?raw';
+import calendarPlus from 'lucide-static/icons/calendar-plus.svg?raw';
 
 const icons = {
   travel: plane,
@@ -23,8 +25,10 @@ const icons = {
   nightlife: moonStar,
   pin: mapPin,
   external: arrowUpRight,
-  calendar,
-  info,
+  'arrow-up': arrowUp,
+  circle,
+  'circle-check': circleCheck,
+  'calendar-plus': calendarPlus,
 };
 
 export type IconName = keyof typeof icons;
@@ -32,15 +36,19 @@ export type IconName = keyof typeof icons;
 interface Props {
   name: IconName;
   size?: number;
+  stroke?: number;
+  class?: string;
 }
 
-const { name, size = 18 } = Astro.props;
+const { name, size = 18, stroke = 2, class: className } = Astro.props;
 
-// Strip the license comment and size the SVG; it's decorative, so hide it from screen readers.
+// Strip the license comment and size the SVG; icons are decorative, so hide them from screen readers.
 const svg = icons[name]
   .replace(/<!--[\s\S]*?-->/, '')
   .replace(/width="24"/, `width="${size}"`)
   .replace(/height="24"/, `height="${size}"`)
+  .replace(/stroke-width="2"/, `stroke-width="${stroke}"`)
+  .replace(/class="([^"]*)"/, `class="$1${className ? ` ${className}` : ''}"`)
   .replace('<svg', '<svg aria-hidden="true" focusable="false"');
 ---
 
