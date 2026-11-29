@@ -271,3 +271,21 @@ days:
         title: The Clurb
         status: set
         notes: Before the 5 PM pickup.
+
+  - date: 2026-11-30
+    addToBoard: true
+    events:
+      - when: Day trip
+        title: Stop at Buc-ee's
+        category: food
+        status: tentative
+        place: Buc-ee's Melissa
+        address: Buc-ee's, Melissa, TX
+        notes: On US-75 in Melissa, on the way to Paris. About 80% sure.
+      - when: Day trip
+        title: Drive to Paris, Texas
+        category: sights
+        status: tentative
+        place: Paris, Texas
+        address: Paris, TX
+        notes: About 1 hr 45 min northeast of Frisco. Home of the Eiffel Tower with a red cowboy hat. About 80% sure.
