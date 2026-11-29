@@ -72,6 +72,7 @@ const markerIcon = (when = ''): IconName => {
             data-plan-status={event.status}
             data-private={event.private ? '' : undefined}
             data-start={w?.start}
+            data-when={event.when}
             data-end={w?.end}
             style={`--cat: var(--c-${event.category})`}
           >

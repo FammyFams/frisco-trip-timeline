@@ -85,6 +85,7 @@ with sync_playwright() as p:
     check("countdown plate before the trip", status.endswith("to go"), status)
     check("no live highlights before the trip", page.locator(".stop[data-state]").count() == 0)
     check("no now-line before the trip", page.locator(".now-line").count() == 0)
+    check("no Jump to now button before the trip", not page.locator("[data-jump-now]").is_visible())
     page.screenshot(path=f"{OUT}/desktop-light-hero.png")
 
     # Google Maps buttons: every place gets one, except private places (homes, the Airbnb)
@@ -160,6 +161,22 @@ with sync_playwright() as p:
         target["start"],
     )
     check("red now-line sits inside the current plan", bool(line) and line["sameRoad"] and line["within"], str(line))
+    page.evaluate("document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0)")
+    page.wait_for_timeout(300)
+    jump = page.locator("[data-jump-now]")
+    check("Jump to now button shows when the now-line is off screen", jump.is_visible())
+    jump.click()
+    # Smooth scrolling down a long page takes a moment; wait for it to settle.
+    line_top, last = None, None
+    for _ in range(30):
+        page.wait_for_timeout(150)
+        line_top = page.evaluate("document.querySelector('.now-line').getBoundingClientRect().top")
+        if last is not None and abs(line_top - last) < 1:
+            break
+        last = line_top
+    vh = page.evaluate("window.innerHeight")
+    check("Jump to now scrolls the now-line into view", 0 < line_top < vh, f"line at {line_top:.0f}px of {vh}")
+    check("Jump to now hides once the line is on screen", not jump.is_visible())
     nxt = page.locator('.stop[data-state="next"] h3')
     check("next plan is marked", nxt.count() == (1 if later else 0), nxt.all_inner_texts()[0] if nxt.count() else "none")
     status.click()

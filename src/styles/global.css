@@ -854,6 +854,47 @@ code {
   box-shadow: 0 0 0 2px var(--asphalt);
 }
 
+/* Floating "Jump to now" button, tied to the red now-line */
+.jump-now {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--concrete);
+  font: inherit;
+  font-weight: 750;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.jump-now:active {
+  transform: scale(0.96);
+}
+
+.jump-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--now);
+}
+
+.jump-arrow {
+  display: none;
+}
+
+.jump-now[data-dir='down'] .jump-arrow[data-dir='down'],
+.jump-now[data-dir='up'] .jump-arrow[data-dir='up'] {
+  display: grid;
+}
+
 /* ── Ideas (not scheduled) ──────────────────────────────── */
 .ideas .day-plate {
   align-items: center;
@@ -934,6 +975,7 @@ code {
 
 @media print {
   .day-nav,
+  .jump-now,
   .sign-base,
   .about-actions,
   .stop-actions,

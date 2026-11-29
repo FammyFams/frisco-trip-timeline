@@ -142,6 +142,13 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       <p>Built with Astro. Icons by Lucide.</p>
     </footer>
 
+    <button type="button" class="jump-now" data-jump-now hidden>
+      <span class="jump-dot" aria-hidden="true"></span>
+      Jump to now
+      <span class="jump-arrow" data-dir="down"><Icon name="arrow-down" size={18} stroke={2.5} /></span>
+      <span class="jump-arrow" data-dir="up"><Icon name="arrow-up" size={18} stroke={2.5} /></span>
+    </button>
+
     <script>
       const MINUTE = 60_000;
       const HOUR = 60 * MINUTE;
@@ -234,6 +241,24 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         minute: '2-digit',
       });
 
+      // Rough hours for plans without a clock time, so the now-line lands in the right place among them.
+      const WHEN_HOURS: [RegExp, number][] = [
+        [/early/i, 5],
+        [/all day/i, 0],
+        [/morning/i, 8],
+        [/daytime/i, 9],
+        [/afternoon/i, 13],
+        [/evening|after dinner/i, 19],
+        [/night|late|after 1[01]/i, 22],
+      ];
+
+      function approxStart(stop: HTMLElement, dayStart: number): number | null {
+        if (stop.dataset.start) return Number(stop.dataset.start);
+        const when = stop.dataset.when ?? '';
+        const hit = WHEN_HOURS.find(([re]) => re.test(when));
+        return hit && !Number.isNaN(dayStart) ? dayStart + hit[1] * HOUR : null;
+      }
+
       function placeNowLine() {
         const now = Date.now();
         // The road to mark: the one with a plan happening now, else today's.
@@ -247,36 +272,77 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           nowLine.remove();
           return;
         }
-        const timed = [...road.querySelectorAll<HTMLElement>('.stop[data-start]:not([hidden])')];
-        if (!timed.length) {
+        const all = [...road.querySelectorAll<HTMLElement>('.stop:not([hidden])')];
+        const dayStart = Number(road.closest<HTMLElement>('.day')?.dataset.dayStart);
+        const starts = all.map((s) => approxStart(s, dayStart));
+        if (!all.length || starts.every((t) => t === null)) {
           nowLine.remove();
           return;
         }
         let top: number;
-        const inside = timed.find((s) => now >= Number(s.dataset.start) && now < Number(s.dataset.end));
+        const inside = all.find(
+          (s) => s.dataset.start && now >= Number(s.dataset.start) && now < Number(s.dataset.end),
+        );
         if (inside) {
           // Partway through the plan, in proportion to how much of it has passed.
           const start = Number(inside.dataset.start);
           const fraction = (now - start) / (Number(inside.dataset.end) - start);
           top = inside.offsetTop + Math.min(Math.max(fraction, 0), 1) * inside.offsetHeight;
         } else {
-          const next = timed.find((s) => Number(s.dataset.start) > now);
-          const last = timed[timed.length - 1];
-          top = next ? next.offsetTop : last.offsetTop + last.offsetHeight;
+          // Just above the first plan that hasn't started yet, counting "Morning"-style plans too.
+          const nextIndex = starts.findIndex((t) => t !== null && t > now);
+          const last = all[all.length - 1];
+          top = nextIndex >= 0 ? all[nextIndex].offsetTop : last.offsetTop + last.offsetHeight;
         }
         nowLine.style.top = `${Math.round(top)}px`;
         nowLine.setAttribute('aria-label', `Current time, ${clockFormat.format(now)}`);
         if (nowLine.parentElement !== road) road.append(nowLine);
       }
 
+      /* ── Jump to now: shown while the now-line is off screen ── */
+
+      const jumpNow = document.querySelector<HTMLButtonElement>('[data-jump-now]');
+
+      function updateJumpNow() {
+        if (!jumpNow) return;
+        if (!nowLine.isConnected) {
+          jumpNow.hidden = true;
+          return;
+        }
+        const top = nowLine.getBoundingClientRect().top;
+        const navBottom = document.querySelector('.day-nav')?.getBoundingClientRect().bottom ?? 0;
+        const onScreen = top >= navBottom && top <= window.innerHeight - 80;
+        jumpNow.hidden = onScreen;
+        jumpNow.dataset.dir = top < navBottom ? 'up' : 'down';
+      }
+
+      jumpNow?.addEventListener('click', () => {
+        const y = nowLine.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.4;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      });
+
+      let jumpFrame = 0;
+      window.addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(jumpFrame);
+          jumpFrame = requestAnimationFrame(updateJumpNow);
+        },
+        { passive: true },
+      );
+
       function tick() {
         updateLive();
         placeNowLine();
+        updateJumpNow();
       }
 
       tick();
       setInterval(tick, MINUTE);
-      new ResizeObserver(() => placeNowLine()).observe(document.querySelector('main') as HTMLElement);
+      new ResizeObserver(() => {
+        placeNowLine();
+        updateJumpNow();
+      }).observe(document.querySelector('main') as HTMLElement);
 
       /* ── Done check-offs, saved on this device ─────────────── */
 
