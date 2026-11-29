@@ -1,0 +1,224 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+import { getEntry } from 'astro:content';
+import Day from '../components/Day.astro';
+import Icon from '../components/Icon.astro';
+import { dateParts, formatRange, tripWindow, zonedEpoch } from '../lib/time';
+
+const entry = await getEntry('trip', 'trip');
+if (!entry) throw new Error('Could not load src/data/trip.yaml');
+const trip = entry.data;
+
+const days = [...trip.days].sort((a, b) => a.date.localeCompare(b.date));
+const first = days[0].date;
+const last = days[days.length - 1].date;
+const span = tripWindow(first, last, trip.timezone);
+const planCount = days.reduce((n, d) => n + d.events.length, 0);
+const range = formatRange(first, last);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subtitle ?? ''}`.trim();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{trip.title} · {trip.destination}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={trip.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#2d1d58" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  </head>
+  <body data-trip-start={span.start} data-trip-end={span.end}>
+    <a class="skip-link" href="#timeline">Skip to the timeline</a>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">
+          <Icon name="calendar" size={15} />
+          {trip.destination} · {range}
+        </p>
+        <h1>{trip.title}</h1>
+        {trip.subtitle && <p class="hero-sub">{trip.subtitle}</p>}
+        <ul class="hero-stats">
+          <li><strong>{days.length}</strong> {days.length === 1 ? 'day' : 'days'}</li>
+          <li><strong>{planCount}</strong> {planCount === 1 ? 'plan' : 'plans'}</li>
+          {
+            trip.homeBase && (
+              <li>
+                <Icon name="stay" size={16} />
+                {trip.homeBase.name}
+              </li>
+            )
+          }
+        </ul>
+        <a class="hero-status" href="#day-1" data-status hidden></a>
+      </div>
+
+      <svg class="skyline" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4c9" />
+            <stop offset="55%" stop-color="#ffd27a" />
+            <stop offset="100%" stop-color="#ff9f5a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="790" cy="112" r="92" fill="url(#sun)" opacity="0.9" />
+        <circle cx="790" cy="112" r="46" fill="#ffe7a8" />
+        <path
+          class="skyline-back"
+          d="M0 140V100H40V84H76V102H126V70H154V96H214V78H258V108H328V92H368V64H390V84H448V108H508V74H544V104H608V88H658V60H682V94H752V84H794V106H860V90H910V108H970V80H1010V106H1066V96H1108V88H1150V100H1200V140Z"
+        ></path>
+        <path
+          class="skyline-front"
+          d="M0 140V112H60V96H90V104H140V80H160V100H210V88H250V108H300Q410 52 520 108V98H560V60H564V48H568V60H575V92H620V104H680V108H704V86L690 84V66Q713 56 736 66V84L722 86V108H760V94H820V76H850V100H900V86H960V104H1000V90H1040V110H1100V98H1150V112H1200V140Z"
+        ></path>
+      </svg>
+    </header>
+
+    <main id="timeline">
+      <nav class="day-nav" aria-label="Trip days">
+        <ol>
+          {
+            days.map((day, i) => {
+              const { weekday, month, day: dayNum } = dateParts(day.date);
+              return (
+                <li>
+                  <a href={`#day-${i + 1}`}>
+                    <span class="dn-date">
+                      {weekday} · {month} {dayNum}
+                    </span>
+                    <span class="dn-title">{day.title}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </nav>
+
+      <div class="wrap">
+        {
+          trip.sample && (
+            <aside class="sample-note">
+              <Icon name="info" size={18} />
+              <p>
+                This is a <strong>sample itinerary</strong>. Put your real plans in <code>src/data/trip.yaml</code>{' '}
+                and set <code>sample: false</code> to hide this note.
+              </p>
+            </aside>
+          )
+        }
+
+        {
+          days.map((day, i) => (
+            <div data-day-start={zonedEpoch(day.date, '00:00', trip.timezone)} data-day-index={i + 1}>
+              <Day day={day} index={i} destination={trip.destination} timezone={trip.timezone} />
+            </div>
+          ))
+        }
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        {trip.title} · {range} · Times shown in {trip.destination} local time.
+      </p>
+      <p>Built with Astro. Icons by Lucide.</p>
+    </footer>
+
+    <script>
+      const MINUTE = 60_000;
+      const HOUR = 60 * MINUTE;
+      const DAY = 24 * HOUR;
+
+      const tripStart = Number(document.body.dataset.tripStart);
+      const tripEnd = Number(document.body.dataset.tripEnd);
+      const status = document.querySelector<HTMLAnchorElement>('[data-status]');
+      const dayBlocks = [...document.querySelectorAll<HTMLElement>('[data-day-start]')];
+      const events = [...document.querySelectorAll<HTMLElement>('.event[data-start]')];
+
+      const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+      function currentDayIndex(now: number) {
+        let index = 1;
+        for (const block of dayBlocks) {
+          if (Number(block.dataset.dayStart) <= now) index = Number(block.dataset.dayIndex);
+        }
+        return index;
+      }
+
+      function update() {
+        const now = Date.now();
+        const during = now >= tripStart && now < tripEnd;
+
+        if (status) {
+          if (now < tripStart) {
+            const ms = tripStart - now;
+            status.textContent =
+              ms > DAY ? `${plural(Math.ceil(ms / DAY), 'day')} to go` : `Starts in ${plural(Math.max(1, Math.ceil(ms / HOUR)), 'hour')}`;
+            status.href = '#day-1';
+          } else if (during) {
+            const dayIndex = currentDayIndex(now);
+            status.textContent = `Happening now · Jump to day ${dayIndex}`;
+            status.href = `#day-${dayIndex}`;
+          } else {
+            status.textContent = 'Trip complete. What a trip!';
+            status.href = '#day-1';
+          }
+          status.dataset.phase = now < tripStart ? 'before' : during ? 'during' : 'after';
+          status.hidden = false;
+        }
+
+        let nextFound = false;
+        for (const el of events) {
+          const start = Number(el.dataset.start);
+          const end = Number(el.dataset.end);
+          let state = '';
+          if (during) {
+            if (now >= end) state = 'past';
+            else if (now >= start) state = 'now';
+            else if (!nextFound) {
+              state = 'next';
+              nextFound = true;
+            }
+          }
+          if (state) el.dataset.state = state;
+          else delete el.dataset.state;
+          const label = el.querySelector('[data-live-label]');
+          if (label) label.textContent = state === 'now' ? 'Happening now' : state === 'next' ? 'Up next' : '';
+        }
+      }
+
+      update();
+      setInterval(update, MINUTE);
+
+      // Highlight the day chip for the section in view, and keep it visible in the nav.
+      const nav = document.querySelector<HTMLElement>('.day-nav ol');
+      const links = new Map(
+        [...document.querySelectorAll<HTMLAnchorElement>('.day-nav a')].map((a) => [a.hash.slice(1), a]),
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            for (const a of links.values()) a.removeAttribute('aria-current');
+            const link = links.get(entry.target.id);
+            if (!link || !nav) continue;
+            link.setAttribute('aria-current', 'true');
+            nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' });
+          }
+        },
+        { rootMargin: '-40% 0px -55% 0px' },
+      );
+      document.querySelectorAll('.day').forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>

@@ -1,1 +1,70 @@
 # frisco-trip-timeline
+
+A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with [Astro](https://astro.build) and hosted on GitHub Pages.
+
+**Live site:** https://fammyfams.github.io/frisco-trip-timeline/ (once Pages is turned on; see [Deploying](#deploying))
+
+- Every plan shows its time, a category, notes, a Google Maps link, and an optional website or booking link.
+- Before the trip, the header counts down the days. During the trip it highlights what's **happening now** and what's **up next** (in Frisco local time), and dims plans that are done.
+- It works on phones, follows the device's light or dark mode, and prints cleanly.
+- The page ships almost no JavaScript: just a small script for the live highlights.
+
+## Editing the trip
+
+The whole itinerary lives in one file: [`src/data/trip.yaml`](src/data/trip.yaml).
+
+```yaml
+days:
+  - date: 2026-12-18
+    title: Touchdown in Frisco
+    summary: Land, settle in, and spend the evening around The Star.
+    events:
+      - time: "16:00"          # 24-hour, in quotes
+        end: "17:30"           # optional
+        title: Tour The Star
+        category: sports       # travel | stay | food | sights | sports | family | shopping | nightlife
+        place: The Star in Frisco   # becomes a Google Maps link
+        notes: Reserve a tour time ahead.
+        link: https://example.com   # optional website / tickets
+        booked: true           # optional "Booked" tag
+```
+
+Leave out `time` for a flexible, do-it-whenever plan. The current file holds a **sample** itinerary. Replace it with your real plans, then set `sample: false` to hide the sample banner.
+
+If something in the file is the wrong shape (for example `time: 4pm`), the build stops and names the exact field to fix.
+
+## Running it locally
+
+Requires Node 22.23.4 or newer.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321/frisco-trip-timeline/
+npm run build     # outputs to dist/
+npm run preview   # serves the built site
+```
+
+## Deploying
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the site with the official `withastro/action` and publishes it to GitHub Pages on every push to `main`.
+
+Before the first deploy, turn Pages on: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The site's address is set in [`astro.config.mjs`](astro.config.mjs) (`site` + `base`). If you move to a custom domain, set `site` to that domain and remove `base`.
+
+## Project layout
+
+```
+src/
+  data/trip.yaml        ← the itinerary (edit this)
+  content.config.ts     ← schema that checks trip.yaml
+  pages/index.astro     ← the page + live "now" script
+  components/Day.astro  ← one day of the timeline
+  components/Icon.astro ← category icons
+  lib/time.ts           ← date/time formatting and time-zone math
+  styles/global.css     ← all styles (light + dark)
+```
+
+## Credits
+
+Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Bricolage Grotesque and Inter (SIL Open Font License), self-hosted via Fontsource.

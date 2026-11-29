@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { dateParts, eventWindows, formatClock, formatLongDate } from '../lib/time';
+
+type Trip = CollectionEntry<'trip'>['data'];
+
+interface Props {
+  day: Trip['days'][number];
+  index: number;
+  destination: string;
+  timezone: string;
+}
+
+const { day, index, destination, timezone } = Astro.props;
+const windows = eventWindows(day.date, day.events, timezone);
+const { weekday } = dateParts(day.date);
+
+const labels: Record<string, string> = {
+  travel: 'Travel',
+  stay: 'Stay',
+  food: 'Food',
+  sights: 'Sights',
+  sports: 'Sports',
+  family: 'Family',
+  shopping: 'Shopping',
+  nightlife: 'Night out',
+};
+
+const mapUrl = (place: string, address?: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address ?? `${place}, ${destination}`)}`;
+---
+
+<section class="day" id={`day-${index + 1}`} aria-labelledby={`day-${index + 1}-title`}>
+  <header class="day-head">
+    <div class="day-badge" aria-hidden="true">
+      <span>{weekday}</span>
+      <strong>{index + 1}</strong>
+    </div>
+    <div>
+      <p class="day-date"><time datetime={day.date}>Day {index + 1} · {formatLongDate(day.date)}</time></p>
+      <h2 id={`day-${index + 1}-title`}>{day.title}</h2>
+      {day.summary && <p class="day-summary">{day.summary}</p>}
+    </div>
+  </header>
+
+  <ol class="events">
+    {
+      day.events.map((event, i) => {
+        const w = windows[i];
+        return (
+          <li
+            class="event"
+            style={`--cat: var(--c-${event.category})`}
+            data-start={w?.start}
+            data-end={w?.end}
+          >
+            <div class="event-time">
+              {event.time ? (
+                <>
+                  <time datetime={`${day.date}T${event.time}`}>{formatClock(event.time)}</time>
+                  {event.end && <span class="event-end">to {formatClock(event.end)}</span>}
+                </>
+              ) : (
+                <span class="event-anytime">Anytime</span>
+              )}
+            </div>
+
+            <div class="event-dot">
+              <Icon name={event.category} size={17} />
+            </div>
+
+            <article class="event-card">
+              <div class="event-tags">
+                <span class="tag tag-cat">{labels[event.category]}</span>
+                {event.booked && <span class="tag tag-booked">Booked</span>}
+                <span class="tag tag-live" data-live-label />
+              </div>
+              <h3>{event.title}</h3>
+              {event.notes && <p class="event-notes">{event.notes}</p>}
+              {(event.place || event.link) && (
+                <div class="event-links">
+                  {event.place && (
+                    <a href={mapUrl(event.place, event.address)} target="_blank" rel="noopener noreferrer">
+                      <Icon name="pin" size={15} />
+                      {event.place}
+                    </a>
+                  )}
+                  {event.link && (
+                    <a href={event.link} target="_blank" rel="noopener noreferrer">
+                      <Icon name="external" size={15} />
+                      Website
+                    </a>
+                  )}
+                </div>
+              )}
+            </article>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

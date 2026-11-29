@@ -1,0 +1,120 @@
+# ─────────────────────────────────────────────────────────────
+#  Your trip lives here. Edit this file and the site rebuilds.
+#
+#  • Times are 24-hour and in quotes: "09:00", "18:30".
+#  • Leave out `time` for flexible, do-it-whenever plans.
+#  • category: travel | stay | food | sights | sports | family |
+#              shopping | nightlife
+#  • `place` becomes a Google Maps link; add `address` if the
+#    name alone doesn't find the right spot.
+#  • Set `booked: true` once tickets or a reservation are confirmed.
+#
+#  Everything below is a SAMPLE plan. Swap in your real dates and
+#  plans, then set `sample: false` to hide the banner.
+# ─────────────────────────────────────────────────────────────
+
+title: Frisco Weekend
+subtitle: Three days of football, games, and Texas-sized fun.
+destination: Frisco, Texas
+timezone: America/Chicago
+sample: true
+
+homeBase:
+  name: Omni Frisco Hotel at The Star
+
+days:
+  - date: 2026-12-18
+    title: Touchdown in Frisco
+    summary: Land, settle in, and spend the evening around The Star.
+    events:
+      - time: "10:30"
+        title: Land at DFW
+        category: travel
+        place: DFW International Airport
+        notes: Pick up the rental car. Frisco is roughly 40 minutes north.
+      - time: "12:00"
+        end: "13:00"
+        title: Lunch on the way in
+        category: food
+        place: Frisco Fresh Market
+      - time: "15:00"
+        title: Hotel check-in
+        category: stay
+        place: Omni Frisco Hotel at The Star
+        booked: true
+      - time: "16:00"
+        end: "17:30"
+        title: Tour The Star
+        category: sports
+        place: The Star in Frisco
+        notes: Dallas Cowboys headquarters. Reserve a tour time ahead.
+      - time: "19:00"
+        title: Dinner in The Star District
+        category: food
+        place: The Star District
+        notes: Walk over from the hotel. Plenty of options to choose from.
+
+  - date: 2026-12-19
+    title: Universal Kids Resort
+    summary: A full day at the new park, then dinner downtown.
+    events:
+      - time: "08:00"
+        end: "08:45"
+        title: Breakfast at the hotel
+        category: food
+        place: Omni Frisco Hotel at The Star
+      - time: "09:00"
+        end: "15:30"
+        title: Universal Kids Resort
+        category: family
+        place: Universal Kids Resort
+        notes: Opened July 2026. Buy tickets ahead and check the park hours for the day.
+        link: https://www.visitfrisco.com/universal-kids-resort
+      - time: "16:00"
+        end: "18:00"
+        title: Pool and downtime
+        category: stay
+        notes: Recharge before dinner.
+      - time: "18:30"
+        end: "20:00"
+        title: Dinner in the Rail District
+        category: food
+        place: Frisco Rail District
+        notes: Historic downtown Main Street.
+      - time: "20:15"
+        title: Evening stroll at Frisco Square
+        category: nightlife
+        place: Frisco Square
+        notes: Look for holiday lights around the square.
+
+  - date: 2026-12-20
+    title: Games, golf & home
+    summary: Retro arcades, a putting course, then the flight out.
+    events:
+      - time: "09:30"
+        end: "11:30"
+        title: National Videogame Museum
+        category: sights
+        place: National Videogame Museum
+        notes: Classic consoles and a playable arcade.
+      - time: "12:00"
+        end: "13:00"
+        title: Lunch at PGA Frisco
+        category: food
+        place: Omni PGA Frisco Resort
+      - time: "13:00"
+        end: "14:30"
+        title: Putting course
+        category: sports
+        place: Omni PGA Frisco Resort
+        notes: Fields Ranch here hosts the 2027 PGA Championship.
+      - title: Souvenir run
+        category: shopping
+        notes: Whenever there's a free hour. Maybe Cowboys gear from The Star?
+      - time: "15:30"
+        title: Drive back to DFW
+        category: travel
+        place: DFW International Airport
+      - time: "17:45"
+        title: Flight home
+        category: travel

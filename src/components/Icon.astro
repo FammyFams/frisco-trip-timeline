@@ -1,0 +1,47 @@
+---
+import plane from 'lucide-static/icons/plane.svg?raw';
+import bed from 'lucide-static/icons/bed.svg?raw';
+import utensils from 'lucide-static/icons/utensils.svg?raw';
+import camera from 'lucide-static/icons/camera.svg?raw';
+import trophy from 'lucide-static/icons/trophy.svg?raw';
+import ferrisWheel from 'lucide-static/icons/ferris-wheel.svg?raw';
+import shoppingBag from 'lucide-static/icons/shopping-bag.svg?raw';
+import moonStar from 'lucide-static/icons/moon-star.svg?raw';
+import mapPin from 'lucide-static/icons/map-pin.svg?raw';
+import arrowUpRight from 'lucide-static/icons/arrow-up-right.svg?raw';
+import calendar from 'lucide-static/icons/calendar.svg?raw';
+import info from 'lucide-static/icons/info.svg?raw';
+
+const icons = {
+  travel: plane,
+  stay: bed,
+  food: utensils,
+  sights: camera,
+  sports: trophy,
+  family: ferrisWheel,
+  shopping: shoppingBag,
+  nightlife: moonStar,
+  pin: mapPin,
+  external: arrowUpRight,
+  calendar,
+  info,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+
+// Strip the license comment and size the SVG; it's decorative, so hide it from screen readers.
+const svg = icons[name]
+  .replace(/<!--[\s\S]*?-->/, '')
+  .replace(/width="24"/, `width="${size}"`)
+  .replace(/height="24"/, `height="${size}"`)
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+---
+
+<Fragment set:html={svg} />
