@@ -27,7 +27,7 @@ const markerParts = (time: string) => {
 /** Plans without a clock time get a time-of-day icon on their marker instead. */
 const markerIcon = (when = ''): IconName => {
   if (/early|morning/i.test(when)) return 'sunrise';
-  if (/afternoon|daytime/i.test(when)) return 'sun';
+  if (/afternoon|daytime|all day/i.test(when)) return 'sun';
   if (/evening|night|after|late/i.test(when)) return 'moon';
   return 'clock';
 };

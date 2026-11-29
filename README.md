@@ -33,7 +33,7 @@ days:
         booked: true           # optional "Booked" tag
 ```
 
-Leave out `time` for a flexible, do-it-whenever plan. A top-level `note:` shows a short message above the timeline (handy for "still filling this in").
+Leave out `time` for a flexible, do-it-whenever plan, and add `when: All day` (or `Morning`, and so on) to label it. The top-level `knownPlaces` list fills in a place, like the Airbnb at Central Square at Frisco, on every plan whose title mentions it, including plans imported from the family board. A top-level `note:` shows a short message above the timeline (handy for "still filling this in").
 
 The current trip (Frisco Thanksgiving, Nov 23–28, 2026) was built from a Google Maps Timeline export. Stops titled "Stop in …" with the note "Name to come" are places that still need a name: change the title, pick a category, and add `place` to get a map link.
 

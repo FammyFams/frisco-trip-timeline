@@ -17,7 +17,7 @@
 #  Optional per plan: when ("Morning"), status (tentative | optional),
 #  maps (list of {label, url}), placeId (a Google Maps place ID, so the
 #  Maps button opens the exact spot), private: true (no map button, for
-#  homes and the Airbnb).
+#  private homes).
 # ─────────────────────────────────────────────────────────────
 
 title: Frisco Thanksgiving
@@ -25,6 +25,12 @@ subtitle: Thanksgiving 2026 in North Texas, from the flight in to the flight hom
 destination: Frisco, Texas
 timezone: America/Chicago
 note: Past days come from Google Maps Timeline, named with help from the family plans board. Upcoming days come straight from the plans board and can still change. Stops marked “Name to come” still need names.
+
+# Places to fill in wherever a plan's title mentions them, including plans
+# from the family board, unless the plan already has its own place or map.
+knownPlaces:
+  - match: Airbnb
+    place: Central Square at Frisco
 
 days:
   - date: 2026-11-23
@@ -126,41 +132,32 @@ days:
 
   - date: 2026-11-25
     title: Day before Thanksgiving
-    summary: A couple of quick trips out from Sean's parents'.
+    summary: A quiet day in at Sean's parents'.
     events:
-      - time: "11:26"
-        placeId: ChIJy36TuTBBTIYR34h8Ji8xVjo
-        end: "12:04"
-        title: Stop north of Frisco
-        category: other
-        notes: Name to come.
-      - time: "15:32"
-        placeId: ChIJPxhqkoQ_TIYR_-MW9RV9dVY
-        end: "15:56"
-        title: Stop north of Frisco
-        category: other
-        notes: Name to come.
+      - when: All day
+        title: At Sean's parents'
+        category: family
+        private: true
 
   - date: 2026-11-26
     title: Thanksgiving
     summary: The big day, at Sean's parents'.
     events:
-      - time: "14:30"
+      - when: All day
         title: Thanksgiving
         category: family
         private: true
-        notes: Spent the rest of the day at Sean's parents'.
+        notes: All day at Sean's parents'.
 
   - date: 2026-11-27
     title: Black Friday
-    summary: Moved into the Airbnb, then fondue at The Melting Pot in Allen.
+    summary: Moved into the Airbnb at Central Square at Frisco, then fondue at The Melting Pot in Allen.
     events:
       - time: "16:49"
         end: "18:24"
         title: Airbnb check-in
         category: stay
-        private: true
-        notes: Moved into the Airbnb in Frisco. Matched to the family plans board; confirm.
+        notes: The Airbnb at Central Square at Frisco.
       - time: "18:50"
         end: "22:24"
         title: The Melting Pot
@@ -175,7 +172,6 @@ days:
       - time: "23:07"
         title: Overnight at the Airbnb
         category: stay
-        private: true
 
   - date: 2026-11-28
     title: Hockey game
@@ -197,7 +193,6 @@ days:
         end: "15:32"
         title: Back at the Airbnb
         category: stay
-        private: true
       - time: "15:58"
         end: "16:48"
         title: Hockey game

@@ -44,7 +44,20 @@ const day = z.object({
   events: z.array(event).default([]),
 });
 
-type PlanDay = { date: string; title: string; events: unknown[] };
+type PlanEvent = { title: string; private?: boolean; place?: string; address?: string; placeId?: string; maps?: unknown[] };
+type PlanDay = { date: string; title: string; events: PlanEvent[] };
+type KnownPlace = { match: string; place: string; placeId?: string; address?: string };
+
+/** Fill in a known place (like the Airbnb) on any plan whose title mentions it and has no place of its own. */
+function withKnownPlace(known: KnownPlace[]) {
+  return (event: PlanEvent): PlanEvent => {
+    if (event.private || event.place || event.address || event.placeId || event.maps?.length) return event;
+    const hit = known.find((k) => event.title.toLowerCase().includes(k.match.toLowerCase()));
+    if (!hit) return event;
+    const { match: _match, ...fields } = hit;
+    return { ...event, ...fields };
+  };
+}
 
 /**
  * trip.yaml is the hand-edited record. plans.json comes from the family plans
@@ -52,7 +65,8 @@ type PlanDay = { date: string; title: string; events: unknown[] };
  * trip.yaml doesn't already have, so what actually happened always wins.
  */
 function mergeTrip(text: string) {
-  const trip = parse(text) ?? {};
+  const { knownPlaces = [], ...trip } = parse(text) ?? {};
+  const fill = withKnownPlace(knownPlaces);
   const days: PlanDay[] = trip.days ?? [];
   const covered = new Set(days.map((d) => String(d.date)));
   const upcoming = (plans.days as PlanDay[])
@@ -61,8 +75,10 @@ function mergeTrip(text: string) {
   return {
     id: 'trip',
     ...trip,
-    days: [...days, ...upcoming].sort((a, b) => String(a.date).localeCompare(String(b.date))),
-    ideas: [...(trip.ideas ?? []), ...plans.ideas],
+    days: [...days, ...upcoming]
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+      .map((d) => ({ ...d, events: d.events.map(fill) })),
+    ideas: [...(trip.ideas ?? []), ...plans.ideas].map(fill),
   };
 }
 
