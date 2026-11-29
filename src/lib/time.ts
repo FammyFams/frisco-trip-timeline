@@ -76,7 +76,7 @@ function nextDate(date: string): string {
 
 /**
  * Start/end instants for each timed event in a day. An event without an `end`
- * runs until the next timed event, or for 90 minutes if it's the last one.
+ * runs until the next timed event, but at most 90 minutes.
  */
 export function eventWindows(
   date: string,
@@ -93,7 +93,7 @@ export function eventWindows(
       return { start, end };
     }
     const following = starts.slice(i + 1).find((s): s is number => s !== null && s > start);
-    return { start, end: following ?? start + DEFAULT_LENGTH_MIN * 60_000 };
+    return { start, end: Math.min(following ?? Infinity, start + DEFAULT_LENGTH_MIN * 60_000) };
   });
 }
 

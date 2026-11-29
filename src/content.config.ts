@@ -75,14 +75,41 @@ function withKnownPlace(known: KnownPlace[]) {
  * board (scripts/import-plans.cjs). Board days are added only for dates
  * trip.yaml doesn't already have, so what actually happened always wins.
  */
+/** Rough order for plans: clock time if there is one, else a typical hour for words like "Morning". */
+const WHEN_MINUTES: [RegExp, number][] = [
+  [/early/i, 5 * 60],
+  [/all day/i, 0],
+  [/morning/i, 8 * 60],
+  [/daytime/i, 9 * 60],
+  [/afternoon/i, 13 * 60],
+  [/evening|after dinner/i, 19 * 60],
+  [/night|late/i, 22 * 60],
+];
+function sortKey(e: { time?: string; when?: string }) {
+  if (e.time) {
+    const [h, m] = e.time.split(':').map(Number);
+    return h * 60 + m;
+  }
+  return WHEN_MINUTES.find(([re]) => re.test(e.when ?? ''))?.[1] ?? 24 * 60;
+}
+
 function mergeTrip(text: string) {
   const { knownPlaces = [], nights = {}, ...trip } = parse(text) ?? {};
   const fill = withKnownPlace(knownPlaces);
-  const days: PlanDay[] = trip.days ?? [];
+  const boardSummary = 'From the family plans board. Plans may still change.';
+  const boardDays = new Map((plans.days as PlanDay[]).map((d) => [d.date, d]));
+  // A day marked `addToBoard: true` adds its plans to that date's board day instead of replacing it.
+  const days: PlanDay[] = (trip.days ?? []).map((d: PlanDay & { addToBoard?: boolean }) => {
+    const { addToBoard, ...day } = d;
+    const board = addToBoard ? boardDays.get(String(day.date)) : undefined;
+    if (!board) return day;
+    const events = [...board.events, ...(day.events ?? [])] as { time?: string; when?: string }[];
+    return { summary: boardSummary, ...board, ...day, events: events.sort((a, b) => sortKey(a) - sortKey(b)) };
+  });
   const covered = new Set(days.map((d) => String(d.date)));
   const upcoming = (plans.days as PlanDay[])
     .filter((d) => !covered.has(d.date))
-    .map((d) => ({ ...d, summary: 'From the family plans board. Plans may still change.' }));
+    .map((d) => ({ ...d, summary: boardSummary }));
   return {
     id: 'trip',
     ...trip,
