@@ -24,6 +24,10 @@ const event = z.object({
   place: z.string().optional(),
   /** Exact address, if the place name alone won't find it on a map. */
   address: z.string().optional(),
+  /** A Google Maps place ID, so the Maps button opens the exact spot. */
+  placeId: z.string().optional(),
+  /** A private place (a home, the Airbnb): no map button. */
+  private: z.boolean().default(false),
   /** Explicit map links (for example two places in one plan). Used instead of the place link. */
   maps: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   notes: z.string().optional(),

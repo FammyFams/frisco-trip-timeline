@@ -22,13 +22,12 @@ Getting around Frisco means driving between stops, so the page borrows from road
 
 Type is Overpass only, an open-source typeface modeled on US highway-sign lettering. Sizes and weights carry the hierarchy.
 
-Radius follows the role: the hero sign 16px, cards 8px, buttons 6px, filter chips fully round, so chips read as different from actions.
+Radius follows the role: the hero sign 16px, cards 8px, buttons 6px.
 
 ## Motion
 
 Motion only happens in response to something the visitor does:
 
-- Filters crossfade through the View Transitions API (180ms).
 - The Done check pops in with a small spring.
 - Buttons press in slightly (about 120ms).
 

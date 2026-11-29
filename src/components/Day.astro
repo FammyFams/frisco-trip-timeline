@@ -60,6 +60,7 @@ const markerIcon = (when = ''): IconName => {
             data-id={`${day.date}|${event.time ?? 'any'}|${event.title}`}
             data-category={event.category}
             data-plan-status={event.status}
+            data-private={event.private ? "" : undefined}
             data-start={w?.start}
             data-end={w?.end}
             style={`--cat: var(--c-${event.category})`}
@@ -80,5 +81,4 @@ const markerIcon = (when = ''): IconName => {
       })
     }
   </ol>
-  <p class="day-empty" data-day-empty hidden></p>
 </section>

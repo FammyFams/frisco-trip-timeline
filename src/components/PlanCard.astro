@@ -15,14 +15,27 @@ interface Props {
 
 const { event, destination, onTimeline = true } = Astro.props;
 
-const mapUrl = (place: string, address?: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address ?? `${place}, ${destination}`)}`;
+/**
+ * Google Maps search link. With a place ID, Maps opens that exact place and the
+ * query is only a fallback; without one, it searches the address or place name.
+ */
+const mapUrl = () => {
+  const query = event.address ?? (event.place ? `${event.place}, ${destination}` : destination);
+  const params = new URLSearchParams({ api: '1', query });
+  if (event.placeId) params.set('query_place_id', event.placeId);
+  return `https://www.google.com/maps/search/?${params}`;
+};
 
-const maps = event.maps.length
-  ? event.maps
-  : event.place
-    ? [{ label: event.place, url: mapUrl(event.place, event.address) }]
-    : [];
+// One "Google Maps" button per place. Plans that name two places (from the board) keep a button for each.
+const maps = event.private
+  ? []
+  : event.maps.length > 1
+    ? event.maps
+    : event.maps.length === 1
+      ? [{ label: 'Google Maps', url: event.maps[0].url }]
+      : event.place || event.address || event.placeId
+        ? [{ label: 'Google Maps', url: mapUrl() }]
+        : [];
 const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status === 'optional' ? 'Optional' : null;
 ---
 

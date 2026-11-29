@@ -15,7 +15,9 @@
 #  still need a real name: change the title, set a category, and add
 #  `place` to get a map link.
 #  Optional per plan: when ("Morning"), status (tentative | optional),
-#  maps (list of {label, url}).
+#  maps (list of {label, url}), placeId (a Google Maps place ID, so the
+#  Maps button opens the exact spot), private: true (no map button, for
+#  homes and the Airbnb).
 # ─────────────────────────────────────────────────────────────
 
 title: Frisco Thanksgiving
@@ -27,9 +29,10 @@ note: Past days come from Google Maps Timeline, named with help from the family 
 days:
   - date: 2026-11-23
     title: Portland to Frisco
-    summary: An evening flight into Dallas Love Field, then the drive north.
+    summary: An evening flight into Dallas Love Field, then the drive north to Comfort Suites in Frisco.
     events:
       - time: "15:23"
+        placeId: ChIJ0SDcdKqglVQRPVwOOJN22ls
         end: "18:16"
         title: Portland airport
         category: travel
@@ -42,17 +45,26 @@ days:
         category: travel
         notes: About 1,600 miles.
       - time: "22:03"
+        placeId: ChIJ0RIjmDScToYRhiO7UFcadOo
         end: "22:25"
         title: Landed at Dallas Love Field
         category: travel
         place: Dallas Love Field
         address: Dallas Love Field, Dallas, TX
       - time: "22:29"
+        placeId: ChIJcXYU7SicToYRkpbnJ6p-wmU
         end: "22:50"
         title: Stop near Love Field
         category: other
         notes: Name to come.
+      - time: "23:34"
+        placeId: ChIJlTUYjP47TIYRwWU8_HK2SJA
+        end: "23:52"
+        title: Check in at Comfort Suites
+        category: stay
+        place: Comfort Suites
       - time: "23:54"
+        placeId: ChIJf1_g5u89TIYRvTu14_rV4mI
         end: "00:56"
         title: Stop in Frisco
         category: other
@@ -60,34 +72,40 @@ days:
 
   - date: 2026-11-24
     title: Around Frisco
-    summary: Errands around town, then Plano, McKinney, and The Star before heading north.
+    summary: Errands around town, then Plano, McKinney, and The Star before heading to Sean's parents'.
     events:
       - time: "01:03"
+        placeId: ChIJlTUYjP47TIYRwWU8_HK2SJA
         end: "10:15"
-        title: Overnight in Frisco
+        title: Night at Comfort Suites
         category: stay
-        notes: Name to come.
+        place: Comfort Suites
       - time: "10:20"
+        placeId: ChIJBy6RsE05TIYRyy4eTY93-gU
         end: "10:42"
         title: Stop in Frisco
         category: other
         notes: Name to come.
       - time: "11:29"
+        placeId: ChIJ0yCutk85TIYRSQypUCjwCbE
         end: "12:03"
         title: Stop in Frisco
         category: other
         notes: Name to come.
       - time: "12:10"
+        placeId: ChIJx7m4moU9TIYR3OO8P0ifEsU
         end: "12:58"
         title: Stop in Frisco
         category: other
         notes: Name to come.
       - time: "13:13"
+        placeId: ChIJy3TGE9k8TIYR3da3JmnH9Hw
         end: "14:47"
         title: Stop in Plano
         category: other
         notes: Name to come.
       - time: "15:15"
+        placeId: ChIJQQYXuEkSTIYRWTUMelhW5GE
         end: "15:43"
         title: Downtown McKinney
         category: sights
@@ -95,26 +113,30 @@ days:
         address: Historic Downtown McKinney, McKinney, TX
         notes: Best guess from the location. Confirm or rename.
       - time: "16:14"
+        placeId: ChIJL0iERIQ8TIYR3jWTSLNKHDM
         end: "17:04"
         title: The Star in Frisco
         category: sports
         place: The Star in Frisco
         notes: Best guess from the location. Confirm or rename.
       - time: "17:45"
-        title: Staying north of Frisco
+        title: Sean's parents' house
         category: stay
-        notes: Home base through Friday morning. Name to come.
+        private: true
+        notes: Home base through Friday morning.
 
   - date: 2026-11-25
     title: Day before Thanksgiving
-    summary: A couple of quick trips out from the house.
+    summary: A couple of quick trips out from Sean's parents'.
     events:
       - time: "11:26"
+        placeId: ChIJy36TuTBBTIYR34h8Ji8xVjo
         end: "12:04"
         title: Stop north of Frisco
         category: other
         notes: Name to come.
       - time: "15:32"
+        placeId: ChIJPxhqkoQ_TIYR_-MW9RV9dVY
         end: "15:56"
         title: Stop north of Frisco
         category: other
@@ -122,12 +144,13 @@ days:
 
   - date: 2026-11-26
     title: Thanksgiving
-    summary: The big day, at the house.
+    summary: The big day, at Sean's parents'.
     events:
       - time: "14:30"
         title: Thanksgiving
         category: family
-        notes: Spent the rest of the day at the house.
+        private: true
+        notes: Spent the rest of the day at Sean's parents'.
 
   - date: 2026-11-27
     title: Black Friday
@@ -137,6 +160,7 @@ days:
         end: "18:24"
         title: Airbnb check-in
         category: stay
+        private: true
         notes: Moved into the Airbnb in Frisco. Matched to the family plans board; confirm.
       - time: "18:50"
         end: "22:24"
@@ -152,6 +176,7 @@ days:
       - time: "23:07"
         title: Overnight at the Airbnb
         category: stay
+        private: true
 
   - date: 2026-11-28
     title: Hockey game
@@ -173,6 +198,7 @@ days:
         end: "15:32"
         title: Back at the Airbnb
         category: stay
+        private: true
       - time: "15:58"
         end: "16:48"
         title: Hockey game

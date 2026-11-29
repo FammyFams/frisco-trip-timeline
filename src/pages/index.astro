@@ -6,7 +6,6 @@ import { getEntry } from 'astro:content';
 import Day from '../components/Day.astro';
 import Icon from '../components/Icon.astro';
 import PlanCard from '../components/PlanCard.astro';
-import { categories, categoryLabels } from '../lib/categories';
 import { dateParts, formatRange, tripWindow } from '../lib/time';
 
 const entry = await getEntry('trip', 'trip');
@@ -20,9 +19,6 @@ const span = tripWindow(first, last, trip.timezone);
 const planCount = days.reduce((n, d) => n + d.events.length, 0);
 const range = formatRange(first, last);
 
-// Only offer filters for categories this trip actually uses, in a stable order.
-const used = new Set(days.flatMap((d) => d.events.map((e) => e.category)));
-const filters = categories.filter((c) => used.has(c));
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const slug = trip.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'trip';
@@ -90,25 +86,6 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     </nav>
 
     <main id="timeline" class="wrap">
-      <div class="filters" role="group" aria-label="Show plans by type">
-        <button type="button" class="chip" data-filter="all" data-label="" aria-pressed="true">All plans</button>
-        {
-          filters.map((c) => (
-            <button
-              type="button"
-              class="chip"
-              data-filter={c}
-              data-label={categoryLabels[c].toLowerCase()}
-              aria-pressed="false"
-              style={`--cat: var(--c-${c})`}
-            >
-              <Icon name={c} size={16} />
-              {categoryLabels[c]}
-            </button>
-          ))
-        }
-      </div>
-
       {days.map((day, i) => <Day day={day} index={i} destination={trip.destination} timezone={trip.timezone} />)}
 
       {
@@ -333,36 +310,6 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       });
 
       renderDone();
-
-      /* ── Filter by type ────────────────────────────────────── */
-
-      const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-
-      function applyFilter(category: string, label: string) {
-        for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.filter === category));
-        for (const stop of stops) stop.hidden = category !== 'all' && stop.dataset.category !== category;
-        for (const day of days) {
-          const visible = day.querySelectorAll('.stop:not([hidden])').length;
-          const road = day.querySelector<HTMLElement>('.road');
-          const empty = day.querySelector<HTMLElement>('[data-day-empty]');
-          if (road) road.hidden = visible === 0;
-          if (empty) {
-            empty.hidden = visible > 0;
-            empty.textContent = visible > 0 ? '' : `No ${label} plans this day.`;
-          }
-        }
-      }
-
-      for (const chip of chips) {
-        chip.addEventListener('click', () => {
-          const run = () => {
-            applyFilter(chip.dataset.filter ?? 'all', chip.dataset.label ?? '');
-            placeNowLine();
-          };
-          if (!reduceMotion.matches && 'startViewTransition' in document) document.startViewTransition(run);
-          else run();
-        });
-      }
 
       /* ── Day nav: highlight the day in view ────────────────── */
 

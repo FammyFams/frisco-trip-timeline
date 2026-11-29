@@ -51,13 +51,6 @@ def open_page(browser, when: datetime | None = None, **context_options):
     return context, page
 
 
-def choose_filter(page, name: str) -> None:
-    """Click a filter chip and wait for the (view-transition-wrapped) update to land."""
-    chip = page.get_by_role("button", name=name, exact=True)
-    chip.click()
-    expect(chip).to_have_attribute("aria-pressed", "true")
-
-
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
 
@@ -78,9 +71,6 @@ with sync_playwright() as p:
             start: s.dataset.start ? Number(s.dataset.start) : null,
             end: s.dataset.end ? Number(s.dataset.end) : null,
           })),
-          chips: [...document.querySelectorAll('[data-filter]')].map((c) => ({
-            filter: c.dataset.filter, name: c.textContent.trim(),
-          })),
         })"""
     )
     context.close()
@@ -97,21 +87,15 @@ with sync_playwright() as p:
     check("no now-line before the trip", page.locator(".now-line").count() == 0)
     page.screenshot(path=f"{OUT}/desktop-light-hero.png")
 
-    # Filter: prefer a type that some days don't have, so the empty message is exercised
-    chips = [c for c in trip["chips"] if c["filter"] != "all"]
-    partial = [c for c in chips if any(c["filter"] not in d["categories"] for d in trip["days"])]
-    pick = (partial or chips)[0]
-    choose_filter(page, pick["name"])
-    visible = page.locator(".stop:visible")
-    cats = {visible.nth(i).get_attribute("data-category") for i in range(visible.count())}
-    expected = sum(d["categories"].count(pick["filter"]) for d in trip["days"])
-    check(f"{pick['name']} filter shows only {pick['name']}", cats == {pick["filter"]} and visible.count() == expected, f"{visible.count()} visible")
-    days_without = sum(pick["filter"] not in d["categories"] for d in trip["days"])
-    check("days without matches say so", page.locator("[data-day-empty]:visible").count() == days_without, f"{days_without} days")
-    page.locator(".filters").scroll_into_view_if_needed()
-    page.screenshot(path=f"{OUT}/desktop-filtered.png")
-    choose_filter(page, "All plans")
-    check("All plans shows everything again", page.locator(".stop:visible").count() == total, f"{total} plans")
+    # Google Maps buttons: every place gets one, except private places (homes, the Airbnb)
+    maps = page.locator('.stop a.action[href^="https://www.google.com/maps/search/?api=1"]')
+    check("places have Google Maps buttons", maps.count() > 0, f"{maps.count()} buttons")
+    check("private places have no map button", page.locator('.stop[data-private] a[href*="google.com/maps"]').count() == 0,
+          f"{page.locator('.stop[data-private]').count()} private")
+    bad = page.evaluate("""() => [...document.querySelectorAll('.stop a.action[href*="google.com/maps"]')]
+        .filter((a) => a.target !== '_blank').length""")
+    check("map buttons open in a new tab", bad == 0)
+    check("no category filter row", page.locator("[data-filter], .filters").count() == 0)
 
     # Check off the first plan, reload, and make sure it stuck
     first = trip["stops"][0]
@@ -183,16 +167,14 @@ with sync_playwright() as p:
     check("no sideways scrolling on a phone", not overflow)
     context.close()
 
-    # ── Phone, light, reduced motion: hero + filter still work ──
+    # ── Phone, light, reduced motion: hero + check-off still work ──
     context, page = open_page(
         browser, at(trip["start"] - 3 * 86_400_000), **p.devices["iPhone 13"], color_scheme="light", reduced_motion="reduce"
     )
     page.screenshot(path=f"{OUT}/phone-light-hero.png")
-    last = chips[-1]
-    choose_filter(page, last["name"])
-    vis = page.locator(".stop:visible")
-    cats = {vis.nth(i).get_attribute("data-category") for i in range(vis.count())}
-    check("filter works with reduced motion", cats == {last["filter"]}, last["name"])
+    toggle = page.locator(".stop").first.locator("[data-done-toggle]")
+    toggle.click()
+    check("check-off works with reduced motion", toggle.get_attribute("aria-pressed") == "true")
     context.close()
 
     browser.close()
