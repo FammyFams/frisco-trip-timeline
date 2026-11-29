@@ -1,0 +1,3 @@
+Timeline.json
+*.json
+!package.json
