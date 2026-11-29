@@ -31,6 +31,10 @@ note: Past days come from Google Maps Timeline, named with help from the family 
 knownPlaces:
   - match: Airbnb
     place: Central Square at Frisco
+  - match: Clurb
+    place: Frisco Gun Club
+    address: Frisco Gun Club, 6565 Eldorado Pkwy, Frisco, TX 75033
+    category: sports
 
 # Where you slept each night. Each day ends with an overnight sign that
 # carries the road into the next morning. Covers board days too.
