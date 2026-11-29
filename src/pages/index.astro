@@ -86,7 +86,9 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     </nav>
 
     <main id="timeline" class="wrap">
-      {days.map((day, i) => <Day day={day} index={i} destination={trip.destination} timezone={trip.timezone} />)}
+      <div class="days">
+        {days.map((day, i) => <Day day={day} index={i} destination={trip.destination} timezone={trip.timezone} />)}
+      </div>
 
       {
         trip.ideas.length > 0 && (

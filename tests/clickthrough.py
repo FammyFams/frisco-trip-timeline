@@ -96,6 +96,10 @@ with sync_playwright() as p:
         .filter((a) => a.target !== '_blank').length""")
     check("map buttons open in a new tab", bad == 0)
     check("no category filter row", page.locator("[data-filter], .filters").count() == 0)
+    nights = page.locator(".night")
+    check("days end with an overnight sign", nights.count() > 0, f"{nights.count()} nights")
+    check("private overnights have no map button", page.locator('.night[data-private] a').count() == 0)
+    check("one continuous road", page.locator(".days").count() == 1 and page.locator(".days .day").count() == len(trip["days"]))
 
     # Check off the first plan, reload, and make sure it stuck
     first = trip["stops"][0]

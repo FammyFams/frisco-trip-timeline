@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Icon, { type IconName } from './Icon.astro';
 import PlanCard from './PlanCard.astro';
 import { dateParts, eventWindows, formatClock, zonedEpoch } from '../lib/time';
+import { googleMapsUrl } from '../lib/maps';
 
 type Trip = CollectionEntry<'trip'>['data'];
 
@@ -17,6 +18,12 @@ const { day, index, destination, timezone } = Astro.props;
 const n = index + 1;
 const windows = eventWindows(day.date, day.events, timezone);
 const { weekday, month, day: dayNum } = dateParts(day.date);
+
+const night = day.night;
+const nightMap =
+  night && !night.private && (night.place || night.placeId)
+    ? googleMapsUrl({ query: `${night.place ?? night.name}, ${destination}`, placeId: night.placeId })
+    : null;
 
 /** "10:30" → ["10:30", "AM"] for the mile-marker plate. */
 const markerParts = (time: string) => {
@@ -40,13 +47,16 @@ const markerIcon = (when = ''): IconName => {
   data-day-start={zonedEpoch(day.date, '00:00', timezone)}
 >
   <header class="day-head">
-    <p class="day-plate">
-      <span>Day {n}</span>
-      <time datetime={day.date}>{weekday}, {month} {dayNum}</time>
+    <p class="day-marker" aria-hidden="true">
+      <span>Day</span>
+      <strong>{n}</strong>
     </p>
-    <h2 id={`day-${n}-title`}>{day.title}</h2>
-    {day.summary && <p class="day-summary">{day.summary}</p>}
-    <p class="day-progress" data-day-progress aria-live="polite"></p>
+    <div>
+      <p class="day-date"><span class="sr-only">Day {n}, </span><time datetime={day.date}>{weekday}, {month} {dayNum}</time></p>
+      <h2 id={`day-${n}-title`}>{day.title}</h2>
+      {day.summary && <p class="day-summary">{day.summary}</p>}
+      <p class="day-progress" data-day-progress aria-live="polite"></p>
+    </div>
   </header>
 
   <ol class="road">
@@ -60,7 +70,7 @@ const markerIcon = (when = ''): IconName => {
             data-id={`${day.date}|${event.time ?? 'any'}|${event.title}`}
             data-category={event.category}
             data-plan-status={event.status}
-            data-private={event.private ? "" : undefined}
+            data-private={event.private ? '' : undefined}
             data-start={w?.start}
             data-end={w?.end}
             style={`--cat: var(--c-${event.category})`}
@@ -79,6 +89,26 @@ const markerIcon = (when = ''): IconName => {
           </li>
         );
       })
+    }
+    {
+      night && (
+        <li class="night" data-private={night.private ? '' : undefined}>
+          <div class="marker night-marker" aria-hidden="true">
+            <Icon name="moon" size={20} stroke={2.25} />
+          </div>
+          <div class="night-body">
+            <p class="night-title">
+              <span class="night-label">Overnight</span> at {night.name}
+            </p>
+            {nightMap && (
+              <a class="action" href={nightMap} target="_blank" rel="noopener noreferrer">
+                <Icon name="pin" size={16} />
+                Google Maps
+              </a>
+            )}
+          </div>
+        </li>
+      )
     }
   </ol>
 </section>

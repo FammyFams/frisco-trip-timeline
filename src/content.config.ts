@@ -37,11 +37,22 @@ const event = z.object({
   booked: z.boolean().default(false),
 });
 
+/** Where you slept that night. Shown as an overnight sign that carries the road into the next day. */
+const night = z.object({
+  name: z.string(),
+  /** Place to search on Google Maps, if different from the name. */
+  place: z.string().optional(),
+  placeId: z.string().optional(),
+  /** A private home: no map button. */
+  private: z.boolean().default(false),
+});
+
 const day = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD, like 2026-12-18'),
   title: z.string(),
   summary: z.string().optional(),
   events: z.array(event).default([]),
+  night: night.optional(),
 });
 
 type PlanEvent = { title: string; private?: boolean; place?: string; address?: string; placeId?: string; maps?: unknown[] };
@@ -65,7 +76,7 @@ function withKnownPlace(known: KnownPlace[]) {
  * trip.yaml doesn't already have, so what actually happened always wins.
  */
 function mergeTrip(text: string) {
-  const { knownPlaces = [], ...trip } = parse(text) ?? {};
+  const { knownPlaces = [], nights = {}, ...trip } = parse(text) ?? {};
   const fill = withKnownPlace(knownPlaces);
   const days: PlanDay[] = trip.days ?? [];
   const covered = new Set(days.map((d) => String(d.date)));
@@ -77,7 +88,7 @@ function mergeTrip(text: string) {
     ...trip,
     days: [...days, ...upcoming]
       .sort((a, b) => String(a.date).localeCompare(String(b.date)))
-      .map((d) => ({ ...d, events: d.events.map(fill) })),
+      .map((d) => ({ ...d, events: d.events.map(fill), ...(nights[d.date] ? { night: nights[d.date] } : {}) })),
     ideas: [...(trip.ideas ?? []), ...plans.ideas].map(fill),
   };
 }

@@ -33,6 +33,10 @@
   /* Current-time line, like a calendar app's red now-marker */
   --now: #d93025;
 
+  /* Overnight signs */
+  --night: #2f2a7a;
+  --night-ink: #4a40b5;
+
   --font: 'Overpass Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --page: 46rem;
@@ -64,6 +68,8 @@
     --c-nightlife: #9b96ff;
     --c-other: #a3abae;
     --now: #ff6b5e;
+    --night: #3b3596;
+    --night-ink: #a59dff;
   }
 }
 
@@ -369,17 +375,64 @@ code {
 }
 
 /* ── Day ────────────────────────────────────────────────── */
-.day,
+.day {
+  padding-top: 1.75rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.day:first-child {
+  padding-top: 0.75rem;
+}
+
 .ideas {
-  padding-top: 2.25rem;
+  padding-top: 2.75rem;
   scroll-margin-top: 4.5rem;
 }
 
 .day-head {
-  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: var(--road) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+  margin-bottom: 1rem;
 }
 
-/* A small guide sign: day number and date */
+/* The day number as a sign standing on the road */
+.day-marker {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  width: calc(var(--road) - 0.55rem);
+  padding: 0.4rem 0 0.35rem;
+  border-radius: 6px;
+  background: var(--sign);
+  color: var(--sign-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--sign),
+    inset 0 0 0 3.5px var(--sign-ink);
+  line-height: 1;
+}
+
+.day-marker span {
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.day-marker strong {
+  margin-top: 0.15rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.day-date {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+/* A small guide sign (used by the Ideas heading) */
 .day-plate {
   display: inline-flex;
   align-items: baseline;
@@ -399,7 +452,7 @@ code {
 }
 
 .day-head h2 {
-  margin-top: 0.7rem;
+  margin-top: 0.2rem;
   font-size: clamp(1.7rem, 5vw, 2.3rem);
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -421,15 +474,14 @@ code {
 }
 
 /* ── The road ───────────────────────────────────────────── */
-.road {
+/* One stretch of asphalt runs behind every day, so the trip reads as one drive. */
+.days {
   position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 2.25rem;
 }
 
 /* Asphalt */
-.road::before {
+.days::before {
   content: '';
   position: absolute;
   left: 0;
@@ -441,14 +493,54 @@ code {
 }
 
 /* Dashed center line */
-.road::after {
+.days::after {
   content: '';
   position: absolute;
   left: calc(var(--road) / 2 - 1.5px);
-  top: 1.4rem;
+  top: 0.8rem;
   bottom: 0.8rem;
   width: 3px;
   background: repeating-linear-gradient(to bottom, var(--caution) 0 14px, transparent 14px 28px);
+}
+
+.road {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Overnight: the last stop of the day, leading into tomorrow */
+.night {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--road) minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 0.75rem 0.25rem;
+}
+
+.marker.night-marker {
+  background: var(--night);
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 2px var(--night),
+    inset 0 0 0 3.5px #fff;
+}
+
+.night-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.45rem;
+}
+
+.night-title {
+  font-weight: 700;
+}
+
+.night-label {
+  color: var(--night-ink);
 }
 
 .stop {
@@ -805,7 +897,9 @@ code {
     padding-inline: 1.5rem;
   }
 
-  .stop {
+  .stop,
+  .day-head,
+  .night {
     column-gap: 1.25rem;
   }
 }
