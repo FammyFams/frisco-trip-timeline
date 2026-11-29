@@ -29,6 +29,7 @@ Radius follows the role: the hero sign 16px, cards 8px, buttons 6px.
 Motion only happens in response to something the visitor does:
 
 - The Done check pops in with a small spring.
+- The "Jump to now" sign (a yellow advisory plate on a post at the screen edge) rises into view in 220ms when the red now-line scrolls away and drops out in 160ms when you're back; pressing it nudges the plate down 2px.
 - Buttons press in slightly (about 120ms).
 
 Nothing animates on load or on scroll. Reduced-motion settings turn all of it off.

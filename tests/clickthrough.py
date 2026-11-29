@@ -176,6 +176,7 @@ with sync_playwright() as p:
         last = line_top
     vh = page.evaluate("window.innerHeight")
     check("Jump to now scrolls the now-line into view", 0 < line_top < vh, f"line at {line_top:.0f}px of {vh}")
+    page.wait_for_timeout(400)  # let the sign finish dropping out of view
     check("Jump to now hides once the line is on screen", not jump.is_visible())
     nxt = page.locator('.stop[data-state="next"] h3')
     check("next plan is marked", nxt.count() == (1 if later else 0), nxt.all_inner_texts()[0] if nxt.count() else "none")

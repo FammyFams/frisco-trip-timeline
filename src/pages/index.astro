@@ -142,11 +142,13 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       <p>Built with Astro. Icons by Lucide.</p>
     </footer>
 
-    <button type="button" class="jump-now" data-jump-now hidden>
-      <span class="jump-dot" aria-hidden="true"></span>
-      Jump to now
-      <span class="jump-arrow" data-dir="down"><Icon name="arrow-down" size={18} stroke={2.5} /></span>
-      <span class="jump-arrow" data-dir="up"><Icon name="arrow-up" size={18} stroke={2.5} /></span>
+    <button type="button" class="jump-now" data-jump-now data-shown="false" hidden>
+      <span class="jump-plate">
+        Jump to now
+        <span class="jump-arrow" data-dir="down"><Icon name="arrow-down" size={20} stroke={3} /></span>
+        <span class="jump-arrow" data-dir="up"><Icon name="arrow-up" size={20} stroke={3} /></span>
+      </span>
+      <span class="jump-post" aria-hidden="true"></span>
     </button>
 
     <script>
@@ -311,9 +313,11 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         }
         const top = nowLine.getBoundingClientRect().top;
         const navBottom = document.querySelector('.day-nav')?.getBoundingClientRect().bottom ?? 0;
-        const onScreen = top >= navBottom && top <= window.innerHeight - 80;
-        jumpNow.hidden = onScreen;
-        jumpNow.dataset.dir = top < navBottom ? 'up' : 'down';
+        const onScreen = top >= navBottom && top <= window.innerHeight - 110;
+        jumpNow.hidden = false;
+        jumpNow.dataset.shown = String(!onScreen);
+        jumpNow.tabIndex = onScreen ? -1 : 0;
+        if (!onScreen) jumpNow.dataset.dir = top < navBottom ? 'up' : 'down';
       }
 
       jumpNow?.addEventListener('click', () => {
