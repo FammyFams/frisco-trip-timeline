@@ -271,6 +271,16 @@ days:
         title: The Clurb
         status: set
         notes: Before the 5 PM pickup.
+      - when: After dinner
+        title: Robotaxi to Monarch
+        category: travel
+        notes: From Mamani to downtown Dallas.
+      - when: After dinner
+        title: Monarch
+        category: nightlife
+        place: Monarch
+        address: Monarch, 1401 Elm St, Dallas, TX 75202
+        notes: Up on the 49th floor of The National.
 
   - date: 2026-11-30
     addToBoard: true
