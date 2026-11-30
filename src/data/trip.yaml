@@ -308,7 +308,7 @@ days:
   - date: 2026-11-30
     addToBoard: true
     title: Paris day trip
-    summary: A day trip to Paris, Texas, with a Buc-ee's stop on the way. About 80% sure.
+    summary: A day trip to Paris, Texas, by way of Chestnut Square in McKinney and Buc-ee's in Melissa.
     events:
       - title: Remote work
         skip: true
@@ -333,13 +333,12 @@ days:
         place: Buc-ee's Melissa
         address: Buc-ee's, Melissa, TX
         notes: On US-75 in Melissa.
-      - when: Afternoon
-        title: Drive to Paris, Texas
+      - time: "13:48"
+        title: Eiffel Tower, Paris, Texas
         category: sights
-        status: tentative
-        place: Paris, Texas
-        address: Paris, TX
-        notes: About 1 hr 45 min northeast of Frisco. Home of the Eiffel Tower with a red cowboy hat. About 80% sure.
+        place: Eiffel Tower Paris Texas
+        address: Eiffel Tower, Love Civic Center, 2025 S Collegiate Dr, Paris, TX 75460
+        notes: The Texas Eiffel Tower, with its red cowboy hat on top.
       - when: Dinner
         title: Dinner with Sean and Linda
         category: food
