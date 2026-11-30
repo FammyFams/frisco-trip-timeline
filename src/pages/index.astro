@@ -94,12 +94,14 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         trip.ideas.length > 0 && (
           <section class="ideas" id="ideas" aria-labelledby="ideas-title">
             <header class="day-head">
-              <p class="day-plate">
-                <Icon name="lightbulb" size={16} />
-                <span>Not scheduled</span>
+              <p class="day-marker idea-marker" aria-hidden="true">
+                <Icon name="lightbulb" size={22} />
               </p>
-              <h2 id="ideas-title">Ideas</h2>
-              <p class="day-summary">From the family plans board. Pick any if there's time.</p>
+              <div>
+                <p class="day-date">Not scheduled</p>
+                <h2 id="ideas-title">Ideas</h2>
+                <p class="day-summary">From the family plans board. Pick any if there's time.</p>
+              </div>
             </header>
             <ul class="idea-list">
               {trip.ideas.map((idea) => (
