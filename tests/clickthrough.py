@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 from playwright.sync_api import expect, sync_playwright
 
-URL = os.environ.get("SITE_URL", "http://localhost:4321/frisco-trip-timeline/")
+URL = os.environ.get("SITE_URL", "http://localhost:4321/")
 OUT = os.environ.get("SCREENSHOT_DIR", "test-results")
 os.makedirs(OUT, exist_ok=True)
 
