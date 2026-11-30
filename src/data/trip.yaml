@@ -315,3 +315,20 @@ days:
         place: Paris, Texas
         address: Paris, TX
         notes: About 1 hr 45 min northeast of Frisco. Home of the Eiffel Tower with a red cowboy hat. About 80% sure.
+
+  # Flight details from the airline app. The site is public, so the
+  # confirmation number stays out of it.
+  - date: 2026-12-02
+    addToBoard: true
+    title: Flight home
+    summary: Southwest 2371 from Dallas Love Field to Portland.
+    events:
+      - title: Early flight
+        skip: true
+      - time: "08:05"
+        end: "12:20"
+        title: Flight to Portland
+        category: travel
+        place: Dallas Love Field
+        address: Dallas Love Field, 8008 Herb Kelleher Way, Dallas, TX
+        notes: Southwest flight 2371. Leaves DAL at 8:05 AM and lands at PDX at 10:20 AM Portland time (12:20 PM here). Seats are assigned at check-in.
