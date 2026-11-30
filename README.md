@@ -2,7 +2,7 @@
 
 A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with [Astro](https://astro.build) and hosted on GitHub Pages.
 
-**Live site:** https://travel.thehoodiethathoodies.com/ (hosted on GitHub Pages; updates automatically on every push to `main`). The old https://fammyfams.github.io/frisco-trip-timeline/ address redirects there.
+**Live site:** https://fammyfams.github.io/frisco-trip-timeline/ (hosted on GitHub Pages; updates automatically on every push to `main`)
 
 - Every plan shows its time, a category, notes, a Google Maps link, and an optional website or booking link.
 - Before the trip, the header counts down the days. During the trip it highlights what's **happening now** and what's **up next** (in Frisco local time), and fades plans that are over.
@@ -46,7 +46,7 @@ Requires Node 22.23.4 or newer.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/
+npm run dev       # http://localhost:4321/frisco-trip-timeline/
 npm run build     # outputs to dist/
 npm run preview   # serves the built site
 ```
