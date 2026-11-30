@@ -84,6 +84,7 @@ const WHEN_MINUTES: [RegExp, number][] = [
   [/all day/i, 0],
   [/morning/i, 8 * 60],
   [/daytime/i, 9 * 60],
+  [/noon|midday/i, 12 * 60],
   [/afternoon/i, 13 * 60],
   [/evening|after dinner/i, 19 * 60],
   [/dinner/i, 18 * 60],
