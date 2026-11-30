@@ -335,6 +335,16 @@ days:
         place: Paris, Texas
         address: Paris, TX
         notes: About 1 hr 45 min northeast of Frisco. Home of the Eiffel Tower with a red cowboy hat. About 80% sure.
+      - when: Dinner
+        title: Dinner with Sean and Linda
+        category: food
+        status: tentative
+        notes: "Still choosing: Haidilao Hot Pot nearby, or the other spot on the map."
+        maps:
+          - label: Haidilao map
+            url: "https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+near+Frisco%2C+TX"
+          - label: Other option map
+            url: "https://maps.app.goo.gl/gNtyCBjDWd4GLg8z8"
 
   - date: 2026-12-01
     addToBoard: true
