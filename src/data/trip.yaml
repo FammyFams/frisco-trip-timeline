@@ -240,11 +240,11 @@ days:
         address: Baskin-Robbins, Panther Creek Pkwy, Frisco, TX
         notes: Ice cream instead of the Whataburger run.
       - time: "20:44"
-        end: "23:45"
+        end: "23:47"
         title: Back at the Airbnb
         category: stay
-      - time: "23:45"
-        end: "00:13"
+      - time: "23:47"
+        end: "00:49"
         title: The Derbyshire
         category: nightlife
         place: The Derbyshire
@@ -256,34 +256,54 @@ days:
   - date: 2026-11-29
     addToBoard: true
     events:
+      # Times from Google Maps Timeline (uploaded Nov 30, 1:28 AM).
+      - title: Frisco Square walk + Renew Coffee
+        skip: true
       - time: "12:16"
+        end: "12:54"
         title: Lunch at Best Thai
         category: food
         place: Best Thai
         address: Best Thai, 8897 Coleman Blvd, Frisco, TX 75034
         notes: Thai on Frisco Square.
-      - time: "13:25"
-        end: "14:00"
-        title: Coffee nearby
+      - time: "12:54"
+        end: "13:36"
+        title: Renew Coffee N Bakery
         category: food
-        notes: A coffee shop near Frisco Gun Club before The Clurb. Name to come.
-      - time: "14:00"
+        place: Renew Coffee N Bakery
+        address: Renew Coffee N Bakery, 8880 Coleman Blvd, Frisco, TX 75034
+        notes: Same coffee shop as Tuesday, on the same block as Best Thai.
+      - time: "13:36"
+        end: "14:11"
+        title: Back at the Airbnb
+        category: stay
+      - time: "14:16"
+        end: "15:44"
         title: The Clurb
         status: set
-        notes: Before the 5 PM pickup.
+      - time: "15:50"
+        end: "17:00"
+        title: Back at the Airbnb
+        category: stay
       - title: Mamani
-        end: "20:00"
-      - time: "20:00"
-        end: "20:15"
+        time: "17:34"
+        end: "20:02"
+      - time: "20:02"
+        end: "20:12"
         title: Robotaxi to Monarch
         category: travel
-        notes: From Mamani to downtown Dallas, about 10 to 15 minutes.
-      - time: "20:15"
+        notes: From Mamani to downtown Dallas.
+      - time: "20:12"
+        end: "20:28"
         title: Monarch
         category: nightlife
         place: Monarch
         address: Monarch, 1401 Elm St, Dallas, TX 75202
-        notes: Up on the 49th floor of The National.
+        notes: A short stop on the 49th floor of The National.
+      - time: "20:56"
+        title: Back at the Airbnb
+        category: stay
+        notes: About a half-hour drive back to Frisco.
 
   - date: 2026-11-30
     addToBoard: true
