@@ -339,6 +339,18 @@ days:
         place: Eiffel Tower Paris Texas
         address: Eiffel Tower, Love Civic Center, 2025 S Collegiate Dr, Paris, TX 75460
         notes: The Texas Eiffel Tower, with its red cowboy hat on top.
+      - when: Mid-afternoon
+        title: First Coca-Cola in Texas
+        category: sights
+        place: First Coca-Cola Served in Texas
+        address: First Coca-Cola Served in Texas marker, South Plaza, Paris, TX 75460
+        notes: The marker for the first Coca-Cola served in Texas, on the downtown square.
+      - time: "15:20"
+        title: Historic Union Depot
+        category: sights
+        place: Historic Union Depot
+        address: Historic Union Depot, 11th St SW, Paris, TX 75460
+        notes: Paris's old train station.
       - when: Dinner
         title: Dinner with Sean and Linda
         category: food
