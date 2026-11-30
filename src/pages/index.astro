@@ -40,7 +40,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
+  <body data-build={__BUILD_ID__} data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
     <a class="skip-link" href="#timeline">Skip to the plans</a>
 
     <header class="hero wrap">
@@ -348,6 +348,57 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         placeNowLine();
         updateJumpNow();
       }).observe(document.querySelector('main') as HTMLElement);
+
+      /* ── Stay current: reload when a newer version is published ── */
+      // Phones keep tabs around for hours, so check on open, on coming back to the tab,
+      // and every few minutes while it's on screen.
+      const build = document.body.dataset.build;
+      const versionUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}version.json`;
+      const RELOADED_FOR = 'trip-reloaded-for';
+      const SCROLL_AT = 'trip-scroll-at';
+      const session = {
+        get: (key: string) => { try { return sessionStorage.getItem(key); } catch { return null; } },
+        set: (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch {} },
+        drop: (key: string) => { try { sessionStorage.removeItem(key); } catch {} },
+      };
+
+      // Coming back from an update: tidy the address bar and return to the same spot.
+      if (new URL(location.href).searchParams.has('v')) {
+        history.replaceState(null, '', location.pathname + location.hash);
+        const y = Number(session.get(SCROLL_AT));
+        session.drop(SCROLL_AT);
+        if (y > 0) requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
+      }
+
+      let checking = false;
+      async function checkForUpdate() {
+        if (checking || !build) return;
+        checking = true;
+        try {
+          const res = await fetch(`${versionUrl}?t=${Date.now()}`, { cache: 'no-store' });
+          const latest = res.ok ? (await res.json()).build : null;
+          // Only try once per new version, so a slow cache can't cause a reload loop.
+          if (latest && latest !== build && session.get(RELOADED_FOR) !== latest) {
+            session.set(RELOADED_FOR, latest);
+            session.set(SCROLL_AT, String(Math.round(window.scrollY)));
+            // The ?v= skips any cached copy of the page.
+            location.replace(`${location.pathname}?v=${latest}${location.hash}`);
+          }
+        } catch {
+          // Offline or blocked: keep showing what's here.
+        } finally {
+          checking = false;
+        }
+      }
+
+      function onReturn() {
+        tick();
+        checkForUpdate();
+      }
+      document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && onReturn());
+      window.addEventListener('pageshow', (event) => event.persisted && onReturn());
+      setInterval(() => document.visibilityState === 'visible' && checkForUpdate(), 5 * MINUTE);
+      checkForUpdate();
 
       /* ── Done check-offs, saved on this device ─────────────── */
 

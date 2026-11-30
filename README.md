@@ -9,6 +9,7 @@ A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with
 - **Google Maps** button on every place. Plans from Google Maps Timeline open the exact spot via its place ID. Places marked `private: true` (homes, the Airbnb) get no map button.
 - **Check off** plans as you do them. Check-offs are saved on that phone or computer.
 - **Add trip to calendar** downloads every plan as a calendar file (`trip.ics`).
+- **Always current.** When you open the page or come back to the tab, it checks `version.json` and reloads if a newer version has been published, keeping your place on the page.
 - It works on phones, follows the device's light or dark mode, and prints cleanly.
 
 The look is based on Texas highway signs; see [DESIGN.md](DESIGN.md).
@@ -77,6 +78,7 @@ src/
   content.config.ts       ← schema that checks trip.yaml
   pages/index.astro       ← the page, plus the script for live status, the now-line, and check-offs
   pages/trip.ics.ts       ← builds the calendar file
+  pages/version.json.ts   ← this build's ID, so open pages know to reload
   components/Day.astro    ← one day of the timeline
   components/Icon.astro   ← icons
   lib/time.ts             ← date/time formatting and time-zone math

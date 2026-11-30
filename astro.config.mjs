@@ -6,4 +6,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://fammyfams.github.io',
   base: '/frisco-trip-timeline',
+  vite: {
+    // A new ID on every build, so an open page can tell a newer version has been published.
+    define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
+  },
 });

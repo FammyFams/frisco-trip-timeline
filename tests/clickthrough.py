@@ -216,6 +216,24 @@ with sync_playwright() as p:
     check("check-off works with reduced motion", toggle.get_attribute("aria-pressed") == "true")
     context.close()
 
+    # ── Reloads itself when a newer version is published ───
+    context, page = open_page(browser, viewport={"width": 1280, "height": 900})
+    page.wait_for_timeout(500)
+    check("no reload when the page is current", page.url == URL, page.url)
+    context.close()
+
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    page.on("pageerror", lambda e: page_errors.append(f"page error: {e}"))
+    page.route("**/version.json*", lambda route: route.fulfill(json={"build": "newer"}))
+    loads = []
+    page.on("load", lambda: loads.append(page.url))
+    page.goto(URL + "#day-3")
+    page.wait_for_timeout(1500)
+    check("reloads once for a newer version", len(loads) == 2, f"{len(loads)} loads")
+    check("address bar is tidy after the reload", page.url == URL + "#day-3", page.url)
+    context.close()
+
     browser.close()
 
 check("no console or page errors", not page_errors, "; ".join(page_errors))
