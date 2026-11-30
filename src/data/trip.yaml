@@ -292,6 +292,10 @@ days:
     events:
       - title: Remote work
         skip: true
+      - title: Frisco Square walk + Renew Coffee
+        skip: true
+      - title: See Hexed at CUT!
+        skip: true
       - time: "08:00"
         end: "09:00"
         title: Wake up
