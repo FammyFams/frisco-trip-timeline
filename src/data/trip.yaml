@@ -327,13 +327,12 @@ days:
         place: Chestnut Square Historic Village
         address: Chestnut Square Historic Village, 315 S Chestnut St, McKinney, TX 75069
         notes: Historic homes a few blocks from downtown McKinney.
-      - when: Around noon
-        title: Stop at Buc-ee's
+      - time: "11:40"
+        title: Buc-ee's
         category: food
-        status: tentative
         place: Buc-ee's Melissa
         address: Buc-ee's, Melissa, TX
-        notes: On US-75 in Melissa, on the way to Paris. About 80% sure.
+        notes: On US-75 in Melissa.
       - when: Afternoon
         title: Drive to Paris, Texas
         category: sights
