@@ -339,7 +339,7 @@ days:
         title: Dinner with Sean and Linda
         category: food
         status: tentative
-        notes: "Still choosing: Haidilao Hot Pot nearby, or the other spot on the map."
+        notes: "Still choosing: Haidilao Hot Pot near Frisco, or the other spot on the map."
         maps:
           - label: Haidilao map
             url: "https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+near+Frisco%2C+TX"
