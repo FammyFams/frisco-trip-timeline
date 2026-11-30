@@ -271,11 +271,14 @@ days:
         title: The Clurb
         status: set
         notes: Before the 5 PM pickup.
-      - when: After dinner
+      - title: Mamani
+        end: "20:00"
+      - time: "20:00"
+        end: "20:15"
         title: Robotaxi to Monarch
         category: travel
-        notes: From Mamani to downtown Dallas.
-      - when: After dinner
+        notes: From Mamani to downtown Dallas, about 10 to 15 minutes.
+      - time: "20:15"
         title: Monarch
         category: nightlife
         place: Monarch
