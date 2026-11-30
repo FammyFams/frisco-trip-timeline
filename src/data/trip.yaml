@@ -47,7 +47,7 @@ nights:
   2026-11-28: { name: the Airbnb, place: Central Square at Frisco }
   2026-11-29: { name: the Airbnb, place: Central Square at Frisco }
   2026-11-30: { name: the Airbnb, place: Central Square at Frisco }
-  2026-12-01: { name: a hotel near Dallas Love Field }
+  2026-12-01: { name: Comfort Suites by Love Field, address: "Comfort Suites near Dallas Love Field, Dallas, TX" }
 
 days:
   - date: 2026-11-23
@@ -315,6 +315,17 @@ days:
         place: Paris, Texas
         address: Paris, TX
         notes: About 1 hr 45 min northeast of Frisco. Home of the Eiffel Tower with a red cowboy hat. About 80% sure.
+
+  - date: 2026-12-01
+    addToBoard: true
+    events:
+      - title: Hotel near Dallas Love Field
+        skip: true
+      - when: Afternoon
+        title: Check in at Comfort Suites
+        category: stay
+        address: Comfort Suites near Dallas Love Field, Dallas, TX
+        notes: Right by Dallas Love Field for Wednesday's 8:05 AM flight.
 
   # Flight details from the airline app. The site is public, so the
   # confirmation number stays out of it.

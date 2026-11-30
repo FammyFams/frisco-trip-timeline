@@ -42,6 +42,8 @@ const night = z.object({
   name: z.string(),
   /** Place to search on Google Maps, if different from the name. */
   place: z.string().optional(),
+  /** Full address or search, used as is for the map (no destination added). */
+  address: z.string().optional(),
   placeId: z.string().optional(),
   /** A private home: no map button. */
   private: z.boolean().default(false),

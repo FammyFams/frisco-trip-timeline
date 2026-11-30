@@ -21,8 +21,8 @@ const { weekday, month, day: dayNum } = dateParts(day.date);
 
 const night = day.night;
 const nightMap =
-  night && !night.private && (night.place || night.placeId)
-    ? googleMapsUrl({ query: `${night.place ?? night.name}, ${destination}`, placeId: night.placeId })
+  night && !night.private && (night.place || night.address || night.placeId)
+    ? googleMapsUrl({ query: night.address ?? `${night.place ?? night.name}, ${destination}`, placeId: night.placeId })
     : null;
 
 /** "10:30" → ["10:30", "AM"] for the mile-marker plate. */
