@@ -411,6 +411,24 @@ days:
         maps:
           - label: "Google Maps"
             url: "https://www.google.com/maps/search/?api=1&query=Gearbox+Software+HQ%2C+Frisco%2C+TX"
+      - time: "14:06"
+        title: Fish and chips at The Derbyshire
+        category: food
+        place: The Derbyshire
+        address: 6142 Frisco Square Blvd, Frisco, TX
+        notes: A quick appetizer.
+      - when: After The Derbyshire
+        title: NorthPark Center
+        category: shopping
+        place: NorthPark Center
+        address: NorthPark Center, 8687 N Central Expy, Dallas, TX 75225
+        notes: A look around the mall.
+      - when: At NorthPark
+        title: Eataly
+        category: food
+        place: Eataly Dallas
+        address: Eataly, NorthPark Center, 8687 N Central Expy, Dallas, TX 75225
+        notes: The Italian market inside NorthPark Center.
       - when: Time to come
         title: National Videogame Museum
         category: sights
