@@ -422,6 +422,12 @@ days:
         category: family
         notes: Which escape room is still to come.
       - when: After the escape room
+        title: Highland Park Village
+        category: shopping
+        place: Highland Park Village
+        address: Highland Park Village, 47 Highland Park Village, Dallas, TX 75205
+        notes: The historic Spanish-style shopping village in Dallas.
+      - when: After Highland Park Village
         title: Check in at Comfort Suites
         category: stay
         place: Comfort Suites
