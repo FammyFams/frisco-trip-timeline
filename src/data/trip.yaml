@@ -351,16 +351,12 @@ days:
         place: Historic Union Depot
         address: Historic Union Depot, 11th St SW, Paris, TX 75460
         notes: Paris's old train station.
-      - when: Dinner
-        title: Dinner with Sean and Linda
+      - time: "18:30"
+        title: Dinner at Sichuan Folk
         category: food
-        status: tentative
-        notes: "Still choosing: Haidilao Hot Pot near Frisco, or Sichuan Folk at 109 Legacy Dr, Plano."
-        maps:
-          - label: Haidilao map
-            url: "https://www.google.com/maps/search/?api=1&query=Haidilao+Hot+Pot+near+Frisco%2C+TX"
-          - label: Sichuan Folk map
-            url: "https://www.google.com/maps/search/?api=1&query=Sichuan+Folk%2C+109+Legacy+Dr+%23170%2C+Plano%2C+TX+75023"
+        place: Sichuan Folk
+        address: Sichuan Folk, 109 Legacy Dr #170, Plano, TX 75023
+        notes: With Sean and Linda.
 
   - date: 2026-12-01
     addToBoard: true
