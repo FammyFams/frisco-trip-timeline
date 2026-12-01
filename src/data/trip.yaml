@@ -397,7 +397,7 @@ days:
       - time: "11:00"
         title: Airbnb checkout
         notes: Check out by 11 AM.
-      - when: After checkout
+      - time: "11:15"
         title: PGA Frisco
         category: sights
         place: PGA Frisco
@@ -454,4 +454,4 @@ days:
         category: travel
         place: Dallas Love Field
         address: Dallas Love Field, 8008 Herb Kelleher Way, Dallas, TX
-        notes: Southwest flight 2371. Leaves DAL at 8:05 AM and lands at PDX at 10:20 AM Portland time (12:20 PM here). Seats are assigned at check-in.
+        notes: Southwest flight 2371. Boarding starts around 7:35 AM (Southwest boards about 30 minutes before departure). Leaves DAL at 8:05 AM and lands at PDX at 10:20 AM Portland time (12:20 PM here). Seats are assigned at check-in.
