@@ -417,7 +417,7 @@ days:
         place: The Derbyshire
         address: 6142 Frisco Square Blvd, Frisco, TX
         notes: A quick appetizer.
-      - when: After The Derbyshire
+      - time: "15:00"
         title: NorthPark Center + Eataly
         category: shopping
         address: NorthPark Center, 8687 N Central Expy, Dallas, TX 75225
