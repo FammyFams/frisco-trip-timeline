@@ -321,37 +321,56 @@ days:
         title: Wake up
         category: stay
         notes: Sometime between 8 and 9.
-      - time: "10:56"
+      # Times below from Google Maps Timeline (uploaded Nov 30, 9:59 PM).
+      - time: "10:54"
+        end: "11:19"
         title: Chestnut Square
         category: sights
         place: Chestnut Square Historic Village
         address: Chestnut Square Historic Village, 315 S Chestnut St, McKinney, TX 75069
         notes: Historic homes a few blocks from downtown McKinney.
-      - time: "11:40"
+      - time: "11:29"
+        end: "12:33"
         title: Buc-ee's
         category: food
         place: Buc-ee's Melissa
-        address: Buc-ee's, Melissa, TX
+        address: Buc-ee's, 1550 Central Expy, Melissa, TX
         notes: On US-75 in Melissa.
-      - time: "13:48"
+      - time: "13:46"
+        end: "14:39"
         title: Eiffel Tower, Paris, Texas
         category: sights
         place: Eiffel Tower Paris Texas
         address: Eiffel Tower, Love Civic Center, 2025 S Collegiate Dr, Paris, TX 75460
         notes: The Texas Eiffel Tower, with its red cowboy hat on top.
-      - when: Mid-afternoon
+      - time: "14:45"
+        end: "14:57"
         title: First Coca-Cola in Texas
         category: sights
         place: First Coca-Cola Served in Texas
         address: First Coca-Cola Served in Texas marker, South Plaza, Paris, TX 75460
         notes: The marker for the first Coca-Cola served in Texas, on the downtown square.
+      - time: "14:58"
+        end: "15:14"
+        title: Stop in downtown Paris
+        category: other
+        placeId: ChIJi1ABARBYSoYR0lFv27CZ6JI
+        notes: A few blocks east of the square. Name to come.
       - time: "15:20"
+        end: "15:45"
         title: Historic Union Depot
         category: sights
         place: Historic Union Depot
         address: Historic Union Depot, 11th St SW, Paris, TX 75460
         notes: Paris's old train station.
-      - time: "18:30"
+      - time: "16:30"
+        end: "16:56"
+        title: Stop in Commerce
+        category: other
+        placeId: ChIJKUKq9DHGS4YR2FXD_sOgjTs
+        notes: On the way back from Paris. Name to come.
+      - time: "18:21"
+        end: "19:47"
         title: Dinner at Sichuan Folk
         category: food
         place: Sichuan Folk
