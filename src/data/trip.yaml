@@ -429,16 +429,11 @@ days:
         place: Eataly Dallas
         address: Eataly, NorthPark Center, 8687 N Central Expy, Dallas, TX 75225
         notes: The Italian market inside NorthPark Center.
-      - when: Time to come
-        title: National Videogame Museum
-        category: sights
-        place: National Videogame Museum
-        address: National Videogame Museum, 8004 Dallas Pkwy, Frisco, TX 75034
-        notes: Open Tuesdays, 10 AM to 5 PM, per the plans board.
-      - when: Time to come
+      - when: After NorthPark
         title: Escape room
         category: family
-        notes: Which escape room is still to come.
+        status: tentative
+        notes: Possibly, after NorthPark. Which escape room is still to come.
       - when: After the escape room
         title: Highland Park Village
         category: shopping
