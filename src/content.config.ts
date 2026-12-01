@@ -91,13 +91,14 @@ const WHEN_MINUTES: [RegExp, number][] = [
   [/dinner/i, 18 * 60],
   [/night|late/i, 22 * 60],
 ];
-function sortKey(e: { time?: string; when?: string }) {
+function knownKey(e: { time?: string; when?: string }): number | null {
   if (e.time) {
     const [h, m] = e.time.split(':').map(Number);
     return h * 60 + m;
   }
-  return WHEN_MINUTES.find(([re]) => re.test(e.when ?? ''))?.[1] ?? 24 * 60;
+  return WHEN_MINUTES.find(([re]) => re.test(e.when ?? ''))?.[1] ?? null;
 }
+const sortKey = (e: { time?: string; when?: string }) => knownKey(e) ?? 24 * 60;
 
 function mergeTrip(text: string) {
   const { knownPlaces = [], nights = {}, ...trip } = parse(text) ?? {};
@@ -122,9 +123,18 @@ function mergeTrip(text: string) {
     });
     const added = own.filter((e) => !e.skip && !board.events.some((b) => sameTitle(e, b)));
     const events = [...updated, ...added] as { time?: string; when?: string }[];
+    const keys = new Map<object, number>(updated.map((e) => [e, sortKey(e)]));
+    // A plan here with no time and no known word ("After checkout") follows the plan listed before it.
+    let last = -1;
+    for (const e of own.filter((o) => !o.skip)) {
+      const merged = updated.find((b) => sameTitle(b, e));
+      const k = merged ? keys.get(merged)! : (knownKey(e) ?? last + 0.01);
+      if (!merged) keys.set(e, k);
+      last = k;
+    }
     // Same rough time: a plan with a clock time goes first.
     const order = (a: (typeof events)[number], b: (typeof events)[number]) =>
-      sortKey(a) - sortKey(b) || Number(!a.time) - Number(!b.time);
+      keys.get(a)! - keys.get(b)! || Number(!a.time) - Number(!b.time);
     return { summary: boardSummary, ...board, ...day, events: events.sort(order) };
   });
   const covered = new Set(days.map((d) => String(d.date)));

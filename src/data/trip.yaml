@@ -47,7 +47,7 @@ nights:
   2026-11-28: { name: the Airbnb, place: Central Square at Frisco }
   2026-11-29: { name: the Airbnb, place: Central Square at Frisco }
   2026-11-30: { name: the Airbnb, place: Central Square at Frisco }
-  2026-12-01: { name: Comfort Suites by Love Field, address: "Comfort Suites near Dallas Love Field, Dallas, TX" }
+  2026-12-01: { name: Comfort Suites by Love Field, address: "Comfort Suites, 2287 W Northwest Hwy, Dallas, TX 75220" }
 
 days:
   - date: 2026-11-23
@@ -358,23 +358,53 @@ days:
         address: Sichuan Folk, 109 Legacy Dr #170, Plano, TX 75023
         notes: With Sean and Linda.
       - time: "20:30"
+        end: "20:40"
         title: Pick up Pikachu at BearBit
         category: shopping
         address: 2001 Coit Rd, Suite 310, Plano, TX
-        notes: The same BearBit as Saturday, in the plaza with Sweet Hut.
+        notes: A quick stop at the same BearBit as Saturday, in the plaza with Sweet Hut.
         maps:
           - label: "Google Maps"
             url: "https://www.google.com/maps/search/?api=1&query=BearBit+ClawMaster%2C+2001+Coit+Rd+Suite+310%2C+Plano%2C+TX"
 
   - date: 2026-12-01
     addToBoard: true
+    title: Checkout and Gearbox tour
     events:
       - title: Hotel near Dallas Love Field
         skip: true
-      - when: Afternoon
+      - time: "11:00"
+        title: Airbnb checkout
+        notes: Check out by 11 AM.
+      - when: After checkout
+        title: PGA Frisco
+        category: sights
+        place: PGA Frisco
+        address: PGA Frisco, PGA Pkwy, Frisco, TX 75033
+        notes: A quick look around on the way out.
+      - time: "12:00"
+        title: Gearbox tour
+        category: sights
+        address: Gearbox Software, Frisco, TX
+        notes: A tour of Gearbox HQ with Sean and Linda.
+        maps:
+          - label: "Google Maps"
+            url: "https://www.google.com/maps/search/?api=1&query=Gearbox+Software+HQ%2C+Frisco%2C+TX"
+      - when: Time to come
+        title: National Videogame Museum
+        category: sights
+        place: National Videogame Museum
+        address: National Videogame Museum, 8004 Dallas Pkwy, Frisco, TX 75034
+        notes: Open Tuesdays, 10 AM to 5 PM, per the plans board.
+      - when: Time to come
+        title: Escape room
+        category: family
+        notes: Which escape room is still to come.
+      - when: After the escape room
         title: Check in at Comfort Suites
         category: stay
-        address: Comfort Suites near Dallas Love Field, Dallas, TX
+        place: Comfort Suites
+        address: Comfort Suites, 2287 W Northwest Hwy, Dallas, TX 75220
         notes: Right by Dallas Love Field for Wednesday's 8:05 AM flight.
 
   # Flight details from the airline app. The site is public, so the
