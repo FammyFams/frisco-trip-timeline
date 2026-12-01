@@ -357,6 +357,14 @@ days:
         place: Sichuan Folk
         address: Sichuan Folk, 109 Legacy Dr #170, Plano, TX 75023
         notes: With Sean and Linda.
+      - time: "20:30"
+        title: Pick up Pikachu at BearBit
+        category: shopping
+        address: 2001 Coit Rd, Suite 310, Plano, TX
+        notes: The same BearBit as Saturday, in the plaza with Sweet Hut.
+        maps:
+          - label: "Google Maps"
+            url: "https://www.google.com/maps/search/?api=1&query=BearBit+ClawMaster%2C+2001+Coit+Rd+Suite+310%2C+Plano%2C+TX"
 
   - date: 2026-12-01
     addToBoard: true
