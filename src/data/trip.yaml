@@ -371,6 +371,8 @@ days:
     addToBoard: true
     title: Checkout and Gearbox tour
     events:
+      - title: Frisco Square walk + Renew Coffee
+        skip: true
       - title: Hotel near Dallas Love Field
         skip: true
       - time: "11:00"
@@ -416,6 +418,17 @@ days:
     events:
       - title: Early flight
         skip: true
+      - time: "05:00"
+        title: Check out of Comfort Suites
+        category: stay
+        place: Comfort Suites
+        address: Comfort Suites, 2287 W Northwest Hwy, Dallas, TX 75220
+        notes: Then head to the airport.
+      - when: After checkout
+        title: Return the rental car
+        category: travel
+        address: Dallas Love Field Rental Car Center, Dallas, TX
+        notes: At Love Field, before the flight.
       - time: "08:05"
         end: "12:20"
         title: Flight to Portland
