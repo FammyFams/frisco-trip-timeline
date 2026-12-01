@@ -448,10 +448,10 @@ days:
         category: travel
         address: Dallas Love Field Rental Car Center, Dallas, TX
         notes: At Love Field, before the flight.
-      - time: "08:05"
-        end: "12:20"
+      - time: "07:35"
+        end: "08:05"
         title: Flight to Portland
         category: travel
         place: Dallas Love Field
         address: Dallas Love Field, 8008 Herb Kelleher Way, Dallas, TX
-        notes: Southwest flight 2371. Boarding starts around 7:35 AM (Southwest boards about 30 minutes before departure). Leaves DAL at 8:05 AM and lands at PDX at 10:20 AM Portland time (12:20 PM here). Seats are assigned at check-in.
+        notes: Southwest flight 2371. Boarding around 7:35 AM, takeoff at 8:05 AM. Seats are assigned at check-in.
