@@ -416,10 +416,17 @@ days:
         category: food
         place: The Derbyshire
         address: 6142 Frisco Square Blvd, Frisco, TX
-        notes: A quick appetizer.
-      - time: "15:00"
+        notes: Started as a quick appetizer; staying a while.
+      - time: "15:30"
+        title: Goodbye with Tabby
+        category: family
+        place: The Derbyshire
+        address: 6142 Frisco Square Blvd, Frisco, TX
+        notes: Tabby meets up at The Derbyshire to say goodbye.
+      - when: Maybe later
         title: NorthPark Center + Eataly
         category: shopping
+        status: tentative
         address: NorthPark Center, 8687 N Central Expy, Dallas, TX 75225
         notes: A look around the mall and Eataly, the Italian market inside it.
         maps:
