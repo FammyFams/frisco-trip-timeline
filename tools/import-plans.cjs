@@ -2,7 +2,7 @@
  * Import upcoming plans from the family plans board (plans.yaylinda.com)
  * into src/data/plans.json.
  *
- *   node scripts/import-plans.cjs
+ *   node tools/import-plans.cjs
  *
  * The board renders its plans with JavaScript, so this loads it in headless
  * Chromium (Playwright), reads the "Main plan" agenda exactly as a visitor

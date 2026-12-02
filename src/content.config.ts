@@ -116,7 +116,7 @@ function mergeDay(own: PlanEvent[], board: PlanEvent[]): PlanEvent[] {
 
 /**
  * trip.yaml is the hand-edited record. plans.json comes from the family plans board
- * (scripts/import-plans.cjs). A date in trip.yaml replaces the board's day for that date unless
+ * (tools/import-plans.cjs). A date in trip.yaml replaces the board's day for that date unless
  * it's marked `addToBoard: true`; board days trip.yaml doesn't mention are shown as they are.
  */
 function mergeTrip(text: string) {

@@ -8,9 +8,10 @@ node_modules/
 # logs
 npm-debug.log*
 
-# environment
+# environment and local settings
 .env
 .env.*
+.claude/settings.local.json
 
 # OS / editor
 .DS_Store

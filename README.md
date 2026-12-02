@@ -39,7 +39,7 @@ If something is the wrong shape (for example `time: 4pm`), the build stops and n
 
 ### The family plans board
 
-Some days come from the family plans board at https://plans.yaylinda.com, saved in `src/data/plans.json` by `node scripts/import-plans.cjs` (read-only; it needs Playwright installed). A date in `trip.yaml` replaces the board's day unless it says `addToBoard: true`; then its plans are added to the board's, a plan with the same title as a board plan updates that plan (say, with a real time), and `skip: true` drops one. The trip is over, so there's no need to re-import.
+Some days come from the family plans board at https://plans.yaylinda.com, saved in `src/data/plans.json` by `npm run import-plans` ([`tools/import-plans.cjs`](tools/import-plans.cjs); read-only, and it needs Playwright installed). A date in `trip.yaml` replaces the board's day unless it says `addToBoard: true`; then its plans are added to the board's, a plan with the same title as a board plan updates that plan (say, with a real time), and `skip: true` drops one. The trip is over, so there's no need to re-import.
 
 ## Running it locally
 
@@ -50,6 +50,7 @@ npm install
 npm run dev       # http://localhost:4321/frisco-trip-timeline/
 npm run build     # outputs to dist/
 npm run preview   # serves the built site
+npm test          # builds, then runs the click-through test below
 ```
 
 ### Click-through test
@@ -57,10 +58,13 @@ npm run preview   # serves the built site
 [`tests/clickthrough.py`](tests/clickthrough.py) drives the built site in a headless browser: the "trip is over" sign and photo, Maps buttons, overnight signs, the date bar and its dot, starting at the top on reload, the automatic update reload, and (for a trip that isn't complete) the live view with a faked clock. It needs Python Playwright (`pip install playwright`).
 
 ```bash
-npm run build
-python3 .claude/skills/webapp-testing/scripts/with_server.py \
-  --server "npx astro preview --port 4321" --port 4321 \
-  -- python3 tests/clickthrough.py
+npm test
+```
+
+That builds the site, serves it, and runs the test. To point it at another copy, set `SITE_URL` (and `SCREENSHOT_DIR` for where screenshots go):
+
+```bash
+SITE_URL=http://localhost:4321/frisco-trip-timeline/ python3 tests/clickthrough.py
 ```
 
 ## Deploying
@@ -82,16 +86,17 @@ src/
   components/Day.astro      ← one day on the road
   components/PlanCard.astro ← one plan's card
   components/Icon.astro     ← icons
-  scripts/                  ← the page's browser code: start at top, live view, update check,
-                              "trip is over" sign and photo viewer, date bar
+  scripts/                  ← code that runs in the browser: start at top, live view, update
+                              check, "trip is over" sign and photo viewer, date bar
   lib/time.ts               ← date/time formatting and time-zone math
   lib/when.ts               ← loose timing words ("Morning") → rough hours
   lib/maps.ts               ← Google Maps links
   lib/categories.ts         ← plan types and their labels
   assets/                   ← the family photo (served resized as WebP)
   styles/global.css         ← all styles (light + dark)
-scripts/import-plans.cjs    ← reads the family plans board
-tests/clickthrough.py       ← browser test
+tools/import-plans.cjs      ← reads the family plans board (npm run import-plans)
+tests/clickthrough.py       ← browser test (npm test)
+public/favicon.svg          ← the tab icon
 .claude/skills/             ← Claude Code skills used on this project (see its README)
 ```
 

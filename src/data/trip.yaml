@@ -10,7 +10,7 @@
 #
 #  Times come from Google Maps Timeline exports, names and plans from
 #  the family plans board (src/data/plans.json, made by
-#  `node scripts/import-plans.cjs`). A date in this file replaces the
+#  `node tools/import-plans.cjs`). A date in this file replaces the
 #  board's day, unless it says `addToBoard: true`: then its plans are
 #  added to the board's, a plan with the same title as a board plan
 #  updates that plan, and `skip: true` drops one. The trip is over, so
