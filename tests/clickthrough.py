@@ -214,7 +214,7 @@ with sync_playwright() as p:
             check("overnight signs fade once the night is over", nights_past >= plan["day"] - 1, f"{nights_past} faded")
             context.close()
 
-    # ── Scrolling: the day bar's dashed line glides along with the page ──
+    # ── Scrolling: the day bar's yellow dot glides along with the page ──
     context, page = open_page(browser, **p.devices["iPhone 13"])
     page.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
     last_day = len(trip["days"])
@@ -233,7 +233,7 @@ with sync_playwright() as p:
           [...document.querySelectorAll('.day-nav a[aria-current]')].map((a) => a.hash)]"""))
     (w1, s1, cur1), (w2, s2, cur2) = readings
     check("day bar marks only the day being scrolled through", cur1 == cur2 == [f"#day-{target_day}"], f"{cur1} {cur2}")
-    check("dashed line moves within a day", w2 > w1, f"{w1:.0f}px -> {w2:.0f}px")
+    check("yellow dot moves within a day", w2 > w1, f"{w1:.0f}px -> {w2:.0f}px")
     check("day bar glides with it", s2 > s1, f"{s1:.0f} -> {s2:.0f}")
     check("no side scroll line", page.locator("[data-scrub]").count() == 0)
     context.close()

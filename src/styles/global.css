@@ -338,7 +338,7 @@ code {
   display: none;
 }
 
-/* Under the dates: a dashed center line, drawn as far as you've scrolled */
+/* Under the dates: an invisible span as wide as you've scrolled, carrying the yellow dot */
 .dn-track {
   position: absolute;
   left: 0;
@@ -353,10 +353,9 @@ code {
   top: 0;
   height: 3px;
   width: 0;
-  background: repeating-linear-gradient(90deg, var(--caution) 0 10px, transparent 10px 17px);
 }
 
-/* The leading end of the line: a small yellow marker */
+/* A small yellow dot that slides along under the dates */
 .dn-traveled::after {
   content: '';
   position: absolute;
