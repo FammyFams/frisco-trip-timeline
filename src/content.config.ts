@@ -54,6 +54,8 @@ const day = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD, like 2026-12-18'),
   title: z.string(),
   summary: z.string().optional(),
+  /** A picture in the background of the day, like the Thanksgiving turkey. */
+  art: z.enum(['turkey']).optional(),
   events: z.array(event).default([]),
   night: night.optional(),
 });

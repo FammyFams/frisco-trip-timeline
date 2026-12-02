@@ -9,6 +9,7 @@ Getting around Frisco means driving between stops, so the page borrows from road
 - **The header is a guide sign.** The trip name is the main text, the dates sit on an exit tab, and the up arrow means "straight ahead". A yellow plate on the posts shows the status: the countdown, today's plans, or "Trip complete".
 - **The timeline is a road.** It's an asphalt strip with a dashed yellow center line, and each plan's start time sits on a green mile-marker plate. Each card repeats its start time in large, dark text, because the plate is small.
 - **Color has a fixed meaning.** Green is navigation: signs, day plates, the current day in the date bar. Yellow is live or needs attention: the center line, "Now", the status plate, and the dot in the date bar. Category colors only tint small icons.
+- **Thanksgiving gets a turkey.** A cartoon turkey sits behind the Thanksgiving card, tilted a little and spilling past the column and above the day. Its white background was cut away so it works in dark mode, where it also gets a thin light rim.
 - **A finished trip is a keepsake.** With `complete: true`, a green "This trip is over" sign with the family photo greets every visit (tap the photo to see it full size), and a green thank-you sign ends the road.
 
 ## Built for everyone in the family

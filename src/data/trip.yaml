@@ -168,6 +168,7 @@ days:
   - date: 2026-11-26
     title: Thanksgiving
     summary: The big day, at Sean's parents'.
+    art: turkey
     events:
       - when: All day
         title: Thanksgiving

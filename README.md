@@ -32,6 +32,7 @@ days:
 
 - Leave out `time` for a loose plan and say when in words instead (`when: Morning`, `All day`, `After dinner`). [`src/lib/when.ts`](src/lib/when.ts) turns those words into a rough hour for ordering.
 - `nights` maps each date to where you slept; each day ends with an "Overnight at …" sign.
+- `art: turkey` on a day puts a picture in its background (Thanksgiving has the turkey). Pictures live in `src/assets/` and are listed in `Day.astro`.
 - `knownPlaces` fills in a place (like the Airbnb) on every plan whose title mentions it.
 - `note` is shown in the "About this trip" footer.
 

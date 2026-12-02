@@ -443,6 +443,38 @@ code {
   padding-top: 1.75rem;
 }
 
+/*
+ * A day's background picture (the Thanksgiving turkey): tucked behind the road and the cards at
+ * the right of the day, spilling a little past the column and above the day.
+ */
+.day[data-art] {
+  position: relative;
+}
+
+/* The spill stops at the screen edge: no sideways scrolling on phones */
+main {
+  overflow-x: clip;
+}
+
+.day-art {
+  position: absolute;
+  z-index: -1; /* behind the road, the cards and the text */
+  top: -0.75rem;
+  right: -1.5rem;
+  width: clamp(6.75rem, 34vw, 15rem);
+  height: auto;
+  rotate: 6deg;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* A thin light rim, so the black outline shows on the dark background */
+  .day-art {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)) brightness(0.92);
+  }
+}
+
 .day:first-child {
   padding-top: 0.75rem;
 }

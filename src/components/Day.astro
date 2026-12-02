@@ -5,6 +5,11 @@ import PlanCard from './PlanCard.astro';
 import { dateParts, eventWindows, formatClock, zonedEpoch } from '../lib/time';
 import { googleMapsUrl } from '../lib/maps';
 import { whenMinutes } from '../lib/when';
+import { Image } from 'astro:assets';
+import turkey from '../assets/thanksgiving-turkey.png';
+
+/** Pictures a day can have in its background (`art:` in trip.yaml). */
+const art = { turkey };
 
 type Trip = CollectionEntry<'trip'>['data'];
 
@@ -48,7 +53,13 @@ const markerIcon = (when?: string): IconName => {
   id={`day-${n}`}
   aria-labelledby={`day-${n}-title`}
   data-day-start={zonedEpoch(day.date, '00:00', timezone)}
+  data-art={day.art}
 >
+  {
+    day.art && (
+      <Image class="day-art" src={art[day.art]} alt="" aria-hidden="true" widths={[240, 480]} sizes="15rem" loading="lazy" />
+    )
+  }
   <header class="day-head">
     <p class="day-marker" aria-hidden="true">
       <span>Day</span>
