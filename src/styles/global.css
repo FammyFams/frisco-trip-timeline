@@ -349,8 +349,11 @@ code {
     color 150ms;
 }
 
-.day-nav a:hover {
-  background: color-mix(in oklab, var(--ink) 7%, transparent);
+/* Phones keep :hover stuck on the last tapped link, so only real pointers get it. */
+@media (hover: hover) {
+  .day-nav a:hover {
+    background: color-mix(in oklab, var(--ink) 7%, transparent);
+  }
 }
 
 .day-nav a[aria-current='true'] {
@@ -585,6 +588,9 @@ code {
 }
 
 .stop-card {
+  /* Above the scroll line, so the line shows on the road and between cards, never over text */
+  position: relative;
+  z-index: 6;
   padding: 0.85rem 1rem 0.95rem;
   border: 1px solid var(--rule);
   border-radius: 8px;
@@ -913,6 +919,99 @@ code {
 .jump-now[data-dir='down'] .jump-arrow[data-dir='down'],
 .jump-now[data-dir='up'] .jump-arrow[data-dir='up'] {
   display: grid;
+}
+
+/*
+ * Scroll line: while scrolling through the days, a thin line across the
+ * middle of the screen, with a yellow plate on the road saying which day
+ * (and, between timed plans, roughly what time) is under it.
+ */
+.scrub {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease-in;
+}
+
+.scrub[data-shown='true'] {
+  opacity: 1;
+  transition: opacity 120ms var(--ease-out);
+}
+
+.scrub-inner {
+  position: relative;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.scrub-line {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: -1px;
+  border-top: 2px dashed color-mix(in oklab, var(--ink) 45%, transparent);
+}
+
+.scrub-plate {
+  position: absolute;
+  left: calc(1rem + 0.275rem);
+  top: 0;
+  display: grid;
+  justify-items: center;
+  width: calc(var(--road) - 0.55rem);
+  padding: 0.38rem 0 0.3rem;
+  border-radius: 5px;
+  background: var(--caution);
+  color: var(--caution-ink);
+  box-shadow:
+    inset 0 0 0 2px var(--caution),
+    inset 0 0 0 3.5px var(--caution-ink);
+  line-height: 1.05;
+  transform: translateY(-50%);
+}
+
+.scrub-day {
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.scrub-main {
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.scrub-sub {
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+@media (min-width: 640px) {
+  .scrub-inner {
+    padding-inline: 1.5rem;
+  }
+
+  .scrub-line {
+    left: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .scrub-plate {
+    left: calc(1.5rem + 0.275rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrub,
+  .scrub[data-shown='true'] {
+    transition: none;
+  }
 }
 
 /* ── Thank-you sign at the end of the road ──────────────── */

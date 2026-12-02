@@ -227,6 +227,27 @@ with sync_playwright() as p:
             check("overnight signs fade once the night is over", nights_past >= plan["day"] - 1, f"{nights_past} faded")
             context.close()
 
+    # ── Scrolling: the day bar follows the middle of the screen, with a scroll line ──
+    context, page = open_page(browser, **p.devices["iPhone 13"])
+    page.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
+    last_day = len(trip["days"])
+    page.locator(f'.day-nav a[href="#day-{last_day}"]').click()
+    page.wait_for_timeout(500)
+    target_day = max(1, last_day - 1)
+    page.evaluate(f"""(() => {{
+      const r = document.querySelector('#day-{target_day} .road').getBoundingClientRect();
+      window.scrollTo(0, r.top + scrollY + r.height / 2 - innerHeight / 2);
+    }})()""")
+    page.wait_for_timeout(300)
+    current = page.evaluate("[...document.querySelectorAll('.day-nav a[aria-current]')].map((a) => a.hash)")
+    check("day bar marks only the day being scrolled through", current == [f"#day-{target_day}"], str(current))
+    scrub = page.locator("[data-scrub]")
+    label = page.locator(".scrub-day").inner_text()
+    check("scroll line shows while scrolling", scrub.get_attribute("data-shown") == "true", label)
+    page.wait_for_timeout(1800)
+    check("scroll line fades once scrolling stops", scrub.get_attribute("data-shown") == "false")
+    context.close()
+
     # ── Phone, light, reduced motion: hero + check-off still work ──
     context, page = open_page(
         browser, at(trip["start"] - 3 * 86_400_000), **p.devices["iPhone 13"], color_scheme="light", reduced_motion="reduce"

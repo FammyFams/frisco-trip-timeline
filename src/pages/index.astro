@@ -154,6 +154,17 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       <p>Built with Astro. Icons by Lucide.</p>
     </footer>
 
+    <div class="scrub" data-scrub data-shown="false" aria-hidden="true">
+      <div class="scrub-inner">
+        <span class="scrub-line"></span>
+        <span class="scrub-plate">
+          <span class="scrub-day" data-scrub-day></span>
+          <span class="scrub-main" data-scrub-main></span>
+          <span class="scrub-sub" data-scrub-sub></span>
+        </span>
+      </div>
+    </div>
+
     {
       !trip.complete && (
         <button type="button" class="jump-now" data-jump-now data-shown="false" hidden>
@@ -477,29 +488,123 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
 
       renderDone();
 
-      /* ── Day nav: highlight the day in view ────────────────── */
+      /* ── The middle of the screen: day nav highlight and the scroll line ── */
 
       const navList = document.querySelector<HTMLElement>('.day-nav ol');
       const links = new Map(
         [...document.querySelectorAll<HTMLAnchorElement>('.day-nav a')].map((a) => [a.hash.slice(1), a]),
       );
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            for (const a of links.values()) a.removeAttribute('aria-current');
-            const link = links.get(entry.target.id);
-            if (!link || !navList) continue;
-            link.setAttribute('aria-current', 'true');
-            navList.scrollTo({
-              left: link.offsetLeft - (navList.clientWidth - link.offsetWidth) / 2,
-              behavior: reduceMotion.matches ? 'auto' : 'smooth',
-            });
-          }
+      const sections = [...document.querySelectorAll<HTMLElement>('.day, .ideas')];
+      const road = document.querySelector<HTMLElement>('.days');
+      const scrub = document.querySelector<HTMLElement>('[data-scrub]');
+      const scrubDay = document.querySelector<HTMLElement>('[data-scrub-day]');
+      const scrubMain = document.querySelector<HTMLElement>('[data-scrub-main]');
+      const scrubSub = document.querySelector<HTMLElement>('[data-scrub-sub]');
+      const tz = document.body.dataset.timezone;
+      const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: tz, ...opts });
+      const weekdayFmt = fmt({ weekday: 'short' });
+      const monthFmt = fmt({ month: 'short' });
+      const dayNumFmt = fmt({ day: 'numeric' });
+      const hmFmt = fmt({ hour: 'numeric', minute: '2-digit' });
+
+      // Points down the page where the time is known: the top and bottom of each timed plan.
+      type Anchor = { y: number; t: number };
+      let anchors: Anchor[] = [];
+      function measure() {
+        const top = window.scrollY;
+        const list: Anchor[] = [];
+        for (const stop of stops) {
+          if (!stop.dataset.start) continue;
+          // The card, not the row: the space between cards is the time between plans.
+          const r = (stop.querySelector('.stop-card') ?? stop).getBoundingClientRect();
+          list.push({ y: r.top + top, t: Number(stop.dataset.start) });
+          if (stop.dataset.end) list.push({ y: r.bottom + top, t: Number(stop.dataset.end) });
+        }
+        // Keep only points that move forward in both place and time.
+        anchors = [];
+        for (const a of list.sort((p, q) => p.y - q.y || p.t - q.t)) {
+          const prev = anchors[anchors.length - 1];
+          if (prev && a.t < prev.t) continue;
+          if (prev && a.y <= prev.y) anchors.pop(); // same spot: the later time wins
+          anchors.push(a);
+        }
+      }
+
+      let lastLink: HTMLAnchorElement | undefined;
+      function setCurrent(id: string | undefined) {
+        const link = id ? links.get(id) : undefined;
+        if (link === lastLink) return;
+        lastLink = link;
+        for (const a of links.values()) a.removeAttribute('aria-current');
+        if (!link || !navList) return;
+        link.setAttribute('aria-current', 'true');
+        navList.scrollTo({
+          left: link.offsetLeft - (navList.clientWidth - link.offsetWidth) / 2,
+          behavior: reduceMotion.matches ? 'auto' : 'smooth',
+        });
+      }
+
+      let hideTimer = 0;
+      function updateMiddle(fromScroll: boolean) {
+        const mid = window.innerHeight / 2;
+        // The section under the middle of the screen is the one the day bar marks.
+        const under = sections.find((s) => {
+          const r = s.getBoundingClientRect();
+          return r.top <= mid && r.bottom > mid;
+        });
+        if (under) setCurrent(under.id);
+        else if (sections[0] && sections[0].getBoundingClientRect().top > mid) setCurrent(undefined);
+
+        if (!scrub || !road || !scrubDay || !scrubMain || !scrubSub) return;
+        const r = road.getBoundingClientRect();
+        const onRoad = r.top <= mid && r.bottom > mid && under?.classList.contains('day');
+        if (!onRoad || !under) {
+          scrub.dataset.shown = 'false';
+          return;
+        }
+        const y = window.scrollY + mid;
+        const dayStart = Number(under.dataset.dayStart);
+        const i = anchors.findIndex((a) => a.y > y);
+        const before = anchors[i - 1];
+        const after = anchors[i];
+        let t: number | null = null;
+        // A time only between two known points on the same day; otherwise just the date.
+        if (before && after && before.t >= dayStart && after.t < dayStart + DAY) {
+          const f = (y - before.y) / (after.y - before.y);
+          t = before.t + f * (after.t - before.t);
+        }
+        const day = new Date(dayStart + HOUR); // safely inside that day
+        scrubDay.textContent = weekdayFmt.format(day);
+        if (t !== null) {
+          const [clock, ampm] = hmFmt.format(new Date(t)).split(' ');
+          scrubMain.textContent = clock;
+          scrubSub.textContent = ampm;
+        } else {
+          scrubMain.textContent = dayNumFmt.format(day);
+          scrubSub.textContent = monthFmt.format(day);
+        }
+        if (fromScroll) {
+          scrub.dataset.shown = 'true';
+          clearTimeout(hideTimer);
+          hideTimer = window.setTimeout(() => (scrub.dataset.shown = 'false'), 1400);
+        }
+      }
+
+      measure();
+      updateMiddle(false);
+      let middleFrame = 0;
+      window.addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(middleFrame);
+          middleFrame = requestAnimationFrame(() => updateMiddle(true));
         },
-        { rootMargin: '-40% 0px -55% 0px' },
+        { passive: true },
       );
-      document.querySelectorAll('.day, .ideas').forEach((section) => observer.observe(section));
+      new ResizeObserver(() => {
+        measure();
+        updateMiddle(false);
+      }).observe(document.querySelector('main') as HTMLElement);
     </script>
   </body>
 </html>

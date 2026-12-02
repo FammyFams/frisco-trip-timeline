@@ -31,6 +31,7 @@ Motion only happens in response to something the visitor does:
 - The Done check pops in with a small spring.
 - The "Jump to now" sign (a yellow advisory plate on a post at the screen edge) rises into view in 220ms when the red now-line scrolls away and drops out in 160ms when you're back; pressing it nudges the plate down 2px.
 - Buttons press in slightly (about 120ms).
+- While you scroll through the days, a dashed line crosses the middle of the screen with a yellow plate on the road showing the day and, between timed plans, roughly the time there. It fades in over 120ms and out 1.4 seconds after you stop. The line sits behind the cards, so it never crosses text. The day bar highlights the day under that line.
 
 Once `complete: true` is set, the live parts (now-line, Jump to now, fading) are switched off and every plan stays at full strength.
 
