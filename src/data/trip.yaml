@@ -443,11 +443,10 @@ days:
         address: rise soufflé, 5360 W Lovers Ln, Dallas, TX 75209
         notes: Reservation at 7. Visitors rave about the mushroom truffle soufflé.
       - when: After dinner
-        title: Check in at Comfort Suites
-        category: stay
-        place: Comfort Suites
-        address: Comfort Suites, 2287 W Northwest Hwy, Dallas, TX 75220
-        notes: Right by Dallas Love Field for Wednesday's 8:05 AM flight.
+        title: Start a fight at Waffle House
+        category: food
+        address: Waffle House near 2287 W Northwest Hwy, Dallas, TX 75220
+        notes: The Waffle House right next to the Comfort Suites. A Texas tradition. (Kidding. Mostly.)
 
   # Flight details from the airline app. The site is public, so the
   # confirmation number stays out of it.
