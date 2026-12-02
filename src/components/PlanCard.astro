@@ -10,7 +10,7 @@ type Event = CollectionEntry<'trip'>['data']['days'][number]['events'][number];
 interface Props {
   event: Event;
   destination: string;
-  /** Plans on the timeline get a Done toggle and a live "Now / Up next" badge; ideas don't. */
+  /** Plans on the timeline get a live "Now / Up next" badge; ideas don't. */
   onTimeline?: boolean;
 }
 
@@ -61,7 +61,7 @@ const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status ==
   {event.notes && <p class="stop-notes">{event.notes}</p>}
 
   {
-    (maps.length > 0 || event.link || onTimeline) && (
+    (maps.length > 0 || event.link) && (
       <div class="stop-actions">
         {maps.map((m) => (
           <a class="action" href={m.url} target="_blank" rel="noopener noreferrer">
@@ -74,15 +74,6 @@ const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status ==
             <Icon name="external" size={16} />
             Website
           </a>
-        )}
-        {onTimeline && (
-          <button type="button" class="action done-toggle" aria-pressed="false" aria-label={`Done: ${event.title}`} data-done-toggle>
-            <span class="done-icon">
-              <Icon name="circle" size={17} class="icon-off" />
-              <Icon name="circle-check" size={17} class="icon-on" />
-            </span>
-            Done
-          </button>
         )}
       </div>
     )

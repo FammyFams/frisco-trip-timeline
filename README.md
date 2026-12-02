@@ -7,7 +7,6 @@ A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with
 - Every plan shows its time, a category, notes, a Google Maps link, and an optional website or booking link.
 - Before the trip, the header counts down the days. During the trip it highlights what's **happening now** and what's **up next** (in Frisco local time), and fades plans that are over.
 - **Google Maps** button on every place. Plans from Google Maps Timeline open the exact spot via its place ID. Places marked `private: true` (homes, the Airbnb) get no map button.
-- **Check off** plans as you do them. Check-offs are saved on that phone or computer.
 - **Add trip to calendar** downloads every plan as a calendar file (`trip.ics`).
 - **Trip complete.** Setting `complete: true` in `trip.yaml` turns the page into a keepsake: no now-line, no "Jump to now", and nothing fades. `thanks` adds a thank-you sign at the end of the road.
 - **Always current.** When you open the page or come back to the tab, it checks `version.json` and reloads if a newer version has been published, keeping your place on the page.
@@ -54,7 +53,7 @@ npm run preview   # serves the built site
 
 ### Click-through test
 
-[`tests/clickthrough.py`](tests/clickthrough.py) drives the built site in a headless browser. It checks the Maps buttons, checks plans off, downloads the calendar, and fakes the clock to mid-trip to check the live highlights. It needs Python Playwright (`pip install playwright`).
+[`tests/clickthrough.py`](tests/clickthrough.py) drives the built site in a headless browser. It checks the Maps buttons, downloads the calendar, and fakes the clock to mid-trip to check the live highlights. It needs Python Playwright (`pip install playwright`).
 
 ```bash
 npm run build
@@ -77,7 +76,7 @@ The site's address is set in [`astro.config.mjs`](astro.config.mjs) (`site` + `b
 src/
   data/trip.yaml          ← the itinerary (edit this)
   content.config.ts       ← schema that checks trip.yaml
-  pages/index.astro       ← the page, plus the script for live status, the now-line, and check-offs
+  pages/index.astro       ← the page, plus the script for live status, the now-line, and the scroll line
   pages/trip.ics.ts       ← builds the calendar file
   pages/version.json.ts   ← this build's ID, so open pages know to reload
   components/Day.astro    ← one day of the timeline

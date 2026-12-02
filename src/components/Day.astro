@@ -55,7 +55,6 @@ const markerIcon = (when = ''): IconName => {
       <p class="day-date"><span class="sr-only">Day {n}, </span><time datetime={day.date}>{weekday}, {month} {dayNum}</time></p>
       <h2 id={`day-${n}-title`}>{day.title}</h2>
       {day.summary && <p class="day-summary">{day.summary}</p>}
-      <p class="day-progress" data-day-progress aria-live="polite"></p>
     </div>
   </header>
 

@@ -448,15 +448,6 @@ code {
   text-wrap: pretty;
 }
 
-.day-progress {
-  margin-top: 0.35rem;
-  font-weight: 700;
-}
-
-.day-progress:empty {
-  display: none;
-}
-
 /* ── The road ───────────────────────────────────────────── */
 /* One stretch of asphalt runs behind every day, so the trip reads as one drive. */
 .days {
@@ -719,70 +710,6 @@ code {
 
 .action:active {
   transform: scale(0.96);
-}
-
-/* Done toggle: only useful with JavaScript, so hidden without it */
-.done-toggle {
-  display: none;
-  margin-left: auto;
-}
-
-.js .done-toggle {
-  display: inline-flex;
-}
-
-.done-icon {
-  display: grid;
-}
-
-.done-icon svg {
-  grid-area: 1 / 1;
-}
-
-.done-toggle .icon-on,
-.done-toggle[aria-pressed='true'] .icon-off {
-  display: none;
-}
-
-.done-toggle[aria-pressed='true'] .icon-on {
-  display: block;
-}
-
-.done-toggle[aria-pressed='true'] {
-  background: var(--sign);
-  border-color: var(--sign);
-  color: var(--sign-ink);
-}
-
-.done-toggle[aria-pressed='true'] svg {
-  color: inherit;
-}
-
-.done-toggle.just-toggled[aria-pressed='true'] .icon-on {
-  animation: check-pop 260ms var(--spring);
-}
-
-@keyframes check-pop {
-  from {
-    transform: scale(0.4);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* Checked off */
-.stop[data-done] .stop-card {
-  opacity: 0.6;
-}
-
-.stop[data-done] h3 {
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-
-.stop[data-done] .done-toggle {
-  opacity: 1;
 }
 
 /* Live states, set by the script during the trip.

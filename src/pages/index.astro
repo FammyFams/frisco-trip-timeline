@@ -132,7 +132,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         <p>
           {plural(days.length, 'day')} and {plural(planCount, 'plan')}{
             trip.homeBase && <>, staying at {trip.homeBase.name}</>
-          }. <span data-total-done></span>
+          }.
         </p>
         {trip.note && <p>{trip.note}</p>}
         {
@@ -436,57 +436,6 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       window.addEventListener('pageshow', (event) => event.persisted && onReturn());
       setInterval(() => document.visibilityState === 'visible' && checkForUpdate(), 5 * MINUTE);
       checkForUpdate();
-
-      /* ── Done check-offs, saved on this device ─────────────── */
-
-      const storageKey = `trip-done:${tripStart}`;
-      const done = new Set<string>();
-      try {
-        const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-        if (Array.isArray(saved)) saved.forEach((id) => typeof id === 'string' && done.add(id));
-      } catch {
-        // Storage unavailable (private mode, blocked): check-offs just won't persist.
-      }
-
-      const totalDone = document.querySelector('[data-total-done]');
-
-      function renderDone() {
-        for (const stop of stops) {
-          const isDone = done.has(stop.dataset.id ?? '');
-          stop.toggleAttribute('data-done', isDone);
-          stop.querySelector('[data-done-toggle]')?.setAttribute('aria-pressed', String(isDone));
-        }
-        for (const day of days) {
-          const total = day.querySelectorAll('.stop').length;
-          const count = day.querySelectorAll('.stop[data-done]').length;
-          const out = day.querySelector('[data-day-progress]');
-          if (out) out.textContent = count === 0 ? '' : count === total ? `All ${total} done` : `${count} of ${total} done`;
-        }
-        if (totalDone) {
-          const count = done.size ? document.querySelectorAll('.stop[data-done]').length : 0;
-          totalDone.textContent = count ? `${count} of ${stops.length} done so far.` : '';
-        }
-      }
-
-      document.addEventListener('click', (event) => {
-        const button = (event.target as Element).closest<HTMLButtonElement>('[data-done-toggle]');
-        if (!button) return;
-        const id = button.closest<HTMLElement>('.stop')?.dataset.id;
-        if (!id) return;
-        if (done.has(id)) done.delete(id);
-        else done.add(id);
-        try {
-          localStorage.setItem(storageKey, JSON.stringify([...done]));
-        } catch {
-          // Ignore: the toggle still works for this visit.
-        }
-        renderDone();
-        button.classList.remove('just-toggled');
-        void button.offsetWidth; // restart the confirmation animation
-        button.classList.add('just-toggled');
-      });
-
-      renderDone();
 
       /* ── The middle of the screen: day nav highlight and the scroll line ── */
 

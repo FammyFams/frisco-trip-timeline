@@ -106,19 +106,6 @@ with sync_playwright() as p:
     check("private overnights have no map button", page.locator('.night[data-private] a').count() == 0)
     check("one continuous road", page.locator(".days").count() == 1 and page.locator(".days .day").count() == len(trip["days"]))
 
-    # Check off the first plan, reload, and make sure it stuck
-    first = trip["stops"][0]
-    day1_count = sum(1 for s in trip["stops"] if s["day"] == 1)
-    page.get_by_role("button", name=f"Done: {first['title']}").first.click()
-    check("Done toggle pressed", page.locator(".stop").first.locator("[data-done-toggle]").get_attribute("aria-pressed") == "true")
-    check("day progress updates", page.locator("#day-1 [data-day-progress]").inner_text() == f"1 of {day1_count} done")
-    check("trip total updates", page.locator("[data-total-done]").inner_text() == f"1 of {total} done so far.")
-    page.reload()
-    page.wait_for_load_state("networkidle")
-    check("check-off survives a reload", page.locator(".stop").first.get_attribute("data-done") is not None)
-    page.locator(".stop").first.locator("[data-done-toggle]").click()
-    check("Done toggle turns off", page.locator(".stop[data-done]").count() == 0)
-
     # Day nav jumps to the last day
     n_days = len(trip["days"])
     page.locator(".day-nav a").nth(n_days - 1).click()
@@ -248,14 +235,12 @@ with sync_playwright() as p:
     check("scroll line fades once scrolling stops", scrub.get_attribute("data-shown") == "false")
     context.close()
 
-    # ── Phone, light, reduced motion: hero + check-off still work ──
+    # ── Phone, light, reduced motion ──
     context, page = open_page(
         browser, at(trip["start"] - 3 * 86_400_000), **p.devices["iPhone 13"], color_scheme="light", reduced_motion="reduce"
     )
     page.screenshot(path=f"{OUT}/phone-light-hero.png")
-    toggle = page.locator(".stop").first.locator("[data-done-toggle]")
-    toggle.click()
-    check("check-off works with reduced motion", toggle.get_attribute("aria-pressed") == "true")
+    check("no Done buttons", page.locator("[data-done-toggle], .done-toggle").count() == 0)
     context.close()
 
     # ── Reloads itself when a newer version is published ───
