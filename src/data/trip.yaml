@@ -468,6 +468,10 @@ days:
         category: travel
         address: Dallas Love Field Rental Car Center, Dallas, TX
         notes: At Love Field, before the flight.
+      - time: "06:03"
+        title: Through TSA
+        category: travel
+        notes: Past security at Love Field, waiting at the gate.
       - time: "07:35"
         end: "08:05"
         title: Flight to Portland
