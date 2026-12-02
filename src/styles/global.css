@@ -444,11 +444,30 @@ code {
 }
 
 /*
- * A day's background picture (the Thanksgiving turkey): tucked behind the road and the cards at
- * the right of the day, spilling a little past the column and above the day.
+ * A day's background picture (the Thanksgiving turkey): a faded print behind the day's heading,
+ * like a small wallpaper, spilling a little above the day and past the column.
  */
 .day[data-art] {
   position: relative;
+}
+
+.day-art {
+  position: absolute;
+  z-index: -1; /* behind the road, the cards and the text */
+  top: -0.25rem;
+  left: calc(var(--road) + 3rem);
+  width: clamp(10rem, 48vw, 17rem);
+  height: auto;
+  opacity: 0.2;
+  rotate: -8deg;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .day-art {
+    opacity: 0.24;
+  }
 }
 
 /* The spill stops at the screen edge: no sideways scrolling on phones */
