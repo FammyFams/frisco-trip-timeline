@@ -3,6 +3,8 @@ import '@fontsource-variable/overpass';
 import '../styles/global.css';
 
 import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import familyPhoto from '../assets/thanksgiving-family.jpg';
 import Day from '../components/Day.astro';
 import Icon from '../components/Icon.astro';
 import { dateParts, formatRange, tripWindow } from '../lib/time';
@@ -159,6 +161,14 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       trip.complete && (
         <dialog class="trip-over" data-trip-over aria-labelledby="trip-over-title">
           <form method="dialog" class="trip-over-sign">
+            <Image
+              class="trip-over-photo"
+              src={familyPhoto}
+              alt="Everyone together in the living room over Thanksgiving."
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 30rem) 26rem, calc(100vw - 5rem)"
+              loading="eager"
+            />
             <p class="trip-over-kicker">Trip complete</p>
             <h2 id="trip-over-title" tabindex="-1" autofocus>This trip is over</h2>
             <p class="trip-over-text">

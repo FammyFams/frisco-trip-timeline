@@ -881,8 +881,10 @@ code {
 
 /* ── "This trip is over": a guide sign shown when the page opens ── */
 .trip-over {
-  width: min(26rem, calc(100% - 2rem));
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
   margin: auto;
+  overflow: auto;
   padding: 0;
   border: 0;
   border-radius: 16px;
@@ -933,6 +935,17 @@ code {
   border: 3px solid var(--sign-ink);
   border-radius: 11px;
   pointer-events: none;
+}
+
+/* The photo sits inside the sign's white border, framed like a picture on a sign */
+.trip-over-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  border: 3px solid var(--sign-ink);
 }
 
 .trip-over-kicker {
