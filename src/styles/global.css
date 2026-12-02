@@ -325,6 +325,7 @@ code {
 .day-nav ol {
   position: relative;
   display: flex;
+  scroll-behavior: auto; /* moved by the script every frame; never animate on top of that */
   gap: 0.35rem;
   max-width: var(--page);
   margin: 0 auto;
@@ -338,7 +339,7 @@ code {
   display: none;
 }
 
-/* Under the dates: an invisible span as wide as you've scrolled, carrying the yellow dot */
+/* Under the dates: an empty span moved along (by transform) to carry the yellow dot */
 .dn-track {
   position: absolute;
   left: 0;
@@ -353,6 +354,7 @@ code {
   top: 0;
   height: 3px;
   width: 0;
+  will-change: transform;
 }
 
 /* A small yellow dot that slides along under the dates */

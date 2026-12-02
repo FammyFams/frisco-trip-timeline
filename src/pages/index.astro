@@ -478,9 +478,10 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         link?.setAttribute('aria-current', 'true');
       }
 
-      function updateDayBar() {
-        if (!navList || !traveled || sections.length === 0) return;
-        // How far through the trip the middle of the screen is: which section, and how far into it.
+      // Where the dot should be: as far along the bar as the middle of the screen is through the trip.
+      // Each day's stretch runs from the middle of the gap before its date to the middle of the gap
+      // after it, so the dot never jumps between dates.
+      function targetX() {
         const mid = window.innerHeight / 2;
         let index = 0;
         let part = 0;
@@ -490,29 +491,48 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           index = i;
           part = Math.min(1, Math.max(0, (mid - r.top) / r.height));
         }
-        if (sections[0].getBoundingClientRect().top > mid) part = 0;
-        const link = links.get(sections[index].id);
-        if (!link) return;
-        // The same distance along that day's spot in the bar.
-        const x = link.offsetLeft + part * link.offsetWidth;
         const beforeTrip = sections[0].getBoundingClientRect().top > mid;
-        traveled.style.width = `${x}px`;
-        traveled.hidden = beforeTrip; // no dot until you reach day 1
-        setCurrent(beforeTrip ? undefined : link);
-        // Glide the bar along with the line, keeping it near the middle.
-        navList.scrollLeft = x - navList.clientWidth / 2;
+        const link = links.get(sections[index].id);
+        if (!link) return null;
+        const gap = parseFloat(getComputedStyle(navList!).columnGap) || 0;
+        const x = beforeTrip ? link.offsetLeft : link.offsetLeft - gap / 2 + part * (link.offsetWidth + gap);
+        return { x, link: beforeTrip ? undefined : link, beforeTrip };
+      }
+
+      // The dot and the bar ease toward that spot instead of snapping, so they glide.
+      let target = 0;
+      let shown = -1;
+      let gliding = false;
+      function place(x: number) {
+        traveled!.style.transform = `translateX(${x}px)`;
+        traveled!.dataset.x = x.toFixed(1);
+        navList!.scrollLeft = x - navList!.clientWidth / 2;
+      }
+      function glide() {
+        const diff = target - shown;
+        shown = reduceMotion.matches || Math.abs(diff) < 0.5 ? target : shown + diff * 0.15;
+        place(shown);
+        gliding = shown !== target;
+        if (gliding) requestAnimationFrame(glide);
+      }
+      function updateDayBar() {
+        if (!navList || !traveled || sections.length === 0) return;
+        const t = targetX();
+        if (!t) return;
+        traveled.hidden = t.beforeTrip; // no dot until you reach day 1
+        setCurrent(t.link);
+        target = t.x;
+        if (shown < 0) {
+          shown = target; // first paint: start in place
+          place(shown);
+        } else if (!gliding) {
+          gliding = true;
+          requestAnimationFrame(glide);
+        }
       }
 
       updateDayBar();
-      let barFrame = 0;
-      window.addEventListener(
-        'scroll',
-        () => {
-          cancelAnimationFrame(barFrame);
-          barFrame = requestAnimationFrame(updateDayBar);
-        },
-        { passive: true },
-      );
+      window.addEventListener('scroll', updateDayBar, { passive: true });
       new ResizeObserver(() => updateDayBar()).observe(document.querySelector('main') as HTMLElement);
     </script>
   </body>

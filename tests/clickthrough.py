@@ -248,8 +248,8 @@ with sync_playwright() as p:
           const r = document.querySelector('#day-{target_day}').getBoundingClientRect();
           window.scrollTo(0, r.top + scrollY + r.height * {frac} - innerHeight / 2);
         }})()""")
-        page.wait_for_timeout(250)
-        readings.append(page.evaluate("""[parseFloat(document.querySelector('[data-traveled]').style.width),
+        page.wait_for_timeout(700)  # let the dot glide into place
+        readings.append(page.evaluate("""[parseFloat(document.querySelector('[data-traveled]').dataset.x),
           document.querySelector('.day-nav ol').scrollLeft,
           [...document.querySelectorAll('.day-nav a[aria-current]')].map((a) => a.hash)]"""))
     (w1, s1, cur1), (w2, s2, cur2) = readings
