@@ -879,6 +879,95 @@ code {
   display: grid;
 }
 
+/* ── "This trip is over": a guide sign shown when the page opens ── */
+.trip-over {
+  width: min(26rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--sign-ink);
+}
+
+.trip-over::backdrop {
+  background: color-mix(in oklab, var(--asphalt) 70%, transparent);
+}
+
+.trip-over[open] {
+  animation: sign-in 220ms var(--ease-out);
+}
+
+.trip-over[open]::backdrop {
+  animation: fade-in 220ms var(--ease-out);
+}
+
+@keyframes sign-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.trip-over-sign {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  padding: 1.7rem 1.6rem 1.6rem;
+  border-radius: 16px;
+  background: var(--sign);
+}
+
+/* The white border inset from the edge, like the header sign */
+.trip-over-sign::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 3px solid var(--sign-ink);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.trip-over-kicker {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.trip-over-sign h2 {
+  outline: none; /* focused on open so screen readers start here; no ring needed */
+  font-size: clamp(1.9rem, 8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.trip-over-text {
+  font-size: 1.1rem;
+  text-wrap: pretty;
+}
+
+.trip-over-button {
+  margin-top: 0.75rem;
+  border: 0;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-over[open],
+  .trip-over[open]::backdrop {
+    animation: none;
+  }
+}
+
 /* ── Thank-you sign at the end of the road ──────────────── */
 .thanks {
   padding-top: 2.75rem;

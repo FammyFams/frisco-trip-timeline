@@ -48,6 +48,9 @@ def open_page(browser, when: datetime | None = None, **context_options):
         page.clock.install(time=when)
     page.goto(URL)
     page.wait_for_load_state("networkidle")
+    # A finished trip greets every visit with a "This trip is over" sign.
+    if page.locator("[data-trip-over][open]").count():
+        page.get_by_role("button", name="View timeline").click()
     return context, page
 
 
@@ -84,6 +87,24 @@ with sync_playwright() as p:
     )
     status = page.locator("[data-status]").inner_text()
     if trip["complete"]:
+        context2 = browser.new_context(**p.devices["iPhone 13"])
+        page2 = context2.new_page()
+        page2.goto(URL)
+        page2.wait_for_load_state("networkidle")
+        sign = page2.locator("[data-trip-over]")
+        text = sign.inner_text() if sign.count() else ""
+        check("'trip is over' sign shows on opening", sign.count() == 1 and sign.is_visible(), " / ".join(text.split("\n")[:3]))
+        page2.screenshot(path=f"{OUT}/phone-trip-over.png")
+        page2.get_by_role("button", name="View timeline").click()
+        page2.wait_for_timeout(300)
+        check("'View timeline' closes it", not sign.is_visible())
+        page2.reload()
+        page2.wait_for_load_state("networkidle")
+        check("sign shows again on every visit", sign.is_visible())
+        page2.keyboard.press("Escape")
+        page2.wait_for_timeout(300)
+        check("Escape closes it", not sign.is_visible())
+        context2.close()
         check("status plate says the trip is complete", status == "Trip complete", status)
     else:
         check("countdown plate before the trip", status.endswith("to go"), status)

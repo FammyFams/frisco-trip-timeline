@@ -156,6 +156,21 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     </footer>
 
     {
+      trip.complete && (
+        <dialog class="trip-over" data-trip-over aria-labelledby="trip-over-title">
+          <form method="dialog" class="trip-over-sign">
+            <p class="trip-over-kicker">Trip complete</p>
+            <h2 id="trip-over-title" tabindex="-1" autofocus>This trip is over</h2>
+            <p class="trip-over-text">
+              {trip.destination}, <time datetime={first}>{range}</time>.
+            </p>
+            <button class="plate trip-over-button" value="close">View timeline</button>
+          </form>
+        </dialog>
+      )
+    }
+
+    {
       !trip.complete && (
         <button type="button" class="jump-now" data-jump-now data-shown="false" hidden>
           <span class="jump-plate">
@@ -427,7 +442,16 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       setInterval(() => document.visibilityState === 'visible' && checkForUpdate(), 5 * MINUTE);
       checkForUpdate();
 
-      /* ── Day bar: a dashed line that moves along the dates as you scroll ── */
+      /* ── Finished trip: a note every time the page opens ─────── */
+      const tripOver = document.querySelector<HTMLDialogElement>('[data-trip-over]');
+      // Not after the automatic reload for a newer version, only when someone opens the page.
+      if (tripOver && !new URLSearchParams(location.search).has('v') && typeof tripOver.showModal === 'function') {
+        tripOver.showModal();
+        // A tap outside the sign closes it too.
+        tripOver.addEventListener('click', (event) => event.target === tripOver && tripOver.close());
+      }
+
+      /* ── Day bar: a yellow dot that moves along the dates as you scroll ── */
 
       const navList = document.querySelector<HTMLElement>('.day-nav ol');
       const traveled = document.querySelector<HTMLElement>('[data-traveled]');
@@ -461,8 +485,10 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         if (!link) return;
         // The same distance along that day's spot in the bar.
         const x = link.offsetLeft + part * link.offsetWidth;
+        const beforeTrip = sections[0].getBoundingClientRect().top > mid;
         traveled.style.width = `${x}px`;
-        setCurrent(sections[0].getBoundingClientRect().top > mid ? undefined : link);
+        traveled.hidden = beforeTrip; // no dot until you reach day 1
+        setCurrent(beforeTrip ? undefined : link);
         // Glide the bar along with the line, keeping it near the middle.
         navList.scrollLeft = x - navList.clientWidth / 2;
       }
