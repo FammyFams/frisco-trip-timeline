@@ -24,6 +24,11 @@ title: Frisco Thanksgiving
 subtitle: Thanksgiving 2026 in North Texas, from the flight in to the flight home.
 destination: Frisco, Texas
 timezone: America/Chicago
+# The trip is over: no live highlights, no now-line, nothing faded.
+complete: true
+thanks:
+  to: Linda and Sean
+  text: For the plans board that kept this whole trip on track, the Gearbox tour, dinner at Sichuan Folk, and all the time together. Thank you!
 note: Past days come from Google Maps Timeline, named with help from the family plans board. Upcoming days come straight from the plans board and can still change. Stops marked “Name to come” still need names.
 
 # Places to fill in wherever a plan's title mentions them, including plans
@@ -405,13 +410,16 @@ days:
       - time: "11:00"
         title: Airbnb checkout
         notes: Check out by 11 AM.
-      - time: "11:15"
+      # Times below from Google Maps Timeline (final upload, Dec 2, 6:41 AM).
+      - time: "11:21"
+        end: "11:55"
         title: PGA Frisco
         category: sights
         place: PGA Frisco
         address: PGA Frisco, PGA Pkwy, Frisco, TX 75033
         notes: A quick look around on the way out.
-      - time: "12:00"
+      - time: "12:06"
+        end: "13:52"
         title: Gearbox tour
         category: sights
         address: Gearbox Software, Frisco, TX
@@ -419,38 +427,43 @@ days:
         maps:
           - label: "Google Maps"
             url: "https://www.google.com/maps/search/?api=1&query=Gearbox+Software+HQ%2C+Frisco%2C+TX"
-      - time: "14:06"
+      - time: "13:53"
+        end: "15:30"
         title: Fish and chips at The Derbyshire
         category: food
         place: The Derbyshire
         address: 6142 Frisco Square Blvd, Frisco, TX
         notes: Started as a quick appetizer; staying a while.
       - time: "15:30"
+        end: "15:48"
         title: Goodbye with Tabby
         category: family
         place: The Derbyshire
         address: 6142 Frisco Square Blvd, Frisco, TX
         notes: Tabby meets up at The Derbyshire to say goodbye.
-      - time: "16:50"
+      - time: "16:49"
+        end: "17:42"
         title: NorthPark Center
         category: shopping
         place: NorthPark Center
         address: NorthPark Center, 8687 N Central Expy, Dallas, TX 75225
         notes: Hanging out at the mall before dinner.
-      - when: On the way to dinner
+      - time: "20:42"
+        end: "21:15"
         title: Drive through Highland Park
         category: sights
         place: Highland Park Village
         address: Highland Park Village, 47 Highland Park Village, Dallas, TX 75205
-        notes: A drive through Highland Park on the way to rise.
-      - time: "19:00"
+        notes: A drive through Highland Park after dinner, on the way back to the hotel.
+      - time: "18:53"
+        end: "20:29"
         title: Dinner at rise soufflé
         category: food
         booked: true
         place: rise soufflé
         address: rise soufflé, 5360 W Lovers Ln, Dallas, TX 75209
         notes: Reservation at 7. Visitors rave about the mushroom truffle soufflé.
-      - when: After dinner
+      - when: Late night
         title: Start a fight at Waffle House
         category: food
         address: Waffle House near 2287 W Northwest Hwy, Dallas, TX 75220
@@ -465,13 +478,14 @@ days:
     events:
       - title: Early flight
         skip: true
-      - time: "05:00"
+      - time: "05:21"
         title: Check out of Comfort Suites
         category: stay
         place: Comfort Suites
         address: Comfort Suites, 2287 W Northwest Hwy, Dallas, TX 75220
         notes: Then head to the airport.
-      - when: After checkout
+      - time: "05:31"
+        end: "05:41"
         title: Return the rental car
         category: travel
         address: Dallas Love Field Rental Car Center, Dallas, TX

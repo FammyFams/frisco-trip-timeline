@@ -61,6 +61,7 @@ with sync_playwright() as p:
           start: Number(document.body.dataset.tripStart),
           end: Number(document.body.dataset.tripEnd),
           title: document.querySelector('h1').textContent.trim(),
+          complete: document.body.dataset.complete !== undefined,
           days: [...document.querySelectorAll('.day')].map((d) => ({
             start: Number(d.dataset.dayStart),
             categories: [...d.querySelectorAll('.stop')].map((s) => s.dataset.category),
@@ -82,7 +83,10 @@ with sync_playwright() as p:
         browser, at(trip["start"] - 3 * 86_400_000), viewport={"width": 1280, "height": 900}, color_scheme="light"
     )
     status = page.locator("[data-status]").inner_text()
-    check("countdown plate before the trip", status.endswith("to go"), status)
+    if trip["complete"]:
+        check("status plate says the trip is complete", status == "Trip complete", status)
+    else:
+        check("countdown plate before the trip", status.endswith("to go"), status)
     check("no live highlights before the trip", page.locator(".stop[data-state]").count() == 0)
     check("no now-line before the trip", page.locator(".now-line").count() == 0)
     check("no Jump to now button before the trip", not page.locator("[data-jump-now]").is_visible())
@@ -135,76 +139,93 @@ with sync_playwright() as p:
     page.screenshot(path=f"{OUT}/desktop-light-full.png", full_page=True)
     context.close()
 
-    # ── Mid-trip on a phone, dark ───────────────────────────
-    # Pick a timed plan in the middle of the trip that stays within its own day.
-    day_starts = [d["start"] for d in trip["days"]] + [trip["end"]]
-    candidates = [
-        s for s in trip["stops"]
-        if s["start"] and s["end"] and day_starts[s["day"] - 1] <= (s["start"] + s["end"]) // 2 < day_starts[s["day"]]
-    ]
-    target = candidates[len(candidates) // 2]
-    now = (target["start"] + target["end"]) // 2
-    later = [s for s in trip["stops"] if s["start"] and s["start"] > now]
-    context, page = open_page(browser, at(now), **p.devices["iPhone 13"], color_scheme="dark")
-    status = page.locator("[data-status]")
-    check("status points to today", status.inner_text() == f"Go to today's plans (day {target['day']})", status.inner_text())
-    current = page.locator('.stop[data-state="now"] h3')
-    check("current plan is highlighted", current.count() >= 1 and target["title"] in current.all_inner_texts(), target["title"])
-    line = page.evaluate(
-        """(start) => {
-          const line = document.querySelector('.now-line');
-          const stop = document.querySelector(`.stop[data-start="${start}"]`);
-          if (!line || !stop) return null;
-          const top = line.offsetTop;
-          return { sameRoad: line.parentElement === stop.parentElement, within: top >= stop.offsetTop && top <= stop.offsetTop + stop.offsetHeight };
-        }""",
-        target["start"],
-    )
-    check("red now-line sits inside the current plan", bool(line) and line["sameRoad"] and line["within"], str(line))
-    page.evaluate("document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0)")
-    page.wait_for_timeout(300)
-    jump = page.locator("[data-jump-now]")
-    check("Jump to now button shows when the now-line is off screen", jump.is_visible())
-    jump.click()
-    # Smooth scrolling down a long page takes a moment; wait for it to settle.
-    line_top, last = None, None
-    for _ in range(30):
-        page.wait_for_timeout(150)
-        line_top = page.evaluate("document.querySelector('.now-line').getBoundingClientRect().top")
-        if last is not None and abs(line_top - last) < 1:
-            break
-        last = line_top
-    vh = page.evaluate("window.innerHeight")
-    check("Jump to now scrolls the now-line into view", 0 < line_top < vh, f"line at {line_top:.0f}px of {vh}")
-    page.wait_for_timeout(400)  # let the sign finish dropping out of view
-    check("Jump to now hides once the line is on screen", not jump.is_visible())
-    nxt = page.locator('.stop[data-state="next"] h3')
-    check("next plan is marked", nxt.count() == (1 if later else 0), nxt.all_inner_texts()[0] if nxt.count() else "none")
-    status.click()
-    page.wait_for_timeout(800)
-    check("status plate jumps to today", page.url.endswith(f"#day-{target['day']}"))
-    page.locator('.stop[data-state="now"]').first.scroll_into_view_if_needed()
-    page.screenshot(path=f"{OUT}/phone-dark-midtrip.png")
-    overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
-    check("no sideways scrolling on a phone", not overflow)
-    context.close()
+    # ── A finished trip: a keepsake, with nothing live or faded ──
+    if trip["complete"]:
+        mid = (trip["start"] + trip["end"]) // 2
+        for label, when in (("mid-trip", mid), ("after the trip", trip["end"] + 86_400_000)):
+            context, page = open_page(browser, at(when), **p.devices["iPhone 13"], color_scheme="dark")
+            check(f"finished trip, {label}: no highlights or fading", page.locator("[data-state]").count() == 0)
+            check(f"finished trip, {label}: no now-line", page.locator(".now-line").count() == 0)
+            check(f"finished trip, {label}: no Jump to now", page.locator("[data-jump-now]").count() == 0)
+            check(f"finished trip, {label}: status plate", page.locator("[data-status]").inner_text() == "Trip complete")
+            if label == "mid-trip":
+                page.screenshot(path=f"{OUT}/phone-dark-complete.png")
+                overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
+                check("no sideways scrolling on a phone", not overflow)
+            context.close()
 
-    # ── All-day plans fade once their day is over, like timed ones ──
-    untimed = [s for s in trip["stops"] if s["start"] is None and s["day"] < len(trip["days"])]
-    if untimed:
-        plan = untimed[0]
-        after = trip["days"][plan["day"]]["start"] + 3_600_000  # an hour into the next day
-        context, page = open_page(browser, at(after), viewport={"width": 1280, "height": 900})
-        faded = page.evaluate(
-            """(title) => [...document.querySelectorAll('.stop:not([data-start])')]
-                .filter((s) => s.querySelector('h3').textContent.trim() === title)
-                .map((s) => s.dataset.state)""",
-            plan["title"],
+    # Live highlights only apply to a trip that isn't marked complete.
+    if not trip["complete"]:
+        # ── Mid-trip on a phone, dark ───────────────────────────
+        # Pick a timed plan in the middle of the trip that stays within its own day.
+        day_starts = [d["start"] for d in trip["days"]] + [trip["end"]]
+        candidates = [
+            s for s in trip["stops"]
+            if s["start"] and s["end"] and day_starts[s["day"] - 1] <= (s["start"] + s["end"]) // 2 < day_starts[s["day"]]
+        ]
+        target = candidates[len(candidates) // 2]
+        now = (target["start"] + target["end"]) // 2
+        later = [s for s in trip["stops"] if s["start"] and s["start"] > now]
+        context, page = open_page(browser, at(now), **p.devices["iPhone 13"], color_scheme="dark")
+        status = page.locator("[data-status]")
+        check("status points to today", status.inner_text() == f"Go to today's plans (day {target['day']})", status.inner_text())
+        current = page.locator('.stop[data-state="now"] h3')
+        check("current plan is highlighted", current.count() >= 1 and target["title"] in current.all_inner_texts(), target["title"])
+        line = page.evaluate(
+            """(start) => {
+              const line = document.querySelector('.now-line');
+              const stop = document.querySelector(`.stop[data-start="${start}"]`);
+              if (!line || !stop) return null;
+              const top = line.offsetTop;
+              return { sameRoad: line.parentElement === stop.parentElement, within: top >= stop.offsetTop && top <= stop.offsetTop + stop.offsetHeight };
+            }""",
+            target["start"],
         )
-        check("all-day plans fade after their day", "past" in faded, f"{plan['title']}: {faded}")
-        nights_past = page.locator('.night[data-state="past"]').count()
-        check("overnight signs fade once the night is over", nights_past >= plan["day"] - 1, f"{nights_past} faded")
+        check("red now-line sits inside the current plan", bool(line) and line["sameRoad"] and line["within"], str(line))
+        page.evaluate("document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0)")
+        page.wait_for_timeout(300)
+        jump = page.locator("[data-jump-now]")
+        check("Jump to now button shows when the now-line is off screen", jump.is_visible())
+        jump.click()
+        # Smooth scrolling down a long page takes a moment; wait for it to settle.
+        line_top, last = None, None
+        for _ in range(30):
+            page.wait_for_timeout(150)
+            line_top = page.evaluate("document.querySelector('.now-line').getBoundingClientRect().top")
+            if last is not None and abs(line_top - last) < 1:
+                break
+            last = line_top
+        vh = page.evaluate("window.innerHeight")
+        check("Jump to now scrolls the now-line into view", 0 < line_top < vh, f"line at {line_top:.0f}px of {vh}")
+        page.wait_for_timeout(400)  # let the sign finish dropping out of view
+        check("Jump to now hides once the line is on screen", not jump.is_visible())
+        nxt = page.locator('.stop[data-state="next"] h3')
+        check("next plan is marked", nxt.count() == (1 if later else 0), nxt.all_inner_texts()[0] if nxt.count() else "none")
+        status.click()
+        page.wait_for_timeout(800)
+        check("status plate jumps to today", page.url.endswith(f"#day-{target['day']}"))
+        page.locator('.stop[data-state="now"]').first.scroll_into_view_if_needed()
+        page.screenshot(path=f"{OUT}/phone-dark-midtrip.png")
+        overflow = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
+        check("no sideways scrolling on a phone", not overflow)
         context.close()
+
+        # ── All-day plans fade once their day is over, like timed ones ──
+        untimed = [s for s in trip["stops"] if s["start"] is None and s["day"] < len(trip["days"])]
+        if untimed:
+            plan = untimed[0]
+            after = trip["days"][plan["day"]]["start"] + 3_600_000  # an hour into the next day
+            context, page = open_page(browser, at(after), viewport={"width": 1280, "height": 900})
+            faded = page.evaluate(
+                """(title) => [...document.querySelectorAll('.stop:not([data-start])')]
+                    .filter((s) => s.querySelector('h3').textContent.trim() === title)
+                    .map((s) => s.dataset.state)""",
+                plan["title"],
+            )
+            check("all-day plans fade after their day", "past" in faded, f"{plan['title']}: {faded}")
+            nights_past = page.locator('.night[data-state="past"]').count()
+            check("overnight signs fade once the night is over", nights_past >= plan["day"] - 1, f"{nights_past} faded")
+            context.close()
 
     # ── Phone, light, reduced motion: hero + check-off still work ──
     context, page = open_page(

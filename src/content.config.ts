@@ -174,6 +174,10 @@ const trip = defineCollection({
     ideas: z.array(event).default([]),
     /** Things to do on a future trip, shown as a plain list after the days. */
     nextTime: z.array(z.string()).default([]),
+    /** The trip is over: no live highlights, now-line, or "Jump to now", and nothing fades. */
+    complete: z.boolean().default(false),
+    /** A thank-you sign at the end of the road. */
+    thanks: z.object({ to: z.string(), text: z.string() }).optional(),
   }),
 });
 

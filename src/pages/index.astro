@@ -39,7 +39,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body data-build={__BUILD_ID__} data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
+  <body data-build={__BUILD_ID__} data-complete={trip.complete ? '' : undefined} data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
     <a class="skip-link" href="#timeline">Skip to the plans</a>
 
     <header class="hero wrap">
@@ -88,6 +88,21 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       <div class="days">
         {days.map((day, i) => <Day day={day} index={i} destination={trip.destination} timezone={trip.timezone} />)}
       </div>
+
+      {
+        trip.thanks && (
+          <section class="thanks" aria-labelledby="thanks-title">
+            <div class="thanks-sign">
+              <p class="thanks-kicker">
+                <Icon name="heart" size={18} stroke={2.5} />
+                Extra thanks to
+              </p>
+              <h2 id="thanks-title">{trip.thanks.to}</h2>
+              <p class="thanks-text">{trip.thanks.text}</p>
+            </div>
+          </section>
+        )
+      }
 
       {
         trip.nextTime.length > 0 && (
@@ -139,20 +154,26 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       <p>Built with Astro. Icons by Lucide.</p>
     </footer>
 
-    <button type="button" class="jump-now" data-jump-now data-shown="false" hidden>
-      <span class="jump-plate">
-        Jump to now
-        <span class="jump-arrow" data-dir="down"><Icon name="arrow-down" size={20} stroke={3} /></span>
-        <span class="jump-arrow" data-dir="up"><Icon name="arrow-up" size={20} stroke={3} /></span>
-      </span>
-      <span class="jump-post" aria-hidden="true"></span>
-    </button>
+    {
+      !trip.complete && (
+        <button type="button" class="jump-now" data-jump-now data-shown="false" hidden>
+          <span class="jump-plate">
+            Jump to now
+            <span class="jump-arrow" data-dir="down"><Icon name="arrow-down" size={20} stroke={3} /></span>
+            <span class="jump-arrow" data-dir="up"><Icon name="arrow-up" size={20} stroke={3} /></span>
+          </span>
+          <span class="jump-post" aria-hidden="true"></span>
+        </button>
+      )
+    }
 
     <script>
       const MINUTE = 60_000;
       const HOUR = 60 * MINUTE;
       const DAY = 24 * HOUR;
 
+      // Once the trip is marked complete, the page is a keepsake: no live highlights or now-line.
+      const complete = document.body.dataset.complete !== undefined;
       const tripStart = Number(document.body.dataset.tripStart);
       const tripEnd = Number(document.body.dataset.tripEnd);
       const status = document.querySelector<HTMLAnchorElement>('[data-status]');
@@ -173,10 +194,13 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
 
       function updateLive() {
         const now = Date.now();
-        const during = now >= tripStart && now < tripEnd;
+        const during = !complete && now >= tripStart && now < tripEnd;
 
         if (status) {
-          if (now < tripStart) {
+          if (complete) {
+            status.textContent = 'Trip complete';
+            status.href = '#day-1';
+          } else if (now < tripStart) {
             const ms = tripStart - now;
             status.textContent =
               ms > DAY ? `${plural(Math.ceil(ms / DAY), 'day')} to go` : `Starts in ${plural(Math.max(1, Math.ceil(ms / HOUR)), 'hour')}`;
@@ -338,6 +362,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
 
       function tick() {
         updateLive();
+        if (complete) return;
         placeNowLine();
         updateJumpNow();
       }
@@ -345,6 +370,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       tick();
       setInterval(tick, MINUTE);
       new ResizeObserver(() => {
+        if (complete) return;
         placeNowLine();
         updateJumpNow();
       }).observe(document.querySelector('main') as HTMLElement);

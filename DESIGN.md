@@ -32,6 +32,8 @@ Motion only happens in response to something the visitor does:
 - The "Jump to now" sign (a yellow advisory plate on a post at the screen edge) rises into view in 220ms when the red now-line scrolls away and drops out in 160ms when you're back; pressing it nudges the plate down 2px.
 - Buttons press in slightly (about 120ms).
 
+Once `complete: true` is set, the live parts (now-line, Jump to now, fading) are switched off and every plan stays at full strength.
+
 Nothing animates on load or on scroll. Reduced-motion settings turn all of it off.
 
 ## Avoided on purpose

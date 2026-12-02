@@ -9,6 +9,7 @@ A day-by-day timeline for a trip to Frisco, Texas. It's a static site built with
 - **Google Maps** button on every place. Plans from Google Maps Timeline open the exact spot via its place ID. Places marked `private: true` (homes, the Airbnb) get no map button.
 - **Check off** plans as you do them. Check-offs are saved on that phone or computer.
 - **Add trip to calendar** downloads every plan as a calendar file (`trip.ics`).
+- **Trip complete.** Setting `complete: true` in `trip.yaml` turns the page into a keepsake: no now-line, no "Jump to now", and nothing fades. `thanks` adds a thank-you sign at the end of the road.
 - **Always current.** When you open the page or come back to the tab, it checks `version.json` and reloads if a newer version has been published, keeping your place on the page.
 - It works on phones, follows the device's light or dark mode, and prints cleanly.
 

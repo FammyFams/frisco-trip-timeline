@@ -915,6 +915,50 @@ code {
   display: grid;
 }
 
+/* ── Thank-you sign at the end of the road ──────────────── */
+.thanks {
+  padding-top: 2.75rem;
+}
+
+.thanks-sign {
+  position: relative;
+  padding: 1.5rem 1.6rem 1.4rem;
+  border-radius: 14px;
+  background: var(--sign);
+  color: var(--sign-ink);
+}
+
+/* The white border inset from the sign's edge, like the header sign */
+.thanks-sign::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 3px solid var(--sign-ink);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.thanks-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+}
+
+.thanks-sign h2 {
+  margin-top: 0.25rem;
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.thanks-text {
+  margin-top: 0.6rem;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+
 /* ── Next time (a future trip) ─────────────────────────── */
 .idea-marker {
   padding-block: 0.7rem;
