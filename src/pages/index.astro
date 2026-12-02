@@ -39,7 +39,11 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0e6b47" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Every load and reload starts at the very top of the page.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
   </head>
   <body data-build={__BUILD_ID__} data-complete={trip.complete ? '' : undefined} data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
     <a class="skip-link" href="#timeline">Skip to the plans</a>
@@ -194,6 +198,12 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     }
 
     <script>
+      // Every load and reload starts at the very top, even after an automatic update
+      // or from a link to one day (#day-3): tidy the address bar, then go to the top.
+      const fromUpdate = new URLSearchParams(location.search).has('v');
+      if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
       const MINUTE = 60_000;
       const HOUR = 60 * MINUTE;
       const DAY = 24 * HOUR;
@@ -407,20 +417,10 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       const build = document.body.dataset.build;
       const versionUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}version.json`;
       const RELOADED_FOR = 'trip-reloaded-for';
-      const SCROLL_AT = 'trip-scroll-at';
       const session = {
         get: (key: string) => { try { return sessionStorage.getItem(key); } catch { return null; } },
         set: (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch {} },
-        drop: (key: string) => { try { sessionStorage.removeItem(key); } catch {} },
       };
-
-      // Coming back from an update: tidy the address bar and return to the same spot.
-      if (new URL(location.href).searchParams.has('v')) {
-        history.replaceState(null, '', location.pathname + location.hash);
-        const y = Number(session.get(SCROLL_AT));
-        session.drop(SCROLL_AT);
-        if (y > 0) requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
-      }
 
       let checking = false;
       async function checkForUpdate() {
@@ -432,9 +432,8 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           // Only try once per new version, so a slow cache can't cause a reload loop.
           if (latest && latest !== build && session.get(RELOADED_FOR) !== latest) {
             session.set(RELOADED_FOR, latest);
-            session.set(SCROLL_AT, String(Math.round(window.scrollY)));
             // The ?v= skips any cached copy of the page.
-            location.replace(`${location.pathname}?v=${latest}${location.hash}`);
+            location.replace(`${location.pathname}?v=${latest}`);
           }
         } catch {
           // Offline or blocked: keep showing what's here.
@@ -455,7 +454,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       /* ── Finished trip: a note every time the page opens ─────── */
       const tripOver = document.querySelector<HTMLDialogElement>('[data-trip-over]');
       // Not after the automatic reload for a newer version, only when someone opens the page.
-      if (tripOver && !new URLSearchParams(location.search).has('v') && typeof tripOver.showModal === 'function') {
+      if (tripOver && !fromUpdate && typeof tripOver.showModal === 'function') {
         tripOver.showModal();
         // A tap outside the sign closes it too.
         tripOver.addEventListener('click', (event) => event.target === tripOver && tripOver.close());

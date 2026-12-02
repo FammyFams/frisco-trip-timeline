@@ -267,6 +267,21 @@ with sync_playwright() as p:
     check("no Done buttons", page.locator("[data-done-toggle], .done-toggle").count() == 0)
     context.close()
 
+    # ── Every reload starts at the very top ─────────────────
+    context, page = open_page(browser, **p.devices["iPhone 13"])
+    page.evaluate("window.scrollTo({top: 4000, behavior: 'instant'})")
+    page.wait_for_timeout(300)
+    page.reload()
+    page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(300)
+    check("a reload starts at the very top", page.evaluate("window.scrollY") == 0, str(page.evaluate("window.scrollY")))
+    fresh = context.new_page()  # opening a shared link to one day, like from a text message
+    fresh.goto(URL + "#day-5")
+    fresh.wait_for_load_state("networkidle")
+    fresh.wait_for_timeout(300)
+    check("a link to a day still opens at the top", fresh.evaluate("window.scrollY") == 0 and fresh.url == URL, fresh.url)
+    context.close()
+
     # ── Reloads itself when a newer version is published ───
     context, page = open_page(browser, viewport={"width": 1280, "height": 900})
     page.wait_for_timeout(500)
@@ -282,7 +297,8 @@ with sync_playwright() as p:
     page.goto(URL + "#day-3")
     page.wait_for_timeout(1500)
     check("reloads once for a newer version", len(loads) == 2, f"{len(loads)} loads")
-    check("address bar is tidy after the reload", page.url == URL + "#day-3", page.url)
+    check("address bar is tidy after the reload", page.url == URL, page.url)
+    check("an update reload starts at the top", page.evaluate("window.scrollY") == 0)
     context.close()
 
     browser.close()
