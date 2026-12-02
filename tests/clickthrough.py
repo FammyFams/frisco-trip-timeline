@@ -214,25 +214,28 @@ with sync_playwright() as p:
             check("overnight signs fade once the night is over", nights_past >= plan["day"] - 1, f"{nights_past} faded")
             context.close()
 
-    # ── Scrolling: the day bar follows the middle of the screen, with a scroll line ──
+    # ── Scrolling: the day bar's dashed line glides along with the page ──
     context, page = open_page(browser, **p.devices["iPhone 13"])
     page.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
     last_day = len(trip["days"])
     page.locator(f'.day-nav a[href="#day-{last_day}"]').click()
     page.wait_for_timeout(500)
     target_day = max(1, last_day - 1)
-    page.evaluate(f"""(() => {{
-      const r = document.querySelector('#day-{target_day} .road').getBoundingClientRect();
-      window.scrollTo(0, r.top + scrollY + r.height / 2 - innerHeight / 2);
-    }})()""")
-    page.wait_for_timeout(300)
-    current = page.evaluate("[...document.querySelectorAll('.day-nav a[aria-current]')].map((a) => a.hash)")
-    check("day bar marks only the day being scrolled through", current == [f"#day-{target_day}"], str(current))
-    scrub = page.locator("[data-scrub]")
-    label = page.locator(".scrub-day").inner_text()
-    check("scroll line shows while scrolling", scrub.get_attribute("data-shown") == "true", label)
-    page.wait_for_timeout(1800)
-    check("scroll line fades once scrolling stops", scrub.get_attribute("data-shown") == "false")
+    readings = []
+    for frac in (0.2, 0.8):
+        page.evaluate(f"""(() => {{
+          const r = document.querySelector('#day-{target_day}').getBoundingClientRect();
+          window.scrollTo(0, r.top + scrollY + r.height * {frac} - innerHeight / 2);
+        }})()""")
+        page.wait_for_timeout(250)
+        readings.append(page.evaluate("""[parseFloat(document.querySelector('[data-traveled]').style.width),
+          document.querySelector('.day-nav ol').scrollLeft,
+          [...document.querySelectorAll('.day-nav a[aria-current]')].map((a) => a.hash)]"""))
+    (w1, s1, cur1), (w2, s2, cur2) = readings
+    check("day bar marks only the day being scrolled through", cur1 == cur2 == [f"#day-{target_day}"], f"{cur1} {cur2}")
+    check("dashed line moves within a day", w2 > w1, f"{w1:.0f}px -> {w2:.0f}px")
+    check("day bar glides with it", s2 > s1, f"{s1:.0f} -> {s2:.0f}")
+    check("no side scroll line", page.locator("[data-scrub]").count() == 0)
     context.close()
 
     # ── Phone, light, reduced motion ──
