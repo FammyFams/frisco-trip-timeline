@@ -30,7 +30,7 @@ complete: true
 thanks:
   to: Linda and Sean
   text: For all the planning and coordination, the time you spent with us, and a wonderful long Thanksgiving break. Thank you!
-note: Times come from Google Maps Timeline, and names and plans from the family plans board. A few short stops never got a name; they're marked “Name to come”.
+note: Times come from Google Maps Timeline, and names and plans from the family plans board. All times are Texas time.
 
 # Places to fill in wherever a plan's title mentions them, including plans
 # from the family board, unless the plan already has its own place or map.
@@ -93,7 +93,7 @@ days:
         end: "22:50"
         title: Stop near Love Field
         category: other
-        notes: Name to come.
+        notes: A short stop that never got a name.
       - time: "23:34"
         placeId: ChIJlTUYjP47TIYRwWU8_HK2SJA
         end: "23:52"
@@ -371,7 +371,7 @@ days:
         title: Stop in downtown Paris
         category: other
         placeId: ChIJi1ABARBYSoYR0lFv27CZ6JI
-        notes: A few blocks east of the square. Name to come.
+        notes: A few blocks east of the square. It never got a name.
       - time: "15:20"
         end: "15:45"
         title: Historic Union Depot
@@ -384,7 +384,7 @@ days:
         title: Stop in Commerce
         category: other
         placeId: ChIJKUKq9DHGS4YR2FXD_sOgjTs
-        notes: On the way back from Paris. Name to come.
+        notes: On the way back from Paris. It never got a name.
       - time: "18:21"
         end: "19:47"
         title: Dinner at Sichuan Folk

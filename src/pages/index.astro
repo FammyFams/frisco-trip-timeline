@@ -46,14 +46,14 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     <header class="hero wrap">
       <div class="sign">
         <p class="sign-tab"><time datetime={first}>{range}</time></p>
-        <h1>{trip.title}</h1>
+        <h1 tabindex="-1">{trip.title}</h1>
         <p class="sign-sub">{trip.destination}</p>
         <span class="sign-arrow"><Icon name="arrow-up" size={64} stroke={3} /></span>
       </div>
       <div class="sign-base">
         {
           trip.complete ? (
-            <a class="plate" href="#day-1" data-status>Trip complete</a>
+            <p class="plate" data-status>Trip complete</p>
           ) : (
             <a class="plate" href="#day-1" data-status hidden />
           )
@@ -141,36 +141,63 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           {plural(days.length, 'day')} and {plural(planCount, 'plan')}.
         </p>
         {trip.note && <p>{trip.note}</p>}
-        <p class="about-actions">
-          <a class="button" href={`${base}/trip.ics`} download={`${slug}.ics`}>
-            <Icon name="calendar-plus" size={18} />
-            Add trip to calendar
-          </a>
-        </p>
+        {
+          // Saving a finished trip to a calendar would only fill it with past events.
+          !trip.complete && (
+            <p class="about-actions">
+              <a class="button" href={`${base}/trip.ics`} download={`${slug}.ics`}>
+                <Icon name="calendar-plus" size={18} />
+                Add trip to calendar
+              </a>
+            </p>
+          )
+        }
       </section>
-      <p>Times are local to {trip.destination}.</p>
-      <p>Built with Astro. Icons by Lucide.</p>
     </footer>
 
     {
       trip.complete && (
         <dialog class="trip-over" data-trip-over aria-labelledby="trip-over-title">
           <form method="dialog" class="trip-over-sign">
-            <Image
-              class="trip-over-photo"
-              src={familyPhoto}
-              alt="Everyone together in the living room over Thanksgiving."
-              widths={[480, 800, 1200]}
-              sizes="(min-width: 30rem) 26rem, calc(100vw - 5rem)"
-              loading="eager"
-              fetchpriority="high"
-            />
+            <button type="button" class="trip-over-photo-button" data-photo-open>
+              <Image
+                class="trip-over-photo"
+                src={familyPhoto}
+                alt="Everyone together in the living room over Thanksgiving."
+                widths={[480, 800]}
+                sizes="(min-width: 30rem) 26rem, calc(100vw - 5rem)"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <span class="photo-hint">
+                <Icon name="zoom-in" size={18} stroke={2.5} />
+                <span class="photo-hint-text">Tap to see it bigger</span>
+              </span>
+            </button>
             <p class="trip-over-kicker">Trip complete</p>
             <h2 id="trip-over-title" tabindex="-1" autofocus>This trip is over</h2>
             <p class="trip-over-text">
               {trip.destination}, <time datetime={first}>{range}</time>.
             </p>
             <button class="plate trip-over-button" value="close">View timeline</button>
+          </form>
+        </dialog>
+      )
+    }
+
+    {
+      trip.complete && (
+        <dialog class="photo-view" data-photo-view aria-label="The family photo, full size">
+          <form method="dialog" class="photo-view-inner">
+            <Image
+              class="photo-view-img"
+              src={familyPhoto}
+              alt="Everyone together in the living room over Thanksgiving."
+              widths={[800, 1544]}
+              sizes="100vw"
+              loading="lazy"
+            />
+            <button class="plate photo-view-close" value="close">Close photo</button>
           </form>
         </dialog>
       )

@@ -97,6 +97,13 @@ with sync_playwright() as p:
         text = sign.inner_text() if sign.count() else ""
         check("'trip is over' sign shows on opening", sign.count() == 1 and sign.is_visible(), " / ".join(text.split("\n")[:3]))
         page2.screenshot(path=f"{OUT}/phone-trip-over.png")
+        page2.locator("[data-photo-open]").click()
+        viewer = page2.locator("[data-photo-view]")
+        viewer.wait_for(state="visible", timeout=3000)
+        check("tapping the photo shows it full size", viewer.is_visible())
+        page2.get_by_role("button", name="Close photo").click()
+        viewer.wait_for(state="hidden", timeout=3000)
+        check("'Close photo' goes back to the sign", sign.is_visible())
         page2.get_by_role("button", name="View timeline").click()
         page2.wait_for_timeout(300)
         check("'View timeline' closes it", not sign.is_visible())
@@ -142,15 +149,20 @@ with sync_playwright() as p:
         marked = False
     check(f"day nav marks day {n_days} current", marked)
 
-    # Calendar download
-    page.evaluate("window.scrollTo(0, 0)")
-    with page.expect_download() as download_info:
-        page.get_by_role("link", name="Add trip to calendar").click()
-    download = download_info.value
-    ics = open(download.path(), encoding="utf-8").read()
-    slug = re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", trip["title"].lower())) or "trip"
-    check("calendar file downloads", download.suggested_filename == f"{slug}.ics", download.suggested_filename)
-    check("calendar file has every plan", ics.startswith("BEGIN:VCALENDAR") and ics.count("BEGIN:VEVENT") == total)
+    # Calendar download (a finished trip doesn't offer one: it would only add past events)
+    if trip["complete"]:
+        check("no calendar button on a finished trip", page.get_by_role("link", name="Add trip to calendar").count() == 0)
+        ics = page.request.get(URL + "trip.ics").text()
+        check("calendar file still has every plan", ics.startswith("BEGIN:VCALENDAR") and ics.count("BEGIN:VEVENT") == total)
+    else:
+        page.evaluate("window.scrollTo(0, 0)")
+        with page.expect_download() as download_info:
+            page.get_by_role("link", name="Add trip to calendar").click()
+        download = download_info.value
+        ics = open(download.path(), encoding="utf-8").read()
+        slug = re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", trip["title"].lower())) or "trip"
+        check("calendar file downloads", download.suggested_filename == f"{slug}.ics", download.suggested_filename)
+        check("calendar file has every plan", ics.startswith("BEGIN:VCALENDAR") and ics.count("BEGIN:VEVENT") == total)
     page.screenshot(path=f"{OUT}/desktop-light-full.png", full_page=True)
     context.close()
 

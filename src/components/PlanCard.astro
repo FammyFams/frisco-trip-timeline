@@ -26,21 +26,21 @@ const maps = event.private
   : event.maps.length > 1
     ? event.maps
     : event.maps.length === 1
-      ? [{ label: 'Google Maps', url: event.maps[0].url }]
+      ? [{ label: 'Open in Google Maps', url: event.maps[0].url }]
       : event.place || event.address || event.placeId
-        ? [{ label: 'Google Maps', url: mapUrl() }]
+        ? [{ label: 'Open in Google Maps', url: mapUrl() }]
         : [];
 const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status === 'optional' ? 'Optional' : null;
 ---
 
 <article class="stop-card">
   <p class="stop-meta">
+    {/* The start time, in the card itself: easier to read than the small plate on the road. */}
+    {(event.time || event.when) && <span class="stop-time">{event.time ? formatClock(event.time) : event.when}</span>}
     <span class="stop-cat">
       <Icon name={event.category} size={16} />
       {categoryLabels[event.category]}
     </span>
-    <span class="sr-only">{event.time ? formatClock(event.time) : (event.when ?? 'Anytime')}</span>
-    {event.when ? <span class="stop-when">{event.when}</span> : event.end && <span>Until {formatClock(event.end)}</span>}
     {statusLabel && <span class="stop-status">{statusLabel}</span>}
     {
       event.booked && (
@@ -63,14 +63,17 @@ const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status ==
       <div class="stop-actions">
         {maps.map((m) => (
           <a class="action" href={m.url} target="_blank" rel="noopener noreferrer">
-            <Icon name="pin" size={16} />
+            <Icon name="pin" size={18} />
             {m.label}
+            <Icon name="external" size={16} />
+            <span class="sr-only">(opens in a new tab)</span>
           </a>
         ))}
         {event.link && (
           <a class="action" href={event.link} target="_blank" rel="noopener noreferrer">
-            <Icon name="external" size={16} />
             Website
+            <Icon name="external" size={16} />
+            <span class="sr-only">(opens in a new tab)</span>
           </a>
         )}
       </div>
