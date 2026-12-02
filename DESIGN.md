@@ -1,6 +1,6 @@
 # Design notes
 
-Made with the frontend-design and interaction-design skills in `.claude/skills/`, and checked with the accessibility and best-practices skills.
+Made with the frontend-design and interaction-design Claude Code skills, and checked with the accessibility and best-practices skills.
 
 ## Concept: Texas highway signage
 

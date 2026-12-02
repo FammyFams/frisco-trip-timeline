@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "astro build && python3 .claude/skills/webapp-testing/scripts/with_server.py --server \"npx astro preview --port 4321\" --port 4321 -- python3 tests/clickthrough.py",
+    "test": "astro build && python3 tests/with_server.py --server \"npx astro preview --port 4321\" --port 4321 -- python3 tests/clickthrough.py",
     "import-plans": "node tools/import-plans.cjs",
     "astro": "astro"
   },

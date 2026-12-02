@@ -97,10 +97,10 @@ src/
   styles/global.css         ← all styles (light + dark)
 tools/import-plans.cjs      ← reads the family plans board (npm run import-plans)
 tests/clickthrough.py       ← browser test (npm test)
+tests/with_server.py        ← starts the preview server around the test
 public/favicon.svg          ← the tab icon
-.claude/skills/             ← Claude Code skills used on this project (see its README)
 ```
 
 ## Credits
 
-Icons from [Lucide](https://lucide.dev) (ISC license). Font: Overpass (SIL Open Font License), self-hosted via Fontsource.
+Icons from [Lucide](https://lucide.dev) (ISC license). Font: Overpass (SIL Open Font License), self-hosted via Fontsource. `tests/with_server.py` comes from Anthropic's [webapp-testing skill](https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/webapp-testing) (Apache License 2.0, see `tests/with_server.LICENSE.txt`).

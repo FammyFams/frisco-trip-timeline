@@ -1,10 +1,10 @@
 """
 Click through the built site in a headless browser and check that the
-interactive parts work. Follows the webapp-testing skill (.claude/skills).
+interactive parts work. Follows the webapp-testing Claude Code skill.
 Reads the trip from the page itself, so it works with any trip.yaml.
 
     npm run build
-    python3 .claude/skills/webapp-testing/scripts/with_server.py \
+    python3 tests/with_server.py \
       --server "npx astro preview --port 4321" --port 4321 \
       -- python3 tests/clickthrough.py
 
