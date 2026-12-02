@@ -16,7 +16,7 @@ import re
 import sys
 from datetime import datetime, timezone
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import sync_playwright
 
 URL = os.environ.get("SITE_URL", "http://localhost:4321/frisco-trip-timeline/")
 OUT = os.environ.get("SCREENSHOT_DIR", "test-results")
@@ -89,6 +89,8 @@ with sync_playwright() as p:
     if trip["complete"]:
         context2 = browser.new_context(**p.devices["iPhone 13"])
         page2 = context2.new_page()
+        page2.on("pageerror", lambda e: page_errors.append(f"page error: {e}"))
+        page2.on("console", lambda m: m.type == "error" and page_errors.append(f"console: {m.text}"))
         page2.goto(URL)
         page2.wait_for_load_state("networkidle")
         sign = page2.locator("[data-trip-over]")
@@ -121,7 +123,6 @@ with sync_playwright() as p:
     bad = page.evaluate("""() => [...document.querySelectorAll('.stop a.action[href*="google.com/maps"]')]
         .filter((a) => a.target !== '_blank').length""")
     check("map buttons open in a new tab", bad == 0)
-    check("no category filter row", page.locator("[data-filter], .filters").count() == 0)
     nights = page.locator(".night")
     check("days end with an overnight sign", nights.count() > 0, f"{nights.count()} nights")
     check("private overnights have no map button", page.locator('.night[data-private] a').count() == 0)
@@ -130,10 +131,16 @@ with sync_playwright() as p:
     # Day nav jumps to the last day
     n_days = len(trip["days"])
     page.locator(".day-nav a").nth(n_days - 1).click()
-    page.wait_for_timeout(800)
+    page.wait_for_function(f"location.hash === '#day-{n_days}'", timeout=3000)
     check(f"day nav jumps to day {n_days}", page.url.endswith(f"#day-{n_days}"))
-    expect(page.locator('.day-nav a[aria-current="true"]')).to_have_attribute("href", f"#day-{n_days}")
-    check(f"day nav marks day {n_days} current", True)
+    try:
+        page.wait_for_function(
+            f"document.querySelector('.day-nav a[aria-current=\"true\"]')?.hash === '#day-{n_days}'", timeout=3000
+        )
+        marked = True
+    except Exception:
+        marked = False
+    check(f"day nav marks day {n_days} current", marked)
 
     # Calendar download
     page.evaluate("window.scrollTo(0, 0)")
@@ -256,7 +263,6 @@ with sync_playwright() as p:
     check("day bar marks only the day being scrolled through", cur1 == cur2 == [f"#day-{target_day}"], f"{cur1} {cur2}")
     check("yellow dot moves within a day", w2 > w1, f"{w1:.0f}px -> {w2:.0f}px")
     check("day bar glides with it", s2 > s1, f"{s1:.0f} -> {s2:.0f}")
-    check("no side scroll line", page.locator("[data-scrub]").count() == 0)
     context.close()
 
     # ── Phone, light, reduced motion ──
@@ -264,7 +270,6 @@ with sync_playwright() as p:
         browser, at(trip["start"] - 3 * 86_400_000), **p.devices["iPhone 13"], color_scheme="light", reduced_motion="reduce"
     )
     page.screenshot(path=f"{OUT}/phone-light-hero.png")
-    check("no Done buttons", page.locator("[data-done-toggle], .done-toggle").count() == 0)
     context.close()
 
     # ── Every reload starts at the very top ─────────────────
@@ -298,6 +303,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     check("reloads once for a newer version", len(loads) == 2, f"{len(loads)} loads")
     check("address bar is tidy after the reload", page.url == URL, page.url)
+    check("no 'trip is over' sign after an automatic update", page.locator("[data-trip-over][open]").count() == 0)
     check("an update reload starts at the top", page.evaluate("window.scrollY") == 0)
     context.close()
 

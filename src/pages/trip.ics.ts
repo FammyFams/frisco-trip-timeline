@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getEntry } from 'astro:content';
-import { eventWindows } from '../lib/time';
+import { eventWindows, nextDate } from '../lib/time';
 
 // Builds /trip.ics so the whole itinerary can be added to a phone calendar in one tap.
 
@@ -10,10 +10,11 @@ const utcStamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '')
 
 const dateStamp = (date: string) => date.replace(/-/g, '');
 
-const nextDate = (date: string) => {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
+/** A short stable ID from the date and title, so re-importing updates events instead of duplicating them. */
+const uid = (date: string, title: string) => {
+  let h = 5381;
+  for (const ch of `${date}|${title}`) h = ((h * 33) ^ ch.codePointAt(0)!) >>> 0;
+  return `${date}-${h.toString(36)}`;
 };
 
 /** Fold lines longer than 75 octets, as the iCalendar spec requires. */
@@ -56,11 +57,11 @@ export const GET: APIRoute = async () => {
     const windows = eventWindows(day.date, day.events, trip.timezone);
     day.events.forEach((event, i) => {
       const w = windows[i];
-      const location = event.address ?? event.place;
+      const location = event.private ? undefined : (event.address ?? event.place);
       const description = [event.notes, event.link].filter(Boolean).join('\n');
       lines.push(
         'BEGIN:VEVENT',
-        `UID:${day.date}-${i}@frisco-trip-timeline`,
+        `UID:${uid(day.date, `${event.time ?? event.when ?? ''}|${event.title}`)}@frisco-trip-timeline`,
         `DTSTAMP:${stamp}`,
         ...(w
           ? [`DTSTART:${utcStamp(w.start)}`, `DTEND:${utcStamp(w.end)}`]

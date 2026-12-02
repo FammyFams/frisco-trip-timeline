@@ -13,7 +13,7 @@ const entry = await getEntry('trip', 'trip');
 if (!entry) throw new Error('Could not load src/data/trip.yaml');
 const trip = entry.data;
 
-const days = [...trip.days].sort((a, b) => a.date.localeCompare(b.date));
+const days = trip.days; // already in date order
 const first = days[0].date;
 const last = days[days.length - 1].date;
 const span = tripWindow(first, last, trip.timezone);
@@ -39,11 +39,6 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0e6b47" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-      // Every load and reload starts at the very top of the page.
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    </script>
   </head>
   <body data-build={__BUILD_ID__} data-complete={trip.complete ? '' : undefined} data-trip-start={span.start} data-trip-end={span.end} data-timezone={trip.timezone}>
     <a class="skip-link" href="#timeline">Skip to the plans</a>
@@ -56,7 +51,13 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         <span class="sign-arrow"><Icon name="arrow-up" size={64} stroke={3} /></span>
       </div>
       <div class="sign-base">
-        <a class="plate" href="#day-1" data-status hidden></a>
+        {
+          trip.complete ? (
+            <a class="plate" href="#day-1" data-status>Trip complete</a>
+          ) : (
+            <a class="plate" href="#day-1" data-status hidden />
+          )
+        }
       </div>
     </header>
 
@@ -113,9 +114,9 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
 
       {
         trip.nextTime.length > 0 && (
-          <section class="ideas" id="next-time" aria-labelledby="next-time-title">
+          <section class="next-time" id="next-time" aria-labelledby="next-time-title">
             <header class="day-head">
-              <p class="day-marker idea-marker" aria-hidden="true">
+              <p class="day-marker next-time-marker" aria-hidden="true">
                 <Icon name="lightbulb" size={22} />
               </p>
               <div>
@@ -137,19 +138,9 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
         <h2 id="about-title">About this trip</h2>
         {trip.subtitle && <p class="about-lede">{trip.subtitle}</p>}
         <p>
-          {plural(days.length, 'day')} and {plural(planCount, 'plan')}{
-            trip.homeBase && <>, staying at {trip.homeBase.name}</>
-          }.
+          {plural(days.length, 'day')} and {plural(planCount, 'plan')}.
         </p>
         {trip.note && <p>{trip.note}</p>}
-        {
-          !trip.note && trip.sample && (
-            <p>
-              This is a sample plan. Put your real trip in <code>src/data/trip.yaml</code> and set{' '}
-              <code>sample: false</code>.
-            </p>
-          )
-        }
         <p class="about-actions">
           <a class="button" href={`${base}/trip.ics`} download={`${slug}.ics`}>
             <Icon name="calendar-plus" size={18} />
@@ -172,6 +163,7 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
               widths={[480, 800, 1200]}
               sizes="(min-width: 30rem) 26rem, calc(100vw - 5rem)"
               loading="eager"
+              fetchpriority="high"
             />
             <p class="trip-over-kicker">Trip complete</p>
             <h2 id="trip-over-title" tabindex="-1" autofocus>This trip is over</h2>
@@ -198,341 +190,20 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
     }
 
     <script>
-      // Every load and reload starts at the very top, even after an automatic update
-      // or from a link to one day (#day-3): tidy the address bar, then go to the top.
-      const fromUpdate = new URLSearchParams(location.search).has('v');
-      if (location.search || location.hash) history.replaceState(null, '', location.pathname);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      import { startAtTop } from '../scripts/start-at-top';
+      import { startLive } from '../scripts/live';
+      import { keepCurrent } from '../scripts/update-check';
+      import { showTripOver } from '../scripts/trip-over';
+      import { startDayBar } from '../scripts/day-bar';
 
-      const MINUTE = 60_000;
-      const HOUR = 60 * MINUTE;
-      const DAY = 24 * HOUR;
-
-      // Once the trip is marked complete, the page is a keepsake: no live highlights or now-line.
+      const reloadedTo = startAtTop();
       const complete = document.body.dataset.complete !== undefined;
-      const tripStart = Number(document.body.dataset.tripStart);
-      const tripEnd = Number(document.body.dataset.tripEnd);
-      const status = document.querySelector<HTMLAnchorElement>('[data-status]');
-      const days = [...document.querySelectorAll<HTMLElement>('.day')];
-      const stops = [...document.querySelectorAll<HTMLElement>('.stop')];
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-      /* ── Live status: countdown, "now" and "up next" ───────── */
-
-      function currentDayNumber(now: number) {
-        let n = 1;
-        days.forEach((day, i) => {
-          if (Number(day.dataset.dayStart) <= now) n = i + 1;
-        });
-        return n;
-      }
-
-      function updateLive() {
-        const now = Date.now();
-        const during = !complete && now >= tripStart && now < tripEnd;
-
-        if (status) {
-          if (complete) {
-            status.textContent = 'Trip complete';
-            status.href = '#day-1';
-          } else if (now < tripStart) {
-            const ms = tripStart - now;
-            status.textContent =
-              ms > DAY ? `${plural(Math.ceil(ms / DAY), 'day')} to go` : `Starts in ${plural(Math.max(1, Math.ceil(ms / HOUR)), 'hour')}`;
-            status.href = '#day-1';
-          } else if (during) {
-            const n = currentDayNumber(now);
-            status.textContent = `Go to today's plans (day ${n})`;
-            status.href = `#day-${n}`;
-          } else {
-            status.textContent = 'Trip complete';
-            status.href = '#day-1';
-          }
-          status.hidden = false;
-        }
-
-        // When each day ends (local midnight before the next day), for plans without a clock time.
-        const dayEnd = new Map(days.map((day, i) => [day, i + 1 < days.length ? Number(days[i + 1].dataset.dayStart) : tripEnd]));
-
-        let nextFound = false;
-        for (const stop of stops) {
-          let state = '';
-          if (!stop.dataset.start) {
-            // All-day and "Morning"-style plans fade once their day is over, like timed ones.
-            const end = dayEnd.get(stop.closest<HTMLElement>('.day')!) ?? tripEnd;
-            if (during && now >= end) stop.dataset.state = 'past';
-            else delete stop.dataset.state;
-            continue;
-          }
-          const start = Number(stop.dataset.start);
-          const end = Number(stop.dataset.end);
-          if (during) {
-            if (now >= end) state = 'past';
-            else if (now >= start) state = 'now';
-            else if (!nextFound) {
-              state = 'next';
-              nextFound = true;
-            }
-          }
-          if (state) stop.dataset.state = state;
-          else delete stop.dataset.state;
-          const label = stop.querySelector('[data-live-label]');
-          if (label) label.textContent = state === 'now' ? 'Now' : state === 'next' ? 'Up next' : '';
-        }
-
-        // An overnight sign is over by noon the next day.
-        for (const night of document.querySelectorAll<HTMLElement>('.night')) {
-          const end = (dayEnd.get(night.closest<HTMLElement>('.day')!) ?? tripEnd) + 12 * HOUR;
-          if (during && now >= end) night.dataset.state = 'past';
-          else delete night.dataset.state;
-        }
-      }
-
-      /* ── Red dotted line at the current time ─────────────── */
-
-      const nowLine = document.createElement('div');
-      nowLine.className = 'now-line';
-      nowLine.setAttribute('role', 'img');
-      const clockFormat = new Intl.DateTimeFormat('en-US', {
-        timeZone: document.body.dataset.timezone,
-        hour: 'numeric',
-        minute: '2-digit',
-      });
-
-      // Rough hours for plans without a clock time, so the now-line lands in the right place among them.
-      const WHEN_HOURS: [RegExp, number][] = [
-        [/late morning/i, 10],
-        [/early/i, 5],
-        [/all day/i, 0],
-        [/morning/i, 8],
-        [/daytime/i, 9],
-        [/mid-?afternoon/i, 14],
-        [/noon|midday/i, 12],
-        [/afternoon/i, 13],
-        [/evening|after dinner/i, 19],
-        [/dinner/i, 18],
-        [/night|late|after 1[01]/i, 22],
-      ];
-
-      function approxStart(stop: HTMLElement, dayStart: number): number | null {
-        if (stop.dataset.start) return Number(stop.dataset.start);
-        const when = stop.dataset.when ?? '';
-        const hit = WHEN_HOURS.find(([re]) => re.test(when));
-        return hit && !Number.isNaN(dayStart) ? dayStart + hit[1] * HOUR : null;
-      }
-
-      function placeNowLine() {
-        const now = Date.now();
-        // The road to mark: the one with a plan happening now, else today's.
-        const current = document.querySelector<HTMLElement>('.stop[data-state="now"]:not([hidden])');
-        let road = current?.closest<HTMLElement>('.road') ?? null;
-        if (!road && now >= tripStart && now < tripEnd) {
-          const today = days[currentDayNumber(now) - 1];
-          road = today?.querySelector<HTMLElement>('.road') ?? null;
-        }
-        if (!road || road.hidden) {
-          nowLine.remove();
-          return;
-        }
-        const all = [...road.querySelectorAll<HTMLElement>('.stop:not([hidden])')];
-        const dayStart = Number(road.closest<HTMLElement>('.day')?.dataset.dayStart);
-        const starts = all.map((s) => approxStart(s, dayStart));
-        if (!all.length || starts.every((t) => t === null)) {
-          nowLine.remove();
-          return;
-        }
-        let top: number;
-        const inside = all.find(
-          (s) => s.dataset.start && now >= Number(s.dataset.start) && now < Number(s.dataset.end),
-        );
-        if (inside) {
-          // Partway through the plan, in proportion to how much of it has passed.
-          const start = Number(inside.dataset.start);
-          const fraction = (now - start) / (Number(inside.dataset.end) - start);
-          top = inside.offsetTop + Math.min(Math.max(fraction, 0), 1) * inside.offsetHeight;
-        } else {
-          // Just above the first plan that hasn't started yet, counting "Morning"-style plans too.
-          const nextIndex = starts.findIndex((t) => t !== null && t > now);
-          const last = all[all.length - 1];
-          top = nextIndex >= 0 ? all[nextIndex].offsetTop : last.offsetTop + last.offsetHeight;
-        }
-        nowLine.style.top = `${Math.round(top)}px`;
-        nowLine.setAttribute('aria-label', `Current time, ${clockFormat.format(now)}`);
-        if (nowLine.parentElement !== road) road.append(nowLine);
-      }
-
-      /* ── Jump to now: shown while the now-line is off screen ── */
-
-      const jumpNow = document.querySelector<HTMLButtonElement>('[data-jump-now]');
-
-      function updateJumpNow() {
-        if (!jumpNow) return;
-        if (!nowLine.isConnected) {
-          jumpNow.hidden = true;
-          return;
-        }
-        const top = nowLine.getBoundingClientRect().top;
-        const navBottom = document.querySelector('.day-nav')?.getBoundingClientRect().bottom ?? 0;
-        const onScreen = top >= navBottom && top <= window.innerHeight - 110;
-        jumpNow.hidden = false;
-        jumpNow.dataset.shown = String(!onScreen);
-        jumpNow.tabIndex = onScreen ? -1 : 0;
-        if (!onScreen) jumpNow.dataset.dir = top < navBottom ? 'up' : 'down';
-      }
-
-      jumpNow?.addEventListener('click', () => {
-        const y = nowLine.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.4;
-        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      });
-
-      let jumpFrame = 0;
-      window.addEventListener(
-        'scroll',
-        () => {
-          cancelAnimationFrame(jumpFrame);
-          jumpFrame = requestAnimationFrame(updateJumpNow);
-        },
-        { passive: true },
-      );
-
-      function tick() {
-        updateLive();
-        if (complete) return;
-        placeNowLine();
-        updateJumpNow();
-      }
-
-      tick();
-      setInterval(tick, MINUTE);
-      new ResizeObserver(() => {
-        if (complete) return;
-        placeNowLine();
-        updateJumpNow();
-      }).observe(document.querySelector('main') as HTMLElement);
-
-      /* ── Stay current: reload when a newer version is published ── */
-      // Phones keep tabs around for hours, so check on open, on coming back to the tab,
-      // and every few minutes while it's on screen.
-      const build = document.body.dataset.build;
-      const versionUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}version.json`;
-      const RELOADED_FOR = 'trip-reloaded-for';
-      const session = {
-        get: (key: string) => { try { return sessionStorage.getItem(key); } catch { return null; } },
-        set: (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch {} },
-      };
-
-      let checking = false;
-      async function checkForUpdate() {
-        if (checking || !build) return;
-        checking = true;
-        try {
-          const res = await fetch(`${versionUrl}?t=${Date.now()}`, { cache: 'no-store' });
-          const latest = res.ok ? (await res.json()).build : null;
-          // Only try once per new version, so a slow cache can't cause a reload loop.
-          if (latest && latest !== build && session.get(RELOADED_FOR) !== latest) {
-            session.set(RELOADED_FOR, latest);
-            // The ?v= skips any cached copy of the page.
-            location.replace(`${location.pathname}?v=${latest}`);
-          }
-        } catch {
-          // Offline or blocked: keep showing what's here.
-        } finally {
-          checking = false;
-        }
-      }
-
-      function onReturn() {
-        tick();
-        checkForUpdate();
-      }
-      document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && onReturn());
-      window.addEventListener('pageshow', (event) => event.persisted && onReturn());
-      setInterval(() => document.visibilityState === 'visible' && checkForUpdate(), 5 * MINUTE);
-      checkForUpdate();
-
-      /* ── Finished trip: a note every time the page opens ─────── */
-      const tripOver = document.querySelector<HTMLDialogElement>('[data-trip-over]');
-      // Not after the automatic reload for a newer version, only when someone opens the page.
-      if (tripOver && !fromUpdate && typeof tripOver.showModal === 'function') {
-        tripOver.showModal();
-        // A tap outside the sign closes it too.
-        tripOver.addEventListener('click', (event) => event.target === tripOver && tripOver.close());
-      }
-
-      /* ── Day bar: a yellow dot that moves along the dates as you scroll ── */
-
-      const navList = document.querySelector<HTMLElement>('.day-nav ol');
-      const traveled = document.querySelector<HTMLElement>('[data-traveled]');
-      const links = new Map(
-        [...document.querySelectorAll<HTMLAnchorElement>('.day-nav a')].map((a) => [a.hash.slice(1), a]),
-      );
-      const sections = [...document.querySelectorAll<HTMLElement>('.day, .ideas')];
-
-      let lastLink: HTMLAnchorElement | undefined;
-      function setCurrent(link: HTMLAnchorElement | undefined) {
-        if (link === lastLink) return;
-        lastLink = link;
-        for (const a of links.values()) a.removeAttribute('aria-current');
-        link?.setAttribute('aria-current', 'true');
-      }
-
-      // Where the dot should be: as far along the bar as the middle of the screen is through the trip.
-      // Each day's stretch runs from the middle of the gap before its date to the middle of the gap
-      // after it, so the dot never jumps between dates.
-      function targetX() {
-        const mid = window.innerHeight / 2;
-        let index = 0;
-        let part = 0;
-        for (let i = 0; i < sections.length; i++) {
-          const r = sections[i].getBoundingClientRect();
-          if (r.top > mid) break;
-          index = i;
-          part = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-        }
-        const beforeTrip = sections[0].getBoundingClientRect().top > mid;
-        const link = links.get(sections[index].id);
-        if (!link) return null;
-        const gap = parseFloat(getComputedStyle(navList!).columnGap) || 0;
-        const x = beforeTrip ? link.offsetLeft : link.offsetLeft - gap / 2 + part * (link.offsetWidth + gap);
-        return { x, link: beforeTrip ? undefined : link, beforeTrip };
-      }
-
-      // The dot and the bar ease toward that spot instead of snapping, so they glide.
-      let target = 0;
-      let shown = -1;
-      let gliding = false;
-      function place(x: number) {
-        traveled!.style.transform = `translateX(${x}px)`;
-        traveled!.dataset.x = x.toFixed(1);
-        navList!.scrollLeft = x - navList!.clientWidth / 2;
-      }
-      function glide() {
-        const diff = target - shown;
-        shown = reduceMotion.matches || Math.abs(diff) < 0.5 ? target : shown + diff * 0.15;
-        place(shown);
-        gliding = shown !== target;
-        if (gliding) requestAnimationFrame(glide);
-      }
-      function updateDayBar() {
-        if (!navList || !traveled || sections.length === 0) return;
-        const t = targetX();
-        if (!t) return;
-        traveled.hidden = t.beforeTrip; // no dot until you reach day 1
-        setCurrent(t.link);
-        target = t.x;
-        if (shown < 0) {
-          shown = target; // first paint: start in place
-          place(shown);
-        } else if (!gliding) {
-          gliding = true;
-          requestAnimationFrame(glide);
-        }
-      }
-
-      updateDayBar();
-      window.addEventListener('scroll', updateDayBar, { passive: true });
-      new ResizeObserver(() => updateDayBar()).observe(document.querySelector('main') as HTMLElement);
+      // A finished trip is a keepsake: no live view, and the "This trip is over" sign on each visit
+      // (but not after the automatic reload for a newer version).
+      const refreshLive = complete ? undefined : startLive();
+      if (complete && !reloadedTo) showTripOver();
+      startDayBar();
+      keepCurrent({ reloadedTo, onReturn: refreshLive });
     </script>
   </body>
 </html>

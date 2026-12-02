@@ -4,6 +4,7 @@ import Icon, { type IconName } from './Icon.astro';
 import PlanCard from './PlanCard.astro';
 import { dateParts, eventWindows, formatClock, zonedEpoch } from '../lib/time';
 import { googleMapsUrl } from '../lib/maps';
+import { whenMinutes } from '../lib/when';
 
 type Trip = CollectionEntry<'trip'>['data'];
 
@@ -32,11 +33,13 @@ const markerParts = (time: string) => {
 };
 
 /** Plans without a clock time get a time-of-day icon on their marker instead. */
-const markerIcon = (when = ''): IconName => {
-  if (/early|morning/i.test(when)) return 'sunrise';
-  if (/afternoon|daytime|all day/i.test(when)) return 'sun';
-  if (/evening|night|after|late/i.test(when)) return 'moon';
-  return 'clock';
+const markerIcon = (when?: string): IconName => {
+  const minutes = whenMinutes(when);
+  if (minutes === null) return 'clock';
+  if (minutes === 0) return 'sun'; // all day
+  if (minutes < 12 * 60) return 'sunrise';
+  if (minutes < 18 * 60) return 'sun';
+  return 'moon';
 };
 ---
 
@@ -66,14 +69,12 @@ const markerIcon = (when = ''): IconName => {
         return (
           <li
             class="stop"
-            data-id={`${day.date}|${event.time ?? 'any'}|${event.title}`}
             data-category={event.category}
             data-plan-status={event.status}
             data-private={event.private ? '' : undefined}
             data-start={w?.start}
             data-when={event.when}
             data-end={w?.end}
-            style={`--cat: var(--c-${event.category})`}
           >
             <div class="marker" aria-hidden="true">
               {marker ? (

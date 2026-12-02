@@ -42,7 +42,6 @@
   --page: 46rem;
   --road: 3.9rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -140,7 +139,7 @@ code {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -420,7 +419,7 @@ code {
   padding-top: 0.75rem;
 }
 
-.ideas {
+.next-time {
   padding-top: 2.75rem;
   scroll-margin-top: 4.5rem;
 }
@@ -612,9 +611,6 @@ code {
 }
 
 .stop-card {
-  /* Above the scroll line, so the line shows on the road and between cards, never over text */
-  position: relative;
-  z-index: 6;
   padding: 0.85rem 1rem 0.95rem;
   border: 1px solid var(--rule);
   border-radius: 8px;
@@ -646,6 +642,17 @@ code {
 .stop-cat svg {
   color: var(--cat);
 }
+
+/* Each category tints its icon */
+.stop[data-category='travel'] { --cat: var(--c-travel); }
+.stop[data-category='stay'] { --cat: var(--c-stay); }
+.stop[data-category='food'] { --cat: var(--c-food); }
+.stop[data-category='sights'] { --cat: var(--c-sights); }
+.stop[data-category='sports'] { --cat: var(--c-sports); }
+.stop[data-category='family'] { --cat: var(--c-family); }
+.stop[data-category='shopping'] { --cat: var(--c-shopping); }
+.stop[data-category='nightlife'] { --cat: var(--c-nightlife); }
+.stop[data-category='other'] { --cat: var(--c-other); }
 
 .stop-when {
   font-weight: 650;
@@ -1028,7 +1035,7 @@ code {
 }
 
 /* ── Next time (a future trip) ─────────────────────────── */
-.idea-marker {
+.next-time-marker {
   padding-block: 0.7rem;
 }
 

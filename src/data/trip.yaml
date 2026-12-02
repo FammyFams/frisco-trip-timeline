@@ -8,12 +8,13 @@
 #  • `place` becomes a Google Maps link; add `address` if the
 #    name alone doesn't find the right spot.
 #
-#  Days here come from Google Maps Timeline (Nov 23–29, 2026).
-#  Later days come from the family plans board via
-#  `node scripts/import-plans.cjs` (src/data/plans.json); a date in
-#  this file always wins over the board. Stops marked "Name to come"
-#  still need a real name: change the title, set a category, and add
-#  `place` to get a map link.
+#  Times come from Google Maps Timeline exports, names and plans from
+#  the family plans board (src/data/plans.json, made by
+#  `node scripts/import-plans.cjs`). A date in this file replaces the
+#  board's day, unless it says `addToBoard: true`: then its plans are
+#  added to the board's, a plan with the same title as a board plan
+#  updates that plan, and `skip: true` drops one. The trip is over, so
+#  there's no need to re-import the board.
 #  Optional per plan: when ("Morning"), status (tentative | optional),
 #  maps (list of {label, url}), placeId (a Google Maps place ID, so the
 #  Maps button opens the exact spot), private: true (no map button, for
@@ -29,7 +30,7 @@ complete: true
 thanks:
   to: Linda and Sean
   text: For all the planning and coordination, the time you spent with us, and a wonderful long Thanksgiving break. Thank you!
-note: Past days come from Google Maps Timeline, named with help from the family plans board. Upcoming days come straight from the plans board and can still change. Stops marked “Name to come” still need names.
+note: Times come from Google Maps Timeline, and names and plans from the family plans board. A few short stops never got a name; they're marked “Name to come”.
 
 # Places to fill in wherever a plan's title mentions them, including plans
 # from the family board, unless the plan already has its own place or map.
@@ -268,6 +269,8 @@ days:
   # A plan with the same title as a board plan updates that one instead.
   - date: 2026-11-29
     addToBoard: true
+    title: Gun club and Mamani
+    summary: Lunch at Best Thai and coffee at Renew, the gun club in Frisco, then dinner at Mamani in Dallas and a robotaxi to Monarch.
     events:
       # Times from Google Maps Timeline (uploaded Nov 30, 1:28 AM).
       - title: Frisco Square walk + Renew Coffee
@@ -402,6 +405,7 @@ days:
   - date: 2026-12-01
     addToBoard: true
     title: Checkout and Gearbox tour
+    summary: Checked out of the Airbnb, a stop at PGA Frisco, the Gearbox tour with Sean and Linda, goodbye to Tabby at The Derbyshire, NorthPark, and dinner at rise soufflé.
     events:
       - title: Frisco Square walk + Renew Coffee
         skip: true

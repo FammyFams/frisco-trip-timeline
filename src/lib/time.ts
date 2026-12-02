@@ -20,10 +20,10 @@ function offsetMinutes(epochMs: number, timeZone: string): number {
 /** Epoch ms for a wall-clock date + time in a given IANA time zone (DST-safe). */
 export function zonedEpoch(date: string, time: string, timeZone: string): number {
   const naive = Date.parse(`${date}T${time}:00Z`);
-  let epoch = naive - offsetMinutes(naive, timeZone) * 60_000;
-  const corrected = naive - offsetMinutes(epoch, timeZone) * 60_000;
-  if (corrected !== epoch) epoch = corrected;
-  return epoch;
+  // Guess with the offset at the naive instant, then correct once with the offset at the guess
+  // (the two differ only across a DST change).
+  const guess = naive - offsetMinutes(naive, timeZone) * 60_000;
+  return naive - offsetMinutes(guess, timeZone) * 60_000;
 }
 
 /** "09:00" → "9:00 AM" */
@@ -35,16 +35,6 @@ export function formatClock(time: string): string {
 
 function asUtcDate(date: string) {
   return new Date(`${date}T12:00:00Z`);
-}
-
-/** "2026-12-18" → "Friday, December 18" */
-export function formatLongDate(date: string): string {
-  return asUtcDate(date).toLocaleDateString('en-US', {
-    timeZone: 'UTC',
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  });
 }
 
 /** "2026-12-18" → { weekday: "Fri", day: "18", month: "Dec" } */
@@ -68,7 +58,8 @@ export function formatRange(start: string, end: string): string {
   return `${month(a)} ${a.getUTCDate()}, ${a.getUTCFullYear()} – ${month(b)} ${b.getUTCDate()}, ${b.getUTCFullYear()}`;
 }
 
-function nextDate(date: string): string {
+/** "2026-12-31" → "2027-01-01" */
+export function nextDate(date: string): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);

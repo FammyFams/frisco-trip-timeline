@@ -10,11 +10,9 @@ type Event = CollectionEntry<'trip'>['data']['days'][number]['events'][number];
 interface Props {
   event: Event;
   destination: string;
-  /** Plans on the timeline get a live "Now / Up next" badge; ideas don't. */
-  onTimeline?: boolean;
 }
 
-const { event, destination, onTimeline = true } = Astro.props;
+const { event, destination } = Astro.props;
 
 const mapUrl = () =>
   googleMapsUrl({
@@ -41,7 +39,7 @@ const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status ==
       <Icon name={event.category} size={16} />
       {categoryLabels[event.category]}
     </span>
-    {onTimeline && <span class="sr-only">{event.time ? formatClock(event.time) : (event.when ?? 'Anytime')}</span>}
+    <span class="sr-only">{event.time ? formatClock(event.time) : (event.when ?? 'Anytime')}</span>
     {event.when ? <span class="stop-when">{event.when}</span> : event.end && <span>Until {formatClock(event.end)}</span>}
     {statusLabel && <span class="stop-status">{statusLabel}</span>}
     {
@@ -52,7 +50,7 @@ const statusLabel = event.status === 'tentative' ? 'Tentative' : event.status ==
         </span>
       )
     }
-    {onTimeline && <span class="live-badge" data-live-label />}
+    <span class="live-badge" data-live-label />
   </p>
 
   <h3>{event.title}</h3>
