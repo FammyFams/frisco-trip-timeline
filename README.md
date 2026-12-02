@@ -94,7 +94,7 @@ Icons from [Lucide](https://lucide.dev) (ISC license). Font: Overpass (SIL Open 
 
 ## Upcoming plans from the family board
 
-Days after the ones in `trip.yaml` come from the family plans board at https://plans.yaylinda.com (its "Main plan" agenda), plus its unscheduled ideas. When the board changes, re-import and rebuild:
+Days after the ones in `trip.yaml` come from the family plans board at https://plans.yaylinda.com (its "Main plan" agenda). The board's unscheduled ideas are no longer shown; the "Next time" list at the end of the page comes from `nextTime` in `trip.yaml`. When the board changes, re-import and rebuild:
 
 ```bash
 node scripts/import-plans.cjs   # reads the board in headless Chromium → src/data/plans.json

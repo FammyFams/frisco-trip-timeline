@@ -49,6 +49,14 @@ nights:
   2026-11-30: { name: the Airbnb, place: Central Square at Frisco }
   2026-12-01: { name: Comfort Suites by Love Field, address: "Comfort Suites, 2287 W Northwest Hwy, Dallas, TX 75220" }
 
+# Things to do on a future trip, shown as a simple list after the days.
+nextTime:
+  - Waffle House
+  - Whataburger
+  - More Buc-ee's
+  - Layne's
+  - Pet and ride a horse
+
 days:
   - date: 2026-11-23
     title: Portland to Frisco

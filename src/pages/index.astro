@@ -5,7 +5,6 @@ import '../styles/global.css';
 import { getEntry } from 'astro:content';
 import Day from '../components/Day.astro';
 import Icon from '../components/Icon.astro';
-import PlanCard from '../components/PlanCard.astro';
 import { dateParts, formatRange, tripWindow } from '../lib/time';
 
 const entry = await getEntry('trip', 'trip');
@@ -73,11 +72,11 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
           })
         }
         {
-          trip.ideas.length > 0 && (
+          trip.nextTime.length > 0 && (
             <li>
-              <a href="#ideas">
-                <span class="dn-date">Not scheduled</span>
-                <span class="dn-title">Ideas</span>
+              <a href="#next-time">
+                <span class="dn-date">Future trip</span>
+                <span class="dn-title">Next time</span>
               </a>
             </li>
           )
@@ -91,24 +90,20 @@ const description = `${trip.title}: ${range} in ${trip.destination}. ${trip.subt
       </div>
 
       {
-        trip.ideas.length > 0 && (
-          <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+        trip.nextTime.length > 0 && (
+          <section class="ideas" id="next-time" aria-labelledby="next-time-title">
             <header class="day-head">
               <p class="day-marker idea-marker" aria-hidden="true">
                 <Icon name="lightbulb" size={22} />
               </p>
               <div>
-                <p class="day-date">Not scheduled</p>
-                <h2 id="ideas-title">Ideas</h2>
-                <p class="day-summary">From the family plans board. Pick any if there's time.</p>
+                <p class="day-date">Future trip</p>
+                <h2 id="next-time-title">Next time</h2>
+                <p class="day-summary">Things to do on the next visit.</p>
               </div>
             </header>
-            <ul class="idea-list">
-              {trip.ideas.map((idea) => (
-                <li class="idea" style={`--cat: var(--c-${idea.category})`}>
-                  <PlanCard event={idea} destination={trip.destination} onTimeline={false} />
-                </li>
-              ))}
+            <ul class="next-list">
+              {trip.nextTime.map((item) => <li>{item}</li>)}
             </ul>
           </section>
         )

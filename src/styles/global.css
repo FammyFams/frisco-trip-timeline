@@ -915,21 +915,44 @@ code {
   display: grid;
 }
 
-/* ── Ideas (not scheduled) ──────────────────────────────── */
+/* ── Next time (a future trip) ─────────────────────────── */
 .idea-marker {
   padding-block: 0.7rem;
 }
 
-.idea-list {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
+/* A plain list, lined up with the heading text beside the sign */
+.next-list {
+  margin: 0 0 0 calc(var(--road) + 1rem);
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--rule);
 }
 
-.idea .stop-card {
-  border-style: dashed;
+.next-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+/* A small yellow diamond, like a warning sign seen from afar */
+.next-list li::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.15rem;
+  background: var(--caution);
+  transform: rotate(45deg);
+}
+
+@media (min-width: 640px) {
+  .next-list {
+    margin-left: calc(var(--road) + 1.25rem);
+  }
 }
 
 /* ── Footer ─────────────────────────────────────────────── */

@@ -147,7 +147,7 @@ function mergeTrip(text: string) {
     days: [...days, ...upcoming]
       .sort((a, b) => String(a.date).localeCompare(String(b.date)))
       .map((d) => ({ ...d, events: d.events.map(fill), ...(nights[d.date] ? { night: nights[d.date] } : {}) })),
-    ideas: [...(trip.ideas ?? []), ...plans.ideas].map(fill),
+    ideas: (trip.ideas ?? []).map(fill),
   };
 }
 
@@ -172,6 +172,8 @@ const trip = defineCollection({
     days: z.array(day).min(1),
     /** Unscheduled ideas, shown after the days. */
     ideas: z.array(event).default([]),
+    /** Things to do on a future trip, shown as a plain list after the days. */
+    nextTime: z.array(z.string()).default([]),
   }),
 });
 
